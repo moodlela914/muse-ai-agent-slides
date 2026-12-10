@@ -272,6 +272,81 @@
         .v3-table td{border-bottom:none; padding:.12rem .85rem}
       }
 
+      /* 第 33 頁附錄：用量與省 Token 工作法。圖表全用純 HTML／CSS 繪製，不用外部圖片；
+         字級沿用全簡報共用基礎字級（要點 1rem、卡片內文 0.98rem、圖說 0.85／0.88rem、
+         區塊標題 1.14rem、內文 1.02rem）；本頁加 no-fit 停用等比縮小，內容較高時改捲動 */
+      .apx-sec{margin-top:1.9rem}
+      .apx-sec>h3{margin:0 0 .8rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink); display:flex; align-items:center; gap:.55rem; flex-wrap:wrap}
+      .apx-sec>h3 .apx-no{display:inline-block; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.15rem .65rem; font-size:.82rem; font-weight:900}
+      .apx-note{margin:.7rem 0 0; color:var(--ink-mute); font-size:.88rem; line-height:1.7}
+      .apx-note b{color:var(--ink-soft)}
+      /* 大數字卡 */
+      .apx-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2vw,20px); margin-top:1rem}
+      .apx-stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(14px,2vw,20px); box-shadow:0 8px 22px rgba(0,0,0,.12)}
+      .apx-stat .big{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:900; line-height:1.15; color:var(--accent); font-variant-numeric:tabular-nums; word-break:break-all}
+      html[data-theme="light"] .apx-stat .big{color:var(--accent)}
+      .apx-stat .cap{margin-top:.35rem; color:var(--ink-soft); font-size:.98rem; line-height:1.6}
+      /* 額度列 */
+      .apx-quota{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(14px,2vw,20px); box-shadow:0 8px 22px rgba(0,0,0,.12); margin-top:1rem}
+      .apx-quota .qrow{display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; font-size:1rem; color:var(--ink-soft); line-height:1.6}
+      .apx-quota .qrow b{color:var(--ink)}
+      .apx-quota .qrow .qbig{font-size:1.5rem; font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums}
+      .apx-track{height:20px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); overflow:hidden; margin:.55rem 0 .35rem}
+      .apx-track>i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--title))}
+      .apx-track-labels{display:flex; justify-content:space-between; gap:1rem; color:var(--ink-mute); font-size:.88rem; line-height:1.6; flex-wrap:wrap}
+      /* 通用橫條圖 */
+      .apx-bars{display:flex; flex-direction:column; gap:.55rem; margin-top:.4rem}
+      .apx-bar-row{display:grid; grid-template-columns:190px 1fr auto; gap:.8rem; align-items:center}
+      .apx-bar-row .blabel{font-size:1rem; font-weight:700; color:var(--ink); line-height:1.45}
+      .apx-bar-row .btrack{height:18px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); overflow:hidden}
+      .apx-bar-row .btrack>i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--title)); min-width:4px}
+      .apx-bar-row .bval{font-size:.98rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.5; text-align:right}
+      .apx-bar-row .bval b{color:var(--ink)}
+      @media (max-width:760px){
+        .apx-bar-row{grid-template-columns:1fr; gap:.25rem}
+        .apx-bar-row .bval{text-align:left; white-space:normal}
+      }
+      /* 成品分類圓餅圖 */
+      .apx-donut-wrap{display:grid; grid-template-columns:250px 1fr; gap:clamp(16px,3vw,34px); align-items:center; margin-top:.4rem}
+      .apx-donut{position:relative; width:230px; height:230px; border-radius:50%; margin:0 auto;
+        background:conic-gradient(#e85d04 0 40.74%, #f2b705 40.74% 66.67%, #43a047 66.67% 81.48%, #7e6bc4 81.48% 92.59%, #3d8bc2 92.59% 100%)}
+      .apx-donut::after{content:""; position:absolute; inset:52px; border-radius:50%; background:var(--surface); border:1px solid var(--line)}
+      .apx-donut .dc{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2; text-align:center}
+      .apx-donut .dc .n{font-size:2.3rem; font-weight:900; line-height:1.1; color:var(--ink)}
+      .apx-donut .dc .t{font-size:.98rem; color:var(--ink-mute); font-weight:700}
+      .apx-legend{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.55rem}
+      .apx-legend li{display:flex; gap:.6rem; align-items:baseline; font-size:1rem; color:var(--ink-soft); line-height:1.6}
+      .apx-legend .dot{flex:0 0 auto; width:14px; height:14px; border-radius:4px; transform:translateY(2px)}
+      .apx-legend b{color:var(--ink)}
+      .apx-legend .cnt{font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums}
+      .apx-reps{margin:.85rem 0 0; color:var(--ink-mute); font-size:.88rem; line-height:1.75}
+      .apx-reps b{color:var(--ink-soft)}
+      .apx-doclist{margin:.6rem 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.45rem .9rem}
+      .apx-doclist li{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.5rem .8rem; font-size:.98rem; color:var(--ink-soft); line-height:1.55}
+      .apx-doclist li b{color:var(--accent); margin-right:.35rem}
+      @media (max-width:760px){
+        .apx-donut-wrap{grid-template-columns:1fr}
+        .apx-doclist{grid-template-columns:1fr}
+        .apx-stats{grid-template-columns:1fr 1fr}
+      }
+      @media (max-width:480px){ .apx-stats{grid-template-columns:1fr} }
+      /* 省 Token 五重點 */
+      .apx-five{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem; counter-reset:apx}
+      .apx-five li{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.65rem .95rem; line-height:1.65; font-size:1rem; color:var(--ink-soft); display:flex; gap:.8rem; align-items:flex-start}
+      .apx-five li .n{flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.05rem}
+      .apx-five li b{color:var(--ink)}
+      .apx-three{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,20px); margin-top:1rem}
+      @media (max-width:760px){ .apx-three{grid-template-columns:1fr} }
+      /* Skill 下載框（比照成果／附件框規格） */
+      .apx-dl{margin-top:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.08)}
+      .apx-dl h3{margin:0 0 .35rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink); display:flex; align-items:center; gap:.55rem; flex-wrap:wrap}
+      .apx-dl h3 .apx-label{display:inline-block; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.15rem .65rem; font-size:.82rem; font-weight:900}
+      .apx-dl p{margin:0 0 .8rem; color:var(--ink-soft); line-height:1.8; font-size:1.02rem}
+      .apx-dl .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin-top:0}
+      .apx-dl .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
+      .apx-dl .fine{margin:.8rem 0 0; color:var(--ink-mute); font-size:.88rem; line-height:1.75}
+      .apx-dl .fine a{color:var(--accent); font-weight:700; word-break:break-all; text-decoration:underline; text-underline-offset:3px}
+
       /* 底列控制 */
       .navbar{display:flex; align-items:center; gap:.7rem; padding:.55rem .9rem calc(.55rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); background:var(--bar-bg); border-top:1px solid var(--line); flex:0 0 auto}
       .nav-btn{cursor:pointer; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:.5rem 1.15rem; font:700 .95rem var(--font); min-width:96px}
@@ -503,7 +578,6 @@
           </div>
           <div class="v3-dl-row">
             <a class="dl-btn" href="assets/muse-example-60s.mp4" download="muse-example-60s.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>下載影片（MP4）</a>
-            <span class="v3-meta">60 秒・1280×720・約 19 MB・字幕已燒入畫面；翻頁時影片會自動暫停</span>
           </div>
           <h3 class="v3-h3">這支影片是怎麼做的</h3>
           <div class="v3-table-wrap">
@@ -1570,11 +1644,140 @@ workspace/video-example-60s/
         </div>
       </section>
 
+      <!-- 33 附錄：今天的用量與省 Token 工作法 -->
+      <section class="slide apx no-fit" data-note="這頁是今天實測的數據，重點不是數字本身，是讓學員看到重讀上下文有多貴，以及分聊、外存、檢查點三招就能省下來；提醒學員回去先從開新對話做起。">
+        <div class="wrap">
+          <span class="tag">附錄</span>
+          <h2>附錄：今天的用量與<span class="hl">省 Token 工作法</span></h2>
+          <p class="lede">2026-12-10 當天統計，統計時間 23:26 左右，週期從當天 09:12 開始。以下數字都是當天實測，不是估算。</p>
+
+          <!-- 一、整體用量 -->
+          <div class="apx-sec">
+            <h3><span class="apx-no">一</span>整體用量</h3>
+            <div class="apx-quota">
+              <div class="qrow"><b>免費每週額度</b>（目前沒有訂閱）已用 <span class="qbig">63%</span>，剩 37%，下次重置 12/17 09:12</div>
+              <div class="apx-track" role="img" aria-label="免費每週額度已用 63%，剩 37%"><i style="width:63%"></i></div>
+              <div class="apx-track-labels"><span>已用 63%</span><span>剩 37%</span></div>
+              <div class="qrow" style="margin-top:.8rem"><b>額外 token</b> 已用 <span class="qbig">0%</span>，還剩 31B</div>
+              <div class="apx-track" role="img" aria-label="額外 token 已用 0%，還剩 31B"><i style="width:0%"></i></div>
+              <div class="apx-track-labels"><span>已用 0%</span><span>還剩 31B</span></div>
+            </div>
+            <div class="apx-stats">
+              <div class="apx-stat"><div class="big">233,689,246</div><div class="cap">內部診斷總量（token）</div></div>
+              <div class="apx-stat"><div class="big">444 則</div><div class="cap">今天的訊息總數</div></div>
+              <div class="apx-stat"><div class="big">232,252,686</div><div class="cap">輸入 token</div></div>
+              <div class="apx-stat"><div class="big">1,436,560</div><div class="cap">輸出 token</div></div>
+            </div>
+            <div class="apx-bars" style="margin-top:1rem" role="img" aria-label="輸入與輸出對比：輸入 232,252,686 token，輸出 1,436,560 token，輸入約為輸出的 162 倍">
+              <div class="apx-bar-row">
+                <span class="blabel">輸入</span>
+                <span class="btrack"><i style="width:100%"></i></span>
+                <span class="bval"><b>232,252,686</b> token</span>
+              </div>
+              <div class="apx-bar-row">
+                <span class="blabel">輸出</span>
+                <span class="btrack"><i style="width:0.62%"></i></span>
+                <span class="bval"><b>1,436,560</b> token</span>
+              </div>
+            </div>
+            <p class="apx-note">輸入約為輸出的 <b>162 倍</b>。官方只給百分比，不給精確 token 餘額；內部數字是重讀上下文的累計，不是帳單數字。</p>
+          </div>
+
+          <!-- 二、今天成品 27 件 -->
+          <div class="apx-sec">
+            <h3><span class="apx-no">二</span>今天成品 27 件</h3>
+            <div class="apx-donut-wrap">
+              <div class="apx-donut" role="img" aria-label="成品分類圓餅圖：文件檔 11 件、網站 7 件、Skill 4 件、其他規劃與設定 3 件、影片 2 件，共 27 件">
+                <div class="dc"><span class="n">27</span><span class="t">件成品</span></div>
+              </div>
+              <ul class="apx-legend">
+                <li><span class="dot" style="background:#e85d04"></span><span><b>文件檔</b> <span class="cnt">11 件</span>（40.7%）</span></li>
+                <li><span class="dot" style="background:#f2b705"></span><span><b>網站</b> <span class="cnt">7 件</span>（25.9%）</span></li>
+                <li><span class="dot" style="background:#43a047"></span><span><b>Skill</b> <span class="cnt">4 件</span>（14.8%）</span></li>
+                <li><span class="dot" style="background:#7e6bc4"></span><span><b>其他規劃與設定</b> <span class="cnt">3 件</span>（11.1%）</span></li>
+                <li><span class="dot" style="background:#3d8bc2"></span><span><b>影片</b> <span class="cnt">2 件</span>（7.4%）</span></li>
+              </ul>
+            </div>
+            <p class="apx-reps"><b>網站 7 件：</b>田尾 HTML 簡報 11 頁、田尾 Google 簡報 10 頁、Muse 介紹簡報 32 頁、AI 時代的閱讀教學 10 頁、班級閱讀紀錄空間版、班級閱讀紀錄公開版 Firebase、芋圓動態頭像展示頁。<b>Skill 4 件：</b>redflame-teaching-html-slides 安裝、impeccable v4.13.1 安裝、video-generation-skill、muse-slides-skill。<b>影片 2 件：</b>Muse 60 秒範例影片、布農族 60 秒宣傳影片。<b>其他規劃與設定 3 件：</b>東京寒假行程比較表、週末科博館加採購計畫加清單、每日早上 07:00 例行檢查設定。</p>
+            <p class="apx-reps" style="margin-top:.9rem"><b>文件檔 11 件，逐項列出：</b></p>
+            <ul class="apx-doclist">
+              <li><b>1</b>Muse 簡報完整提示詞 .md</li>
+              <li><b>2</b>田尾流程表 .md</li>
+              <li><b>3</b>田尾 PPTX</li>
+              <li><b>4</b>植物備課包 PDF 6 頁</li>
+              <li><b>5</b>分數加減分層練習 PDF 7 頁</li>
+              <li><b>6</b>校外教學行前檢查清單 PDF 1 頁</li>
+              <li><b>7</b>給家長逐字稿 .md</li>
+              <li><b>8</b>給家長重點摘要 A4 .md</li>
+              <li><b>9</b>給家長精華語音 MP3 42 秒</li>
+              <li><b>10</b>紅焰 17 秒測試音檔</li>
+              <li><b>11</b>Muse 影片生成提示詞 .md 218 行</li>
+            </ul>
+            <p class="apx-note">另外 31 張原創情境插圖（Muse 簡報 16 張加 5 張生活應用、AI 閱讀教學 10 張）是簡報內嵌素材，不重複計入 27 件。</p>
+          </div>
+
+          <!-- 三、各對話 token -->
+          <div class="apx-sec">
+            <h3><span class="apx-no">三</span>各對話 token 長條圖</h3>
+            <div class="apx-bars">
+              <div class="apx-bar-row"><span class="blabel">主對話</span><span class="btrack"><i style="width:100%"></i></span><span class="bval"><b>146,299,278</b> token・今天 62.60%・本週 39.44%</span></div>
+              <div class="apx-bar-row"><span class="blabel">影片生成對話</span><span class="btrack"><i style="width:11.97%"></i></span><span class="bval"><b>17,511,751</b> token・今天 7.49%・本週 4.72%</span></div>
+              <div class="apx-bar-row"><span class="blabel">班級閱讀紀錄對話</span><span class="btrack"><i style="width:8.37%"></i></span><span class="bval"><b>12,251,792</b> token・今天 5.24%・本週 3.30%</span></div>
+              <div class="apx-bar-row"><span class="blabel">AI 閱讀教學對話</span><span class="btrack"><i style="width:6.70%"></i></span><span class="bval"><b>9,806,714</b> token・今天 4.20%・本週 2.64%</span></div>
+              <div class="apx-bar-row"><span class="blabel">東京行程對話</span><span class="btrack"><i style="width:4.41%"></i></span><span class="bval"><b>6,456,926</b> token・今天 2.76%・本週 1.74%</span></div>
+              <div class="apx-bar-row"><span class="blabel">ElevenLabs 確認對話</span><span class="btrack"><i style="width:2.18%"></i></span><span class="bval"><b>3,183,054</b> token・今天 1.36%・本週 0.86%</span></div>
+              <div class="apx-bar-row"><span class="blabel">植物備課對話</span><span class="btrack"><i style="width:1.72%"></i></span><span class="bval"><b>2,522,772</b> token・今天 1.08%・本週 0.68%</span></div>
+              <div class="apx-bar-row"><span class="blabel">家長信整理對話</span><span class="btrack"><i style="width:1.51%"></i></span><span class="bval"><b>2,204,784</b> token・今天 0.94%・本週 0.59%</span></div>
+              <div class="apx-bar-row"><span class="blabel">校外教學對話</span><span class="btrack"><i style="width:1.18%"></i></span><span class="bval"><b>1,729,497</b> token・今天 0.74%・本週 0.47%</span></div>
+              <div class="apx-bar-row"><span class="blabel">分數練習對話</span><span class="btrack"><i style="width:1.15%"></i></span><span class="bval"><b>1,679,857</b> token・今天 0.72%・本週 0.45%</span></div>
+              <div class="apx-bar-row"><span class="blabel">週末採購科博館對話</span><span class="btrack"><i style="width:0.60%"></i></span><span class="bval"><b>873,172</b> token・今天 0.37%・本週 0.24%</span></div>
+              <div class="apx-bar-row"><span class="blabel">每日檢查設定對話</span><span class="btrack"><i style="width:0.42%"></i></span><span class="bval"><b>610,225</b> token・今天 0.26%・本週 0.16%</span></div>
+            </div>
+            <p class="apx-note">各對話是共用上下文，<b>不可加總</b>。未歸屬的子代理與背景工作 26,979,327 token，佔今天 11.54%，佔本週 7.27%。</p>
+          </div>
+
+          <!-- 四、為什麼輸入會暴增與省 Token 工作法 -->
+          <div class="apx-sec">
+            <h3><span class="apx-no">四</span>為什麼輸入會暴增：貴的是重讀</h3>
+            <p class="case"><span class="clabel">關鍵觀念</span>每一輪都要重讀整段對話歷史、系統提示、MEMORY.md、目標和上一輪工具回傳內容，貴的是重讀。最貴的是同一個大檔案貼很多次、同一張截圖傳很多次、一個主對話混了五六個專案。</p>
+            <p style="margin:1rem 0 .6rem; font-weight:900; color:var(--ink); font-size:1.02rem; line-height:1.6">context-token-saver 五個重點</p>
+            <ol class="apx-five">
+              <li><span class="n">1</span><span><b>一個對話只做一個成品</b>，新專案開新對話。</span></li>
+              <li><span class="n">2</span><span><b>狀態寫進 STATE.md，最多 30 行</b>，只寫目標、已完成、待辦、檔案路徑、已確認決定、未驗證限制。</span></li>
+              <li><span class="n">3</span><span><b>超過 20 輪或同一成品改 3 次以上就做檢查點</b>，寫 10 行交接摘要，開新對話接續。</span></li>
+              <li><span class="n">4</span><span><b>只傳檔案路徑與差異，不貼全文</b>；截圖存檔重命名後只用檔名指稱，不重傳。</span></li>
+              <li><span class="n">5</span><span><b>子代理只回結果摘要</b>，不收中間 log。</span></li>
+            </ol>
+            <p style="margin:1.1rem 0 .6rem; font-weight:900; color:var(--ink); font-size:1.02rem; line-height:1.6">使用者要配合的三件事</p>
+            <div class="apx-three">
+              <div class="card t1"><h3>新主題開新對話</h3><p>一個主題一個對話，不把所有事都擠在同一個主對話裡。</p></div>
+              <div class="card t2"><h3>說頁碼和內容就好</h3><p>要改東西時，說清楚改哪一頁、改什麼，不必重貼全文。</p></div>
+              <div class="card t3"><h3>做到段落先喊停存檔</h3><p>告一段落就先存檔、下檢查點，下次接續更省。</p></div>
+            </div>
+          </div>
+
+          <!-- 五、Skill 下載 -->
+          <div class="apx-sec">
+            <h3><span class="apx-no">五</span>把這套工作法帶回去用</h3>
+            <div class="apx-dl">
+              <h3><span class="apx-label">Skill 下載</span>context-token-saver 省 Token 工作法</h3>
+              <p>ZIP 檔 context-token-saver.zip，6,698 bytes，7 個檔案，解壓後為 context-token-saver/ 資料夾，含 SKILL.md、README.md、references/ 三份模板（檢查點摘要、交接開場、開始前清單）。</p>
+              <a class="dl-btn" href="assets/context-token-saver.zip" download="context-token-saver.zip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                下載 Skill ZIP
+              </a>
+            </div>
+          </div>
+
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
     </main>
 
     <nav class="navbar" aria-label="投影片導覽">
       <button class="nav-btn" id="btnPrev" type="button">← 上一頁</button>
-      <span class="pagenum" id="pageNum">1 / 32</span>
+      <span class="pagenum" id="pageNum">1 / 33</span>
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
       <div class="spacer"></div>
       <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
