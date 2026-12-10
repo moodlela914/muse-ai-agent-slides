@@ -131,6 +131,15 @@
       .s18-audio-label{display:block; font-weight:900; color:var(--ink); font-size:.98rem; margin-bottom:.55rem}
       .s18-audio-label small{font-weight:600; color:var(--ink-mute); font-size:.88rem; margin-left:.4rem}
       .s18-audio audio{display:block; width:100%; height:44px}
+      /* 第 20 頁成果檔下載 */
+      .s20-files{margin-top:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.08)}
+      .s20-files h3{margin:0 0 .35rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink); display:flex; align-items:center; gap:.55rem; flex-wrap:wrap}
+      .s20-files h3 .s20-label{display:inline-block; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.15rem .65rem; font-size:.82rem; font-weight:900}
+      .s20-files p{margin:0 0 .8rem; color:var(--ink-soft); line-height:1.8; font-size:1.02rem}
+      .s20-files .s20-meta{margin:0 0 .8rem; color:var(--ink-mute); font-size:.95rem; line-height:1.7}
+      .s20-dl-row{display:flex; flex-wrap:wrap; gap:.6rem}
+      .s20-dl-row .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin-top:0}
+      .s20-dl-row .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
       /* 第 14 頁移除實際案例後重新排版：拉開要點間距、放大提示詞區，讓右欄與左圖平衡置中，不留空洞 */
       .s14 .split{align-items:center}
       .s14 .bullets{gap:.9rem; margin-bottom:1.4rem}
@@ -918,7 +927,7 @@
       </section>
 
       <!-- 20 教育一 備課 -->
-      <section class="slide" data-note="備課提示詞的關鍵是把年級、單元、節數和學生程度一次講清楚。提醒：AI 找的資料要附來源，老師要自己點開確認。">
+      <section class="slide" data-note="備課提示詞的關鍵是把年級、單元、節數和學生程度一次講清楚。提醒：AI 找的資料要附來源，老師要自己點開確認。本頁下方附有實際成果檔：上方提示詞做出的完整備課包 PDF（共 6 頁，含教材資源、40 分鐘教案、一般版學習單與簡化版學習單），點按鈕就能下載，現場可以直接打開給學員看成品。">
         <div class="wrap">
           <span class="tag">教育現場・一</span>
           <h2>備課：<span class="hl">找資料、做教材、一次到位</span></h2>
@@ -938,6 +947,14 @@
                 <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
                 <p>我是國小五年級自然科老師，下週要教「植物的構造與功能」。請幫我備課：一、先找三份可信的教材或影片，附上來源連結並各寫一句摘要；二、設計一節 40 分鐘的課：5 分鐘引起動機、15 分鐘觀察校園植物、15 分鐘分組發表、5 分鐘總結；三、做一張學習單，包含觀察紀錄表和 3 題形成性評量；四、同一份內容再幫我做一個給學習較慢學生的簡化版。</p>
               </div>
+            </div>
+          </div>
+          <div class="s20-files">
+            <h3><span class="s20-label">成果檔</span>植物的構造與功能・五年級自然備課包</h3>
+            <p>上面這組提示詞實際做出的完整成品：從教材資源、40 分鐘教案，到可以直接列印發給學生的學習單與簡化版，都收在這一份 PDF 裡。</p>
+            <p class="s20-meta">plant-structure-worksheet-grade5.pdf・PDF 文件・共 6 頁・內容包含：3 份可信教材與影片、一節課教案（40 分鐘）、一般版學習單（觀察紀錄表＋3 題形成性評量）、簡化版學習單</p>
+            <div class="s20-dl-row">
+              <a class="dl-btn" href="assets/plant-structure-worksheet-grade5.pdf" download="plant-structure-worksheet-grade5.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>下載成果檔（PDF）</a>
             </div>
           </div>
           <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
