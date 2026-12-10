@@ -91,7 +91,7 @@
       .chip.hot{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
 
       /* 講者頁 */
-      .speaker-grid{display:grid; grid-template-columns:290px 1fr; gap:clamp(16px,3vw,36px); align-items:start; margin-top:1.2rem}
+      .speaker-grid{display:grid; grid-template-columns:290px 1fr; gap:clamp(16px,3vw,36px); align-items:center; margin-top:1.2rem}
       .speaker-photo{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:14px; box-shadow:var(--shadow); text-align:center}
       .speaker-photo img{width:100%; height:auto; border-radius:14px; display:block}
       .speaker-photo .who{font-weight:900; font-size:1.35rem; margin:.7rem 0 .1rem; color:var(--ink)}
@@ -102,23 +102,21 @@
       .now-list li{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.55rem .8rem; font-weight:600; font-size:.95rem; line-height:1.5}
       .speaker-block p{margin:0; color:var(--ink-soft); line-height:1.85; font-size:1rem}
 
-      /* 圖文版面 */
-      .split{display:grid; grid-template-columns:400px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.3rem; align-items:start}
+      /* 圖文版面：左右兩欄時以左圖為準，右欄文字與圖片上下置中對齊（兩欄共用同一垂直中心） */
+      .split{display:grid; grid-template-columns:400px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.3rem; align-items:center}
       .split figure{margin:0; border-radius:20px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line)}
       .split figure img{width:100%; height:auto; display:block}
       .split figure figcaption{padding:.55rem .9rem; font-size:.85rem; color:var(--ink-mute); background:var(--surface)}
       .bullets{list-style:none; margin:0 0 1rem; padding:0; display:flex; flex-direction:column; gap:.6rem}
-      .bullets li{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.65rem .95rem; line-height:1.65; color:var(--ink-soft)}
+      .bullets li{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.65rem .95rem; line-height:1.65; font-size:1rem; color:var(--ink-soft)}
       .bullets li b{color:var(--ink)}
-      .case{background:var(--tint3); border:1px solid var(--line); border-radius:14px; padding:.75rem .95rem; line-height:1.7; color:var(--ink-soft); margin:0 0 1rem}
+      .case{background:var(--tint3); border:1px solid var(--line); border-radius:14px; padding:.75rem .95rem; line-height:1.7; font-size:1rem; color:var(--ink-soft); margin:0 0 1rem}
       html[data-theme="dark"] .case{color:var(--ink-soft)}
       .case b{color:var(--ink)}
       .case .clabel{display:inline-block; font-weight:900; color:var(--accent); margin-right:.5rem}
-      /* 第 18 頁移除不相關案例後重新排版：拉開要點間距、放大提示詞區，讓右欄與左圖平衡置中 */
-      .s18 .split{align-items:center}
-      .s18 .bullets{gap:.9rem; margin-bottom:1.4rem}
-      .s18 .bullets li{padding:.95rem 1.1rem; line-height:1.8; font-size:1.02rem}
-      .s18 .prompt{padding:1.15rem 1.2rem}
+      /* 第 18 頁：不另設字級覆寫。要點、提示詞、圖說一律使用全簡報共用的基礎字級，
+         與第 13、15、16、17 頁完全相同——同層級內容在每一頁都一樣大。
+         本頁停用等比縮小（no-fit），內容較高時改捲動 */
       /* 第 18 頁成果範例下載 */
       .s18-files{margin-top:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.08)}
       .s18-files h3{margin:0 0 .35rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink); display:flex; align-items:center; gap:.55rem; flex-wrap:wrap}
@@ -158,17 +156,15 @@
       .s22-dl-row{display:flex; flex-wrap:wrap; gap:.6rem}
       .s22-dl-row .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin-top:0}
       .s22-dl-row .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
-      /* 第 14 頁移除實際案例後重新排版：拉開要點間距、放大提示詞區，讓右欄與左圖平衡置中，不留空洞 */
-      .s14 .split{align-items:center}
-      .s14 .bullets{gap:.9rem; margin-bottom:1.4rem}
-      .s14 .bullets li{padding:.95rem 1.1rem; line-height:1.8; font-size:1.02rem}
-      .s14 .prompt{padding:1.15rem 1.2rem}
+      /* 第 20–22 頁（教育現場一至三）：同樣不另設字級覆寫，使用全簡報共用的基礎字級；
+         停用等比縮小（no-fit），內容較高時改捲動 */
+      /* 第 14 頁：不另設字級覆寫，使用全簡報共用的基礎字級；左右兩欄由 .split 統一置中對齊 */
       /* 第 11 頁進階發布說明 */
       .gh-box{margin-top:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.05rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.08)}
-      .gh-box h3{margin:0 0 .55rem; font-size:1.18rem; font-weight:900; line-height:1.45; color:var(--ink)}
+      .gh-box h3{margin:0 0 .55rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink)}
       .gh-box h3 .gh-label{display:inline-block; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.15rem .65rem; font-size:.82rem; font-weight:900; vertical-align:.12em; margin-right:.5rem}
-      .gh-box p{margin:0 0 .6rem; color:var(--ink-soft); line-height:1.85; font-size:1.05rem}
-      .gh-box ol{margin:.4rem 0 .8rem; padding-left:1.3rem; color:var(--ink-soft); line-height:1.85; font-size:1.05rem}
+      .gh-box p{margin:0 0 .6rem; color:var(--ink-soft); line-height:1.85; font-size:1.02rem}
+      .gh-box ol{margin:.4rem 0 .8rem; padding-left:1.3rem; color:var(--ink-soft); line-height:1.85; font-size:1.02rem}
       .gh-box ol li{margin-bottom:.25rem}
       .gh-box a{color:var(--accent); font-weight:700; word-break:break-all; text-decoration:underline; text-underline-offset:3px}
       .gh-box .gh-example{margin:0; background:var(--tint3); border:1px solid var(--line); border-radius:12px; padding:.75rem .95rem; line-height:1.8}
@@ -219,7 +215,7 @@
       .attach-icon{flex:0 0 auto; width:52px; height:52px; border-radius:14px; background:var(--surface2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent)}
       .attach-icon svg{width:28px; height:28px}
       .attach-title{flex:1 1 260px; min-width:0}
-      .attach-title h3{margin:0 0 .25rem; font-size:1.18rem; font-weight:900; line-height:1.45; color:var(--ink)}
+      .attach-title h3{margin:0 0 .25rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink)}
       .attach-title p{margin:0; color:var(--ink-mute); font-size:.95rem; line-height:1.6}
       .attach-file{font-weight:700; color:var(--ink-soft)}
       .attach-body{margin-top:.9rem; color:var(--ink-soft); line-height:1.8; font-size:1.02rem}
@@ -294,18 +290,10 @@
         .shots.duo{grid-template-columns:1fr}
         .shot img.fh{height:auto}
       }
-      /* 介面單元（第 4–11 頁）統一字級：比照第 13 頁的本文尺度，各頁加 no-fit 停用等比縮小，
-         內容較高時改捲動，確保筆電、手機、投影跨平台都維持相同可讀字級 */
-      .iface .lede{font-size:clamp(1.05rem,1.7vw,1.22rem)}
-      .iface .bullets li{font-size:1.15rem; line-height:1.8; padding:.85rem 1.1rem}
-      .iface .case{font-size:1.08rem; line-height:1.85; padding:.9rem 1.1rem}
-      .iface .card p{font-size:1.05rem; line-height:1.8}
-      .iface .card h3{font-size:clamp(1.12rem,2vw,1.4rem)}
-      .iface .shot figcaption{font-size:1rem; line-height:1.7; padding:.65rem .95rem}
-      .iface .split figure figcaption{font-size:1rem; line-height:1.7; padding:.65rem .95rem}
-      .iface .prompt p{font-size:1.05rem}
+      /* 介面單元（第 4–11 頁）：不另設字級覆寫，導言、要點、案例、卡片、提示詞、圖說
+         一律使用全簡報共用的基礎字級；各頁加 no-fit 停用等比縮小，內容較高時改捲動 */
       /* 第 4 頁介面總覽：截圖放左欄，右欄六張說明卡維持三欄兩列 */
-      .nav4 .nav-layout{display:grid; grid-template-columns:290px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.3rem; align-items:start}
+      .nav4 .nav-layout{display:grid; grid-template-columns:290px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.3rem; align-items:center}
       .nav4 .nav-layout .grid3{margin-top:0}
       @media (max-width:900px){
         .nav4 .nav-layout{grid-template-columns:1fr}
@@ -314,15 +302,11 @@
       @media (max-width:560px){
         .nav4 .nav-layout .grid3{grid-template-columns:1fr}
       }
-      /* 第 5 頁聊天室：右欄說明文字放大、下方截圖改兩欄＋一張全寬以原始比例顯示；
-         本頁停用等比縮小（見 fitSlide 的 no-fit），內容較高時改捲動，確保文字與截圖可讀 */
+      /* 第 7 頁聊天室：字級使用全簡報共用的基礎字級，不另放大；
+         僅保留版面結構——左欄截圖 360px、下方截圖兩欄＋一張全寬以原始比例顯示。
+         本頁停用等比縮小（no-fit），內容較高時改捲動 */
       .chat5 .split{grid-template-columns:360px 1fr}
-      .chat5 .bullets{gap:.85rem}
-      .chat5 .bullets li{font-size:1.24rem; line-height:1.8; padding:.95rem 1.15rem; border-radius:16px}
-      .chat5 .case{font-size:1.16rem; line-height:1.85; padding:1rem 1.15rem}
-      .chat5 .split figure figcaption{font-size:.98rem; line-height:1.65; padding:.65rem .95rem}
       .chat5 .shots{grid-template-columns:1fr 1fr}
-      .chat5 .shots .shot figcaption{font-size:1.04rem; line-height:1.7; padding:.7rem 1rem}
       .chat5 .shots .shot.wide{grid-column:1 / -1}
       .chat5 .shots .shot.wide img{width:min(100%,840px); align-self:center}
       @media (max-width:900px){
@@ -887,7 +871,7 @@
       </section>
 
       <!-- 18 能力六 語音影音 -->
-      <section class="slide s18" data-note="現場可以播一小段語音訊息示範。提醒：聲音成品先聽過再傳給家長或學生，內容確認比速度重要。本頁下方附有實際成果範例三個檔案：給家長的一封信逐字稿、一頁 A4 重點摘要 PDF、精華語音 MP3；精華語音可直接在頁面上按播放收聽，也可點按鈕下載，另外兩個檔案點按鈕下載。">
+      <section class="slide s18 no-fit" data-note="現場可以播一小段語音訊息示範。提醒：聲音成品先聽過再傳給家長或學生，內容確認比速度重要。本頁下方附有實際成果範例三個檔案：給家長的一封信逐字稿、一頁 A4 重點摘要 PDF、精華語音 MP3；精華語音可直接在頁面上按播放收聽，也可點按鈕下載，另外兩個檔案點按鈕下載。">
         <div class="wrap">
           <span class="tag">能力六</span>
           <h2>語音・圖片・影音：<span class="hl">不只是文字</span></h2>
@@ -945,7 +929,7 @@
       </section>
 
       <!-- 20 教育一 備課 -->
-      <section class="slide" data-note="備課提示詞的關鍵是把年級、單元、節數和學生程度一次講清楚。提醒：AI 找的資料要附來源，老師要自己點開確認。本頁下方附有實際成果檔：上方提示詞做出的完整備課包 PDF（共 6 頁，含教材資源、40 分鐘教案、一般版學習單與簡化版學習單），點按鈕就能下載，現場可以直接打開給學員看成品。">
+      <section class="slide edu no-fit" data-note="備課提示詞的關鍵是把年級、單元、節數和學生程度一次講清楚。提醒：AI 找的資料要附來源，老師要自己點開確認。本頁下方附有實際成果檔：上方提示詞做出的完整備課包 PDF（共 6 頁，含教材資源、40 分鐘教案、一般版學習單與簡化版學習單），點按鈕就能下載，現場可以直接打開給學員看成品。">
         <div class="wrap">
           <span class="tag">教育現場・一</span>
           <h2>備課：<span class="hl">找資料、做教材、一次到位</span></h2>
@@ -980,7 +964,7 @@
       </section>
 
       <!-- 21 教育二 班級經營 -->
-      <section class="slide" data-note="班級經營最花時間的往往是文字往返。提醒學員：家長訊息寄出前自己再讀一次，AI 寫的是草稿，最後把關的是老師。本頁下方附有實際成果檔：上方提示詞做出的校外教學行前檢查清單 PDF（共 1 頁，含 10 項檢查項目、出發前逐項打勾），點按鈕就能下載，現場可以直接打開給學員看成品。">
+      <section class="slide edu no-fit" data-note="班級經營最花時間的往往是文字往返。提醒學員：家長訊息寄出前自己再讀一次，AI 寫的是草稿，最後把關的是老師。本頁下方附有實際成果檔：上方提示詞做出的校外教學行前檢查清單 PDF（共 1 頁，含 10 項檢查項目、出發前逐項打勾），點按鈕就能下載，現場可以直接打開給學員看成品。">
         <div class="wrap">
           <span class="tag">教育現場・二</span>
           <h2>班級經營：<span class="hl">聯絡事項與回饋整理</span></h2>
@@ -1015,7 +999,7 @@
       </section>
 
       <!-- 22 教育三 個別化練習 -->
-      <section class="slide" data-note="差異化練習是 AI 在教室裡最實用的切入點。提醒：題目和詳解要自己驗算過一次，尤其是數學，確認無誤再發給學生。本頁下方附有實際成果檔：上方提示詞做出的分數加減分層練習學習單 PDF（學生版 3 頁＋教師版詳解），點按鈕就能下載，現場可以直接打開給學員看成品。">
+      <section class="slide edu no-fit" data-note="差異化練習是 AI 在教室裡最實用的切入點。提醒：題目和詳解要自己驗算過一次，尤其是數學，確認無誤再發給學生。本頁下方附有實際成果檔：上方提示詞做出的分數加減分層練習學習單 PDF（學生版 3 頁＋教師版詳解），點按鈕就能下載，現場可以直接打開給學員看成品。">
         <div class="wrap">
           <span class="tag">教育現場・三</span>
           <h2>學生學習：<span class="hl">每個孩子都有合適的練習</span></h2>
@@ -1230,7 +1214,9 @@
         }catch(e){}
       }
 
-      /* 等比例適配：內容比舞台高時等比縮小完整呈現；比例過小才保留捲動 */
+      /* 全簡報統一：停用等比縮小，所有頁面一律原始字級呈現；
+         內容比舞台高時改捲動（has-scroll 顯示捲動提示），確保每一頁字級一致、
+         筆電／手機／投影跨平台觀看體驗相同 */
       function fitSlide(slide){
         var wrap = slide.querySelector(".wrap");
         if (!wrap) return;
@@ -1238,23 +1224,6 @@
         wrap.style.transform = "";
         slide.style.overflowY = "";
         delete slide.dataset.fitted;
-        if (slide.classList.contains("no-fit")){
-          slide.classList.toggle("has-scroll", slide.scrollHeight > slide.clientHeight + 8);
-          return;
-        }
-        var cs = window.getComputedStyle(slide);
-        var availH = slide.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-        var availW = slide.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        var w = wrap.offsetWidth, h = wrap.offsetHeight;
-        if (!w || !h || !availH || !availW) return;
-        var s = Math.min(1, availH / h, availW / w);
-        if (s < 1 && s >= 0.55){
-          wrap.style.transformOrigin = "50% 0";
-          wrap.style.transform = "scale(" + s + ")";
-          slide.style.overflowY = "hidden";
-          slide.dataset.fitted = "1";
-          return;
-        }
         slide.classList.toggle("has-scroll", slide.scrollHeight > slide.clientHeight + 8);
       }
       var fitTimer = null;
