@@ -235,13 +235,14 @@
       .result-box p{margin:0}
       .result-box a{color:var(--accent); font-weight:700; word-break:break-all; text-decoration:underline; text-underline-offset:3px}
 
-      /* 第 3 頁先看影片：Muse 官方 logo 連結（連到官網，新分頁開啟）放在標題區右側的空白處，
-         以內容寬度約 60% 為左界、頂端與標題區塊對齊，不貼右上角；標題與導言寬度收在 logo 左側，
+      /* 第 3 頁先看影片：Muse 官方 logo 連結（連到官網，新分頁開啟）放在標題區最右側，
+         右緣切齊內容欄右緣、上緣切齊標題上緣（「先看影片」標籤獨立排在標題列上方，
+         .v3-top 的頂端即標題頂端）；標題與導言寬度收在 logo 左側並保留間距，
          避免文字穿到 logo 底下；影片播放器以整頁內容寬度為基準水平置中；
          字級沿用全簡報共用基礎字級，不另設覆寫；本頁加 no-fit 停用等比縮小，內容較高時改捲動 */
       .v3-top{position:relative; display:flex; align-items:flex-start; gap:1rem}
-      .v3-top>div{max-width:59%}
-      .v3-logo{position:absolute; left:60%; top:0; display:flex; flex-direction:column; align-items:center; gap:.35rem; text-decoration:none; color:var(--ink-mute); font-size:.85rem; font-weight:700; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.7rem .95rem .6rem}
+      .v3-top>div{max-width:calc(100% - 150px)}
+      .v3-logo{position:absolute; right:0; top:0; display:flex; flex-direction:column; align-items:center; gap:.35rem; text-decoration:none; color:var(--ink-mute); font-size:.85rem; font-weight:700; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.7rem .95rem .6rem}
       .v3-logo:hover{border-color:var(--accent); color:var(--accent)}
       .v3-logo img{width:62px; height:62px; display:block}
       .video3 .lede{max-width:56%}
@@ -570,9 +571,9 @@
       <!-- 3 先看影片：60 秒認識 Muse -->
       <section class="slide video3 no-fit" data-note="先放這支 60 秒影片，讓學員對 Muse 先有一個整體畫面，再展開講功能。提醒學員注意影片裡的備課、課堂、生活三個場景，後面都會逐一細講。生成提示詞區塊可以現場展開，給想自己做影片的學員看；影片與提示詞檔案也都能直接下載帶回去。">
         <div class="wrap">
+          <span class="tag">先看影片</span>
           <div class="v3-top">
             <div>
-              <span class="tag">先看影片</span>
               <h2>先看影片：<span class="hl">60 秒認識 Muse</span></h2>
             </div>
             <a class="v3-logo" href="https://muse.ai" target="_blank" rel="noopener" aria-label="前往 Muse 官方網站（在新分頁開啟）">
