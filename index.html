@@ -114,6 +114,11 @@
       html[data-theme="dark"] .case{color:var(--ink-soft)}
       .case b{color:var(--ink)}
       .case .clabel{display:inline-block; font-weight:900; color:var(--accent); margin-right:.5rem}
+      /* 第 18 頁移除不相關案例後重新排版：拉開要點間距、放大提示詞區，讓右欄與左圖平衡置中 */
+      .s18 .split{align-items:center}
+      .s18 .bullets{gap:.9rem; margin-bottom:1.4rem}
+      .s18 .bullets li{padding:.95rem 1.1rem; line-height:1.8; font-size:1.02rem}
+      .s18 .prompt{padding:1.15rem 1.2rem}
 
       /* 提示詞 */
       .prompt{background:var(--prompt-bg); border-radius:16px; padding:1rem 1.1rem; box-shadow:var(--shadow)}
@@ -808,7 +813,7 @@
       </section>
 
       <!-- 18 能力六 語音影音 -->
-      <section class="slide" data-note="現場可以播一小段語音訊息示範。提醒：聲音成品先聽過再傳給家長或學生，內容確認比速度重要。">
+      <section class="slide s18" data-note="現場可以播一小段語音訊息示範。提醒：聲音成品先聽過再傳給家長或學生，內容確認比速度重要。">
         <div class="wrap">
           <span class="tag">能力六</span>
           <h2>語音・圖片・影音：<span class="hl">不只是文字</span></h2>
@@ -823,7 +828,6 @@
                 <li><b>文字變聲音：</b>把通知唸成語音訊息，或做成一集 Podcast。</li>
                 <li><b>圖片與形象：</b>生成教學插圖、設計頭像，還能為頭像加上動態效果。</li>
               </ul>
-              <p class="case"><span class="clabel">實際案例</span>講者的虛擬替身換上新照片後，Muse 為它做了甦醒、待機、工作中、升級慶祝等七種動態反應，還做成一頁展示頁，一次播放全部狀態確認效果。</p>
               <div class="prompt">
                 <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
                 <p>幫我把這段 8 分鐘的錄音整理成三種成品：第一，逐字稿，標出說話的段落；第二，一頁 A4 的重點摘要，用條列寫出結論和待辦；第三，剪出一段 1 分鐘的精華，用我的聲音唸出摘要，做成可以傳給家長的語音訊息。先給我看摘要，我確認內容沒問題再做語音。</p>
