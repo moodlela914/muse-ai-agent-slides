@@ -384,6 +384,9 @@
       .step .sbody p:last-child{margin-bottom:0}
       .step .sbody b{color:var(--ink)}
       @media (prefers-reduced-motion: reduce){ .step summary .chev{transition:none} }
+      /* 第 7 頁專屬：右欄 7 步手風琴整組撐滿左圖（含圖說）的高度並垂直置中；
+         左圖維持原 .split 的置中行為，展開某步使右欄變高時版面照常往下長 */
+      .s7 .steps{align-self:stretch; margin-top:0; justify-content:center}
 
       /* 底列控制 */
       .navbar{display:flex; align-items:center; gap:.7rem; padding:.55rem .9rem calc(.55rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); background:var(--bar-bg); border-top:1px solid var(--line); flex:0 0 auto}
@@ -951,7 +954,7 @@ workspace/video-example-60s/
       </section>
 
       <!-- 7 安全設定 7 步 -->
-      <section class="slide no-fit" data-note="這一頁帶學員動手把 7 步設定做完，順序就是風險從大到小的順序：先認明正版、用副帳號試、權限改一律詢問、關掉協助改善 AI 模型、開雙重驗證、定期檢查、出事照 5 步走。提醒學員：只收到一次換密碼提醒，常是新裝置登入的安全檢查，不等於被盜；真的出事時不要點簡訊或陌生訊息裡的解鎖連結，只走官方管道。">
+      <section class="slide no-fit s7" data-note="這一頁帶學員動手把 7 步設定做完，順序就是風險從大到小的順序：先認明正版、用副帳號試、權限改一律詢問、關掉協助改善 AI 模型、開雙重驗證、定期檢查、出事照 5 步走。提醒學員：只收到一次換密碼提醒，常是新裝置登入的安全檢查，不等於被盜；真的出事時不要點簡訊或陌生訊息裡的解鎖連結，只走官方管道。">
         <div class="wrap">
           <span class="tag">安心使用</span>
           <h2>先設好<span class="hl">這 7 步</span>，再開始用 Muse</h2>
@@ -962,7 +965,7 @@ workspace/video-example-60s/
               <figcaption>設定先做好，出事的機會就小很多</figcaption>
             </figure>
             <div class="steps">
-              <details class="step" open>
+              <details class="step">
                 <summary><span class="n">1</span>先認明正版再下載<span class="chev" aria-hidden="true">▾</span></summary>
                 <div class="sbody">
                   <p>正版認明三件事：名稱 <b>「Muse from Meta」</b>、開發商 <b>「Meta Platforms, Inc.」</b>、圖示是<b>藍色手寫 M</b>；最保險的做法，是從官網 <b>muse.ai</b> 點連結下載。</p>
