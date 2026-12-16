@@ -541,6 +541,7 @@
         <option value="depth">景深掃入</option>
         <option value="glass">玻璃擦拭</option>
         <option value="cinema">電影彈出</option>
+        <option value="stack">卡片堆疊</option>
       </select>
       <button class="tbtn" id="btnFull" type="button" aria-label="全螢幕">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
@@ -1981,7 +1982,7 @@ workspace/video-example-60s/
       "use strict";
       var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
       var total = slides.length;
-      var current = 0, animating = false;
+      var current = 0, animating = false, animToken = 0;
       var stage = document.getElementById("stage");
       var pageNum = document.getElementById("pageNum");
       var progressBar = document.getElementById("progressBar");
@@ -2053,7 +2054,11 @@ workspace/video-example-60s/
           tilt:{out:{transform:"translateY(" + (-dir*45) + "px) rotate(" + (-dir*5) + "deg)",opacity:0},in:{transform:"translateY(" + (dir*75) + "px) rotate(" + (-dir*5) + "deg)",opacity:0}},
           depth:{out:{transform:"perspective(900px) translateX(" + (-dir*25) + "%) translateZ(-260px)",opacity:0},in:{transform:"perspective(900px) translateX(" + (dir*40) + "%) translateZ(-420px)",opacity:0}},
           glass:{out:{filter:"blur(12px)",opacity:0,clipPath:forward?"inset(0 0 0 100%)":"inset(0 100% 0 0)"},in:{filter:"blur(12px)",opacity:0,clipPath:forward?"inset(0 100% 0 0)":"inset(0 0 0 100%)"}},
-          cinema:{out:{transform:"scale(.85)",opacity:0},in:{transform:"scale(.70)",opacity:0}}
+          cinema:{out:{transform:"scale(.85)",opacity:0},in:{transform:"scale(.70)",opacity:0}},
+          /* 卡片堆疊：下一頁頂卡往左抽走、新頁從堆疊補上；上一頁完全鏡像 */
+          stack:forward
+            ? {out:{transform:"translateX(-7%) scale(.98)",opacity:0},in:{transform:"translateY(16px) scale(.96)",opacity:0}}
+            : {out:{transform:"translateY(16px) scale(.96)",opacity:0},in:{transform:"translateX(-7%) scale(.98)",opacity:0}}
         };
         var sel = styles[effect] || styles.fade;
         var outgoing = [Object.assign({}, base), Object.assign({}, base, sel.out)];
@@ -2080,10 +2085,12 @@ workspace/video-example-60s/
         var oldSlide = slides[current];
         var newSlide = slides[index];
         var effect = fxSelect.value;
-        var duration = effect === "zoom" ? 400 : 650;
+        var duration = effect === "zoom" ? 400 : effect === "stack" ? 450 : 650;
         current = index;
         blip();
         if (!animate || reduceMotion.matches || !oldSlide.animate){
+          animToken++;
+          slides.forEach(function(s){ s.style.zIndex = ""; });
           oldSlide.classList.remove("active");
           newSlide.classList.add("active");
           newSlide.scrollTop = 0;
@@ -2094,6 +2101,8 @@ workspace/video-example-60s/
           stage.querySelectorAll(".slide.ghost").forEach(function(g){ g.getAnimations().forEach(function(a){ a.cancel(); }); g.remove(); });
         }
         animating = true;
+        var myToken = ++animToken;
+        slides.forEach(function(s){ s.style.zIndex = ""; });
         var ghost = oldSlide.cloneNode(true);
         ghost.removeAttribute("id");
         ghost.querySelectorAll("audio,video").forEach(function(el){ el.remove(); });
@@ -2105,11 +2114,18 @@ workspace/video-example-60s/
         newSlide.classList.add("active");
         newSlide.scrollTop = 0;
         stage.appendChild(ghost);
+        /* 卡片堆疊上一頁：滑回的前一頁要蓋在退回堆疊的目前頁（ghost）上方 */
+        if (effect === "stack" && !forward) newSlide.style.zIndex = "6";
         var frames = transitionFrames(effect, forward);
-        var opts = {duration:duration, easing:"cubic-bezier(.22,.8,.3,1)", fill:"both"};
+        var opts = {duration:duration, easing:effect === "stack" ? "cubic-bezier(.22,.61,.36,1)" : "cubic-bezier(.22,.8,.3,1)", fill:"both"};
         var aOut = ghost.animate(frames.outgoing, opts);
         var aIn = newSlide.animate(frames.incoming, opts);
-        var done = function(){ if (ghost.parentNode) ghost.remove(); animating = false; };
+        var done = function(){
+          if (ghost.parentNode) ghost.remove();
+          if (myToken !== animToken) return;
+          newSlide.style.zIndex = "";
+          animating = false;
+        };
         var settled = 0;
         [aOut, aIn].forEach(function(a){
           a.onfinish = function(){ if (++settled === 2) done(); };
