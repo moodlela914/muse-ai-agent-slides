@@ -261,19 +261,11 @@
       .v3-h3{margin:1.6rem 0 .75rem; font-size:1.14rem; font-weight:900; line-height:1.45; color:var(--ink)}
       /* 「這支影片是怎麼做的」標題列：標題左、「詳細教程」連結按鈕緊接右側
          （沿用全簡報 .dl-btn 紅焰色膠囊樣式），窄寬度時按鈕換行到標題下方，
-         不擠壓下方分鏡表 */
+         不擠壓下方內容 */
       .v3-h3-row{display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .9rem; margin:1.6rem 0 .75rem}
       .v3-h3-row .v3-h3{margin:0}
       .v3-h3-row .dl-btn{display:inline-flex; align-items:center; gap:.45rem; text-decoration:none; margin-top:0}
       .v3-h3-row .dl-btn svg{width:16px; height:16px; flex:0 0 auto}
-      .v3-table-wrap{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); box-shadow:0 8px 22px rgba(0,0,0,.08)}
-      .v3-table{width:100%; border-collapse:collapse; font-size:.98rem}
-      .v3-table th,.v3-table td{padding:.6rem .85rem; text-align:left; vertical-align:top; line-height:1.65; border-bottom:1px solid var(--line)}
-      .v3-table thead th{background:var(--surface2); color:var(--ink); font-weight:900; white-space:nowrap}
-      .v3-table tbody tr:last-child td{border-bottom:none}
-      .v3-table td{color:var(--ink-soft)}
-      .v3-table .v3-seg{font-weight:900; color:var(--accent); white-space:nowrap}
-      .v3-table .v3-time{white-space:nowrap; color:var(--ink-mute); font-weight:700}
       .v3-details{margin-top:1.5rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.08)}
       .v3-details summary{cursor:pointer; font-weight:900; font-size:1.02rem; line-height:1.6; color:var(--ink)}
       .v3-details summary:hover{color:var(--accent)}
@@ -287,11 +279,6 @@
         .v3-logo{position:static}
         .v3-logo img{width:48px; height:48px}
         .video3 .lede{max-width:64ch}
-        .v3-table thead{display:none}
-        .v3-table,.v3-table tbody,.v3-table tr,.v3-table td{display:block; width:100%}
-        .v3-table tr{padding:.5rem 0; border-bottom:1px solid var(--line)}
-        .v3-table tbody tr:last-child{border-bottom:none}
-        .v3-table td{border-bottom:none; padding:.12rem .85rem}
       }
 
       /* 第 37 頁附錄：用量與省 Token 工作法。圖表全用純 HTML／CSS 繪製，不用外部圖片；
@@ -666,19 +653,6 @@
           <div class="v3-h3-row">
             <h3 class="v3-h3">這支影片是怎麼做的</h3>
             <a class="dl-btn" href="https://moodlela914.github.io/muse-video-making-slides/" target="_blank" rel="noopener" aria-label="詳細教程（在新分頁開啟）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>詳細教程</a>
-          </div>
-          <div class="v3-table-wrap">
-            <table class="v3-table">
-              <thead><tr><th scope="col">段</th><th scope="col">時間</th><th scope="col">畫面</th><th scope="col">旁白</th></tr></thead>
-              <tbody>
-              <tr><td class="v3-seg">第 1 段</td><td class="v3-time">0–10 秒</td><td>明亮教室，橘色機器人揮手打招呼，老師微笑，陽光灑進來</td><td>大家好，我是 Muse，你的個人 AI 助理，隨時陪你工作，也陪你教學。</td></tr>
-              <tr><td class="v3-seg">第 2 段</td><td class="v3-time">10–20 秒</td><td>老師對著平板跟機器人說話，說出備課需求，出現對話泡泡</td><td>只要用說的告訴我需求，我就能幫你備課、整理資料、想出新點子。</td></tr>
-              <tr><td class="v3-seg">第 3 段</td><td class="v3-time">20–30 秒</td><td>機器人快速生成教案、學習單和分層練習，文件輕輕飛到老師手上</td><td>從教案、學習單，到分層練習，都能一次完成，省下好多時間。</td></tr>
-              <tr><td class="v3-seg">第 4 段</td><td class="v3-time">30–40 秒</td><td>老師和學生一起用平板觀察植物，機器人在旁邊協助，課堂氣氛活潑</td><td>課堂上，我也能幫你設計活動、引導討論，讓每個孩子都參與其中。</td></tr>
-              <tr><td class="v3-seg">第 5 段</td><td class="v3-time">40–50 秒</td><td>機器人幫忙排行程、訂房、提醒事項，日曆和地圖浮現</td><td>生活大小事，排行程、訂房、查資訊，也都可以交給我來處理。</td></tr>
-              <tr><td class="v3-seg">第 6 段</td><td class="v3-time">50–60 秒</td><td>夕陽下老師、學生和橘色機器人一起揮手道別，畫面溫暖收尾</td><td>現在就開始，讓 Muse 成為你的專屬數位分身，一起把教學變得更輕鬆。</td></tr>
-              </tbody>
-            </table>
           </div>
           <div class="grid3">
             <div class="card t1"><h3>紅焰旁白</h3><p>旁白用 ElevenLabs 複製聲音「紅焰」生成，6 段分開錄、合計 34.88 秒，共 93.5 點。</p></div>
