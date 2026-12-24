@@ -508,6 +508,20 @@
       .ver-store b{color:var(--ink)}
       @media (max-width:560px){ .ver-table th,.ver-table td{padding:.65rem .55rem} }
 
+      /* 第 38 頁附錄 2：Muse 用法分類索引（比照 iPad 教材附錄 2，iframe 嵌入馬卡龍卡片站，
+         填滿投影片可用高度、頁內捲動篩選搜尋，右上新分頁按鈕備援；字級沿用共用基礎字級） */
+      .appx2 .wrap{justify-content:flex-start}
+      .appx2-head{display:flex; align-items:center; flex-wrap:wrap; gap:.55rem}
+      .appx2-head .tag{margin:0}
+      .appx2-head .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin:0 0 0 auto}
+      .appx2-head .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
+      .appx2 h2{margin-top:.7rem}
+      .appx2 .lede{max-width:none}
+      .appx2-frame{flex:1 1 auto; min-height:320px; margin-top:1rem; border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow)}
+      .appx2-frame iframe{display:block; width:100%; height:100%; border:0}
+      .appx2 .print-only{display:none}
+      @media print{ .appx2-frame,.appx2-head .dl-btn{display:none!important} .appx2 .print-only{display:block} }
+
       @media (max-width:900px){
         .split{grid-template-columns:1fr}
         .split figure{max-width:430px}
@@ -2019,11 +2033,26 @@ workspace/video-example-60s/
         </div>
       </section>
 
+      <!-- 38 附錄 2：Muse 用法分類索引（iframe 嵌入，比照 iPad 教材附錄 2 作法） -->
+      <section class="slide appx2 no-fit" data-note="附錄 2：學員課後依食衣住行育樂找 Muse 用法實例——38 個實例、9 大分類，整理自陳杰揚 Muse 台灣社群索引貼文，點卡片直達原貼文。現場可直接在嵌入頁捲動、篩選分類與搜尋示範；若嵌入載入有問題或被擋，點右上「在新分頁開啟」。點進嵌入頁後方向鍵會捲動索引頁，要翻頁請點下方上一頁／下一頁，或先點簡報空白處再用方向鍵。">
+        <div class="wrap">
+          <div class="appx2-head">
+            <span class="tag">附錄 2</span>
+            <span class="tag">38 實例・9 分類</span>
+            <a class="dl-btn" href="https://moodlela914.github.io/muse-usage-index/" target="_blank" rel="noopener" aria-label="在新分頁開啟 Muse 用法分類索引"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>在新分頁開啟</a>
+          </div>
+          <h2>附錄：Muse 用法分類索引｜<span class="hl">食衣住行育樂</span></h2>
+          <p class="lede">馬卡龍卡片索引，整理自陳杰揚 Muse 台灣社群索引貼文：課後依食衣住行育樂找 Muse 用法實例，點卡片直達原貼文。嵌入頁內可直接捲動、篩選與搜尋。</p>
+          <div class="appx2-frame"><iframe src="https://moodlela914.github.io/muse-usage-index/" title="Muse 用法分類索引｜食衣住行育樂（嵌入網頁，可捲動操作）" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="print-only"><h3>附錄 2：Muse 用法分類索引｜食衣住行育樂</h3><p>38 個實例、9 大分類，整理自陳杰揚 Muse 台灣社群索引貼文；課後依食衣住行育樂找 Muse 用法實例，於簡報附錄 2 嵌入頁或新分頁開啟瀏覽。</p></div>
+        </div>
+      </section>
+
     </main>
 
     <nav class="navbar" aria-label="投影片導覽">
       <button class="nav-btn" id="btnPrev" type="button">← 上一頁</button>
-      <span class="pagenum" id="pageNum">1 / 37</span>
+      <span class="pagenum" id="pageNum">1 / 38</span>
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
       <div class="spacer"></div>
       <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
@@ -2186,7 +2215,7 @@ workspace/video-example-60s/
         slides.forEach(function(s){ s.style.zIndex = ""; });
         var ghost = oldSlide.cloneNode(true);
         ghost.removeAttribute("id");
-        ghost.querySelectorAll("audio,video").forEach(function(el){ el.remove(); });
+        ghost.querySelectorAll("audio,video,iframe").forEach(function(el){ el.remove(); });
         ghost.querySelectorAll("[id]").forEach(function(el){ el.removeAttribute("id"); });
         ghost.classList.remove("active"); ghost.classList.add("ghost");
         ghost.setAttribute("aria-hidden","true");
