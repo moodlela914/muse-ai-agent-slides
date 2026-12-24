@@ -281,7 +281,7 @@
         .video3 .lede{max-width:64ch}
       }
 
-      /* 第 37 頁附錄：用量與省 Token 工作法。圖表全用純 HTML／CSS 繪製，不用外部圖片；
+      /* 第 38 頁附錄：用量與省 Token 工作法。圖表全用純 HTML／CSS 繪製，不用外部圖片；
          字級沿用全簡報共用基礎字級（要點 1rem、卡片內文 0.98rem、圖說 0.85／0.88rem、
          區塊標題 1.14rem、內文 1.02rem）；本頁加 no-fit 停用等比縮小，內容較高時改捲動 */
       .apx-sec{margin-top:1.9rem}
@@ -508,7 +508,31 @@
       .ver-store b{color:var(--ink)}
       @media (max-width:560px){ .ver-table th,.ver-table td{padding:.65rem .55rem} }
 
-      /* 第 38 頁附錄 2：Muse 用法分類索引（比照 iPad 教材附錄 2，iframe 嵌入馬卡龍卡片站，
+      /* 第 35 頁生活應用・六：LINE 動態貼圖。左欄 24 張動態總覽 GIF＋四張小 GIF，
+         右欄製作過程要點，下方實際案例＋完整提示詞全寬；字級沿用全簡報共用基礎字級
+         （要點 1rem、提示詞 0.98rem、圖說 0.85rem），不另設覆寫；本頁加 no-fit
+         停用等比縮小，內容較高時改捲動。貼圖為透明背景，圖框底色用白色，
+         日夜模式下都看得清楚，也接近 LINE 聊天室的呈現 */
+      .line6 .wrap{justify-content:flex-start}
+      .line6-grid{display:grid; grid-template-columns:500px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.15rem; align-items:start}
+      .line6-visual figure{margin:0; border-radius:20px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); background:#fff}
+      .line6-visual figure img{width:100%; height:auto; display:block}
+      .line6-visual figcaption{padding:.55rem .9rem; font-size:.85rem; color:var(--ink-mute); background:var(--surface); text-align:center; line-height:1.6}
+      .line6-minis{display:grid; grid-template-columns:repeat(4,1fr); gap:.65rem; margin-top:.7rem}
+      .line6-minis figure{border-radius:14px}
+      .line6-minis figcaption{padding:.32rem .2rem; font-weight:700}
+      .line6 .bullets{gap:.55rem; margin-bottom:0}
+      .line6-bottom{margin-top:1rem}
+      .line6-bottom .case{margin-bottom:.85rem}
+      @media (max-width:900px){
+        .line6-grid{grid-template-columns:1fr}
+        .line6-visual{width:100%; max-width:560px; margin-inline:auto}
+      }
+      @media (max-width:560px){
+        .line6-minis{grid-template-columns:1fr 1fr}
+      }
+
+      /* 第 39 頁附錄 2：Muse 用法分類索引（比照 iPad 教材附錄 2，iframe 嵌入馬卡龍卡片站，
          填滿投影片可用高度、頁內捲動篩選搜尋，右上新分頁按鈕備援；字級沿用共用基礎字級） */
       .appx2 .wrap{justify-content:flex-start}
       .appx2-head{display:flex; align-items:center; flex-wrap:wrap; gap:.55rem}
@@ -1862,7 +1886,59 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 35 安全與界線 -->
+      <!-- 35 生活應用・六 LINE 動態貼圖 -->
+      <section class="slide line6 no-fit" data-note="生活應用第六個案例是做一組 LINE 動態貼圖：給它 24 張 Q 版紅焰哥圖片，它先盤點素材，再挑「加油」做一張樣品確認動作幅度，確認後才照此風格做全套；每張依語意設計專屬動作，鞠躬、敬禮、點頭、彈跳各有節奏，不是全部上下彈跳。接著壓成 LINE 規格 320×270 APNG、12 畫格、約 2 秒、單檔小於 1 MB，連主要圖片、聊天室標籤、上架 ZIP 與驗證報告一起完成並逐檔驗證。名稱「紅焰哥日常打氣動態貼圖」、售價 NT$60、只售台灣，2026/12/18 已送審；提醒學員：目前還沒正式上架，審核通過後先確認商店預覽、再手動上架，不自動販售，每 6 小時檢查一次審核結果。左邊總覽與四張小圖都是當初的動態 GIF，會自己動，可以點開放大看。">
+        <div class="wrap">
+          <span class="tag">生活應用・六</span>
+          <h2>做一組 LINE 動態貼圖：<span class="hl">從圖片到送審</span></h2>
+          <p class="lede">給它 24 張 Q 版紅焰哥圖片，它不只幫你做動畫，還一路做到 LINE 上架規格與送審。</p>
+          <div class="line6-grid">
+            <div class="line6-visual">
+              <figure>
+                <img src="assets/line-stickers-overview.gif" alt="紅焰哥 LINE 動態貼圖 24 張動態總覽：Q 版紅焰哥搭配閃爆、敬禮、早安、晚安、加油、讚啦等日常用語，每張動作各不相同" />
+                <figcaption>24 張動態總覽：每一張的動作都依語意設計，會自己動，點圖可放大</figcaption>
+              </figure>
+              <div class="line6-minis">
+                <figure>
+                  <img src="assets/line-sticker-jiayou.gif" alt="LINE 動態貼圖「加油」：Q 版紅焰哥握拳打氣，旁邊是粉紅與藍色的加油字樣" />
+                  <figcaption>19・加油</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/line-sticker-zanla.gif" alt="LINE 動態貼圖「讚啦」：Q 版紅焰哥比讚，旁邊是橘黃色的讚啦字樣" />
+                  <figcaption>22・讚啦</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/line-sticker-taibangle.gif" alt="LINE 動態貼圖「太棒了」：Q 版紅焰哥開心歡呼，旁邊是粉紅色的太棒了字樣" />
+                  <figcaption>13・太棒了</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/line-sticker-birthday.gif" alt="LINE 動態貼圖「生日快樂」：Q 版紅焰哥端著生日蛋糕，旁邊是生日快樂字樣" />
+                  <figcaption>05・生日快樂</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div>
+              <ul class="bullets">
+                <li><b>步驟 1・先盤點素材：</b>24 張 320×320 透明 PNG，先確認數量與角色一致性。</li>
+                <li><b>步驟 2・先做一張樣品：</b>選「加油」先做，確認動作幅度剛好，再照此風格做全套。</li>
+                <li><b>步驟 3・每張依語意設計動作：</b>鞠躬、敬禮、點頭、彈跳各有專屬節奏，不是全部上下彈跳；文字不遮臉、手部檢查。</li>
+                <li><b>步驟 4・壓成 LINE 規格：</b>320×270 APNG、12 畫格、約 2 秒、單檔小於 1 MB；連主要圖片 240×240、聊天室標籤 96×74、上架 ZIP 與驗證報告一起完成，逐檔重開驗證尺寸／畫格／秒數／透明背景。</li>
+                <li><b>步驟 5・上架資料與送審追蹤：</b>名稱「紅焰哥日常打氣動態貼圖」、售價 NT$60、只售台灣、24 張標籤逐張套用；2026/12/18 已送審，審核通過後先確認商店預覽、手動上架，不自動販售；每 6 小時檢查審核結果。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="line6-bottom">
+            <p class="case"><span class="clabel">實際案例</span>從 24 張靜態圖到可送審的完整交付包（上架 ZIP、24 張 GIF 預覽、動態總覽、驗證報告），中間只確認一次樣品動作與上架資料。</p>
+            <div class="prompt">
+              <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+              <p>我有 24 張 Q 版角色圖片（透明背景 PNG），想做成一組 LINE 動態貼圖，請你一路幫我做到送審。步驟：一、先盤點圖片數量、尺寸與角色一致性，有問題先告訴我；二、先挑一張做動態樣品給我確認動作幅度，我確認後再做全套；三、每張依貼圖語意設計專屬動作（鞠躬、敬禮、點頭、彈跳等），不要全部只是上下彈跳，文字不要遮住臉，手部不要變形；四、全部壓成 LINE 規格：320×270 APNG、12 畫格、約 2 秒、單檔小於 1 MB，並一起做好主要圖片（240×240）、聊天室標籤（96×74）、上架 ZIP 與 GIF 預覽總覽，逐檔驗證尺寸、畫格、秒數與透明背景後給我驗證報告；五、幫我擬上架資料：名稱、繁中與英文說明、每張標籤、分類、售價與販售地區，先給我看過再填。送審與正式上架前都要先給我確認，開始販售採手動；送審後幫我定期檢查審核結果，通過先通知我確認商店預覽，不要自動上架，退回先回報原因與修正方案，不要自行重新送審。</p>
+            </div>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 36 安全與界線 -->
       <section class="slide" data-note="收尾前把界線講清楚：能力越強，越要知道什麼不能交。學生的個資、成績不要放進未經學校評估的工具，這是老師的專業責任。">
         <div class="wrap">
           <span class="tag">安心使用</span>
@@ -1886,7 +1962,7 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 36 收尾 -->
+      <!-- 37 收尾 -->
       <section class="slide" data-note="結尾回到主題：分身不是取代你，而是把重複的事交出去，讓你把時間留給學生和家人。邀請大家回去就照第 7 頁的提示詞，交辦第一件事。">
         <div class="wrap">
           <div class="cover-photo">
@@ -1904,7 +1980,7 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 37 附錄：今天的用量與省 Token 工作法 -->
+      <!-- 38 附錄：今天的用量與省 Token 工作法 -->
       <section class="slide apx no-fit" data-note="這頁是今天實測的數據，重點不是數字本身，是讓學員看到重讀上下文有多貴，以及分聊、外存、檢查點三招就能省下來；提醒學員回去先從開新對話做起。">
         <div class="wrap">
           <span class="tag">附錄</span>
@@ -2033,7 +2109,7 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 38 附錄 2：Muse 用法分類索引（iframe 嵌入，比照 iPad 教材附錄 2 作法） -->
+      <!-- 39 附錄 2：Muse 用法分類索引（iframe 嵌入，比照 iPad 教材附錄 2 作法） -->
       <section class="slide appx2 no-fit" data-note="附錄 2：學員課後依食衣住行育樂找 Muse 用法實例——38 個實例、9 大分類，整理自陳杰揚 Muse 台灣社群索引貼文，點卡片直達原貼文。現場可直接在嵌入頁捲動、篩選分類與搜尋示範；若嵌入載入有問題或被擋，點右上「在新分頁開啟」。點進嵌入頁後方向鍵會捲動索引頁，要翻頁請點下方上一頁／下一頁，或先點簡報空白處再用方向鍵。">
         <div class="wrap">
           <div class="appx2-head">
@@ -2052,7 +2128,7 @@ workspace/video-example-60s/
 
     <nav class="navbar" aria-label="投影片導覽">
       <button class="nav-btn" id="btnPrev" type="button">← 上一頁</button>
-      <span class="pagenum" id="pageNum">1 / 38</span>
+      <span class="pagenum" id="pageNum">1 / 39</span>
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
       <div class="spacer"></div>
       <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
