@@ -556,6 +556,53 @@
       .appx2 .print-only{display:none}
       @media print{ .appx2-frame,.appx2-head .dl-btn{display:none!important} .appx2 .print-only{display:block} }
 
+      /* 第 41、42 頁附錄：多帳號協作與手機多開。字級沿用共用基礎字級
+         （要點 1rem、卡片內文 0.98rem、圖說 0.85rem、區塊標題 1.14rem）；
+         兩頁加 no-fit 停用等比縮小，內容較高時改捲動；圖與圖說置中 */
+      .apx3 .apx-sec,.apx4 .apx-sec{margin-top:1.25rem}
+      .apx3 .prompt,.apx4 .prompt{margin-top:1.25rem}
+      .apx3-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,1.6vw,16px)}
+      .apx3-step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:.85rem .95rem; box-shadow:0 8px 22px rgba(0,0,0,.12)}
+      .apx3-step .num{display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--accent-ink); align-items:center; justify-content:center; font-weight:900; font-size:1.05rem; margin-bottom:.45rem}
+      .apx3-step h4{margin:0 0 .3rem; font-size:1.02rem; font-weight:900; line-height:1.45; color:var(--ink)}
+      .apx3-step p{margin:0; color:var(--ink-soft); font-size:.98rem; line-height:1.65}
+      .apx3-groups{display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(10px,1.6vw,16px)}
+      .apx3-group{border:1px solid var(--line); border-radius:var(--radius); padding:.8rem .7rem; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,.12); background:var(--surface2)}
+      .apx3-group.t1{background:var(--tint1)} .apx3-group.t2{background:var(--tint2)}
+      .apx3-group.t3{background:var(--tint3)} .apx3-group.t4{background:var(--tint4)}
+      .apx3-group h4{margin:0 0 .25rem; font-size:1.08rem; font-weight:900; color:var(--ink)}
+      .apx3-group p{margin:0; color:var(--ink-soft); font-size:.92rem; line-height:1.55}
+      .apx3-adv{display:grid; grid-template-columns:1fr 1fr; gap:.55rem .9rem; list-style:none; margin:0; padding:0}
+      .apx3-adv li{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.55rem .9rem; line-height:1.6; font-size:1rem; color:var(--ink-soft)}
+      .apx3-adv li b{color:var(--ink)}
+      .apx4-split{display:grid; grid-template-columns:400px 1fr; gap:clamp(16px,3vw,34px); margin-top:1.2rem; align-items:start}
+      .apx4-shot{margin:0; text-align:center}
+      .apx4-shot img{width:100%; height:auto; display:block; border-radius:20px; border:1px solid var(--line); box-shadow:var(--shadow)}
+      .apx4-shot figcaption{padding:.55rem .5rem 0; font-size:.85rem; color:var(--ink-mute); line-height:1.6}
+      .apx4-dl{margin-top:1rem; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1rem; box-shadow:0 8px 22px rgba(0,0,0,.12); display:flex; align-items:center; gap:1rem}
+      .apx4-dl figure{margin:0; text-align:center; flex:0 0 auto}
+      .apx4-dl figure img{width:132px; height:132px; display:block; border-radius:12px; background:#fff}
+      .apx4-dl figcaption{padding-top:.4rem; font-size:.85rem; color:var(--ink-mute); line-height:1.5}
+      .apx4-dl .dl-txt{text-align:center; flex:1}
+      .apx4-dl .dl-txt p{margin:0 0 .2rem; color:var(--ink-soft); font-size:.98rem; line-height:1.65}
+      .apx4-dl .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none}
+      .apx4-dl .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
+      .apx4 .bullets{margin-bottom:.6rem}
+      .apx4-note{margin:0; color:var(--ink-mute); font-size:.88rem; line-height:1.7}
+      .apx4-note b{color:var(--ink-soft)}
+      @media (max-width:900px){
+        .apx3-steps{grid-template-columns:1fr 1fr}
+        .apx3-groups{grid-template-columns:repeat(3,1fr)}
+        .apx4-split{grid-template-columns:1fr}
+        .apx4-shot{max-width:430px; margin:0 auto; width:100%}
+        .apx4-dl{max-width:430px; margin-left:auto; margin-right:auto}
+      }
+      @media (max-width:560px){
+        .apx3-steps,.apx3-adv{grid-template-columns:1fr}
+        .apx3-groups{grid-template-columns:1fr 1fr}
+        .apx4-dl{flex-direction:column}
+      }
+
       @media (max-width:900px){
         .split{grid-template-columns:1fr}
         .split figure{max-width:430px}
@@ -2146,11 +2193,106 @@ workspace/video-example-60s/
         </div>
       </section>
 
+      <!-- 41 附錄：多帳號協作 -->
+      <section class="slide apx3 no-fit" data-note="附錄・多帳號協作：進階用法，一個帳號是一個分身，多個帳號分工就是一支 AI 團隊。設定四步：各自登入並命名定角色、在 Muse 網絡互相連結配對、定分享規則（寄出發布付款前先確認）、主帳號當總控拆任務與彙整驗收。實際分組五組：代理組長（主帳號總控）、教育研習、校務行政、媒體生成、自由創作。優勢是平行進行不用排隊、各帳號記憶專注不干擾、專長分工、總控把關、忙碌或額度吃緊時可互相接手。下方提示詞可直接複製，把任務拆給各組平行進行。下一頁講手機上怎麼多開這些帳號。">
+        <div class="wrap">
+          <span class="tag">附錄・多帳號協作</span>
+          <h2>多帳號協作：<span class="hl">一個人，一支 AI 團隊</span></h2>
+          <p class="lede">一個帳號是一個分身；多個帳號分工，就是一支隨時待命的 AI 團隊。</p>
+          <div class="apx-sec">
+            <h3><span class="apx-no">設定方式</span>四步把團隊組起來</h3>
+            <div class="apx3-steps">
+              <div class="apx3-step"><span class="num">1</span><h4>各自登入、命名定角色</h4><p>每個帳號各自登入 Muse，為每個帳號的 Muse 命名、定角色。</p></div>
+              <div class="apx3-step"><span class="num">2</span><h4>在 Muse 網絡互相連結</h4><p>送出邀請、對方接受配對，Muse 之間就能傳任務與回報。</p></div>
+              <div class="apx3-step"><span class="num">3</span><h4>設定分享規則</h4><p>什麼可直接分享、什麼先問過你；寄出、發布、付款前一律先確認。</p></div>
+              <div class="apx3-step"><span class="num">4</span><h4>主帳號當總控</h4><p>拆任務、定規格、彙整驗收，你只對總控交代一件事。</p></div>
+            </div>
+          </div>
+          <div class="apx-sec">
+            <h3><span class="apx-no">實際分組</span>五組各司其職</h3>
+            <div class="apx3-groups">
+              <div class="apx3-group t1"><h4>代理組長</h4><p>主帳號・總控<br />拆任務、彙整驗收</p></div>
+              <div class="apx3-group t2"><h4>教育研習</h4><p>研習內容與教材</p></div>
+              <div class="apx3-group t3"><h4>校務行政</h4><p>公文與表單</p></div>
+              <div class="apx3-group t4"><h4>媒體生成</h4><p>圖片與影片</p></div>
+              <div class="apx3-group"><h4>自由創作</h4><p>文案發想</p></div>
+            </div>
+          </div>
+          <div class="apx-sec">
+            <h3><span class="apx-no">優勢</span>為什麼值得多開</h3>
+            <ul class="apx3-adv">
+              <li><b>平行進行：</b>多件任務同時開工，不用排隊等一個分身。</li>
+              <li><b>記憶專注：</b>每個帳號的記憶與脈絡各自專注、不互相干擾。</li>
+              <li><b>專長分工：</b>各組越用越順手，越懂自己的領域。</li>
+              <li><b>總控把關：</b>由主帳號統一彙整、核對，品質一致。</li>
+              <li><b>互相接手：</b>單一帳號忙碌或額度吃緊時，其他帳號可接手。</li>
+            </ul>
+          </div>
+          <div class="prompt">
+            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+            <p>你是我的總控。請把這件任務拆給各組平行進行：教育研習組負責【研習內容與教材】、校務行政組負責【公文與表單】、媒體生成組負責【圖片與影片】、自由創作組負責【文案發想】。每組的規格與交付格式由你定好再派工；各組回報後由你彙整、互相核對有沒有矛盾，整理成一份結論給我。寄出、發布或付款之前，先給我看過再進行；哪一組卡住或額度吃緊，就改派其他組接手並告訴我。</p>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 42 附錄：手機多帳號多開 -->
+      <section class="slide apx4 no-fit" data-note="附錄・手機多開：Muse App 沒有多帳號切換，換帳號要登出再登入。解法是「謬思多帳號」Android 桌面小工具：主帳號按鈕開 Muse App，其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號；首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達。功能：最多 8 個帳號、名稱可自訂、順序可上下調整、馬卡龍色調按鈕、左側圖片可自選（含動態 GIF）、App 內檢查更新自動升級且設定保留；App 不儲存任何帳號密碼。提醒：每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。左邊是實際手機桌面截圖，點圖可放大；下方 QR Code 手機掃描直接下載，或點按鈕前往 APK 下載頁。">
+        <div class="wrap">
+          <span class="tag">附錄・手機多開</span>
+          <h2>手機多帳號多開：<span class="hl">桌面一鍵切換</span></h2>
+          <p class="lede">Muse App 沒有多帳號切換，一個圖示綁不了多個帳號，換帳號要登出再登入——桌面小工具把每個帳號變成一顆按鈕。</p>
+          <div class="apx4-split">
+            <div>
+              <figure class="apx4-shot">
+                <img src="assets/multi-account-widget-home-screen.jpg" alt="手機桌面上的「謬思多帳號」小工具實際畫面：左側是 Muse 形象圖，右側五顆馬卡龍色按鈕由上而下為代理組長、教育研習、校務行政、媒體生成、自由創作，右上角有設定按鈕" />
+                <figcaption>實際畫面：手機桌面上的五顆帳號按鈕，一鍵直達各組</figcaption>
+              </figure>
+              <div class="apx4-dl">
+                <figure>
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwAQMAAAAEm3vRAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAB7klEQVRYheWYwZHDIAxF5fGBo0twKZRGSqMUl+CjDx5r/5eAZJMGrISDF3jOzMp8vhAiv9qU7ZK0oZ90y3rKUn1W741P/vvXTIDOqpMekh8XZ0tsnFQx4nM6lo1vavXnN2DG/RBZQKRNfAfGUtaiuq9KpQbBLsVj9Y1VpzPtn0oNiN08iAulmB2/eUtE/GzlSjv+YCn1IZ8tGmZ8FibihlIr57JO52KbLjbeIMm0ieUx8TzGPdnX+67YFmgkKhFKkc8WWFzscdtLlqgmeCNsY26LFxlj1BMVTB/JmHHjRxIcI1iLu+UxaHSphXZvKxwYa0/QLY/hJc9jT2+5KzblYYEQDTYWurufaJ9SDInnY2HhIZaBXYrcbviRe0tYDHffymQnp7bnqEr7BBoac+lYeHDUjhZQ6rD7G+OZfo7shBG9Lr/5eVw8Cg8c8dDVloGHFMNi5R5Dyc6Kit03KcbFCHNt9y3a066UodTAGBGKnXJReKifmUYhf2/MOS/WrbIwP1dutH5TFBR7s+pd+AnUrsA8JYfGFmQrPJKfmdpNkZW6cbHftwjPfr3wILAbvtj45W4PPlJ5ysj/hHxzfGDkfm7VuyVj/QZMJ2ewuUnRvTI0Nil64dHt3qreV6VGxM087NJy2D0+RD8zhcW/2f4AWJOWDOoCiOAAAAAASUVORK5CYII=" alt="QR Code：掃描前往「謬思多帳號」APK 下載頁" />
+                  <figcaption>手機掃 QR Code 直接下載</figcaption>
+                </figure>
+                <div class="dl-txt">
+                  <p>Android 桌面小工具「謬思多帳號」，掃 QR Code 或點按鈕下載安裝。</p>
+                  <a class="dl-btn" href="https://moodlela914.github.io/muse-multi-account-widget/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>前往 APK 下載頁</a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="apx-sec" style="margin-top:0">
+                <h3><span class="apx-no">做法</span>三步完成多開</h3>
+                <ul class="bullets">
+                  <li><b>步驟 1・安裝小工具：</b>安裝「謬思多帳號」桌面小工具（左側 QR Code 或按鈕前往下載頁）。</li>
+                  <li><b>步驟 2・各走各的登入容器：</b>主帳號按鈕開 Muse App；其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號。</li>
+                  <li><b>步驟 3・首次逐顆確認：</b>首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達各帳號。</li>
+                </ul>
+              </div>
+              <div class="apx-sec">
+                <h3><span class="apx-no">功能與優點</span>好用又安心</h3>
+                <ul class="bullets">
+                  <li>最多 <b>8 個帳號</b>，名稱可自訂、順序可上下調整。</li>
+                  <li><b>馬卡龍色調按鈕</b>，左側圖片可自選（含動態 GIF）。</li>
+                  <li>App 內<b>檢查更新自動升級</b>，帳號名稱與瀏覽器設定都保留。</li>
+                  <li>App <b>不儲存任何帳號密碼</b>，登入狀態由各瀏覽器自己保存。</li>
+                </ul>
+                <p class="apx4-note"><b>提醒：</b>每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。</p>
+              </div>
+            </div>
+          </div>
+          <div class="prompt">
+            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+            <p>我想用多個 Muse 帳號分工協作，請幫我規劃：依我的工作（教學研習、校務行政、媒體生成、自由創作）建議每個帳號的名稱與角色、各自要記住的脈絡、彼此的分享規則（什麼可直接分享、什麼要先問我），以及主帳號當總控時拆任務與彙整回報的流程。規劃好先給我看，我確認後再逐一設定；不要在規劃裡寫出我的帳號密碼。</p>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
     </main>
 
     <nav class="navbar" aria-label="投影片導覽">
       <button class="nav-btn" id="btnPrev" type="button">← 上一頁</button>
-      <span class="pagenum" id="pageNum">1 / 40</span>
+      <span class="pagenum" id="pageNum">1 / 42</span>
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
       <div class="spacer"></div>
       <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
