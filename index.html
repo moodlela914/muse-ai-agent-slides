@@ -543,18 +543,27 @@
       @media print{ .yt2 .video-wrap{display:none} }
 
       /* 第 40 頁附錄 2：Muse 用法分類索引（比照 iPad 教材附錄 2，iframe 嵌入馬卡龍卡片站，
-         填滿投影片可用高度、頁內捲動篩選搜尋，右上新分頁按鈕備援；字級沿用共用基礎字級） */
+         填滿投影片可用高度、頁內捲動篩選搜尋，右上新分頁按鈕備援。
+         本頁是嵌入工具頁，垂直空間全讓給 iframe：本頁上下留白收緊、標題縮小一級
+         並與標籤／按鈕併成一列、說明收成一行（文字不刪），讓嵌入頁的分類篩選列
+         與第一排卡片在較矮視窗（731px 高）初始就看得到，iframe 約 510px 高） */
+      .slide.appx2{padding-top:12px; padding-bottom:12px}
       .appx2 .wrap{justify-content:flex-start; height:100%}
-      .appx2-head{display:flex; align-items:center; flex-wrap:wrap; gap:.55rem}
-      .appx2-head .tag{margin:0}
-      .appx2-head .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin:0 0 0 auto}
-      .appx2-head .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
-      .appx2 h2{margin-top:.7rem}
-      .appx2 .lede{max-width:none}
+      .appx2-head{display:flex; align-items:center; flex-wrap:wrap; gap:.45rem .6rem}
+      .appx2-head .tag{margin:0; align-self:center; padding:.22rem .7rem; font-size:.82rem; line-height:1.4}
+      .appx2-head h2{flex:1 1 auto; min-width:0; margin:0; font-size:clamp(1.35rem,2.4vw,1.9rem); line-height:1.2}
+      .appx2-head .dl-btn{display:inline-flex; align-items:center; gap:.45rem; text-decoration:none; margin:0; padding:.42rem 1rem; font-size:.92rem}
+      .appx2-head .dl-btn svg{width:17px; height:17px; flex:0 0 auto}
+      .appx2 .lede{max-width:none; margin-top:.4rem; font-size:.98rem; line-height:1.55}
       /* iframe 用絕對定位撐滿容器：容器是 flex 子項、高度由 flex 決定，
          iframe 的 height:100% 在此解析不到會縮回預設高度，露出容器白底像空白 */
-      .appx2-frame{position:relative; flex:1 1 auto; min-height:320px; margin-top:1rem; border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow)}
+      .appx2-frame{position:relative; flex:1 1 auto; min-height:320px; margin-top:.6rem; border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow)}
       .appx2-frame iframe{position:absolute; inset:0; display:block; width:100%; height:100%; border:0}
+      @media (max-width:760px){
+        /* 窄寬度：標籤與按鈕一列、標題整列在下，避免標題被擠成多行窄欄 */
+        .appx2-head h2{flex-basis:100%; order:3}
+        .appx2-head .dl-btn{margin-left:auto}
+      }
       @media (max-width:560px){
         /* 手機標題與導言較高：wrap 改回內容高度、框給固定高，投影片本身可捲動，
            避免框被 flex 壓扁或溢出裁切 */
@@ -598,6 +607,11 @@
       .apx4 .bullets{margin-bottom:.6rem}
       .apx4-note{margin:0; color:var(--ink-mute); font-size:.88rem; line-height:1.7}
       .apx4-note b{color:var(--ink-soft)}
+      /* 合規提醒卡（第 41 頁完整版、第 42 頁短版）：置中對齊，
+         字級沿用共用基礎字級（要點 1rem／卡片內文 0.98rem） */
+      .compliance-card{margin-top:1rem; background:var(--tint3); border:1px solid var(--line); border-radius:16px; padding:.85rem 1.1rem; text-align:center; color:var(--ink-soft); font-size:1rem; line-height:1.75; box-shadow:0 8px 22px rgba(0,0,0,.08)}
+      .compliance-card b{color:var(--ink)}
+      .compliance-card.short{margin-top:.7rem; padding:.65rem .9rem; font-size:.98rem; line-height:1.7}
       @media (max-width:900px){
         .apx3-steps{grid-template-columns:1fr 1fr}
         .apx3-groups{grid-template-columns:repeat(3,1fr)}
@@ -2192,9 +2206,9 @@ workspace/video-example-60s/
           <div class="appx2-head">
             <span class="tag">附錄 2</span>
             <span class="tag">38 實例・9 分類</span>
+            <h2>附錄：Muse 用法分類索引｜<span class="hl">食衣住行育樂</span></h2>
             <a class="dl-btn" href="https://moodlela914.github.io/muse-usage-index/" target="_blank" rel="noopener" aria-label="在新分頁開啟 Muse 用法分類索引"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>在新分頁開啟</a>
           </div>
-          <h2>附錄：Muse 用法分類索引｜<span class="hl">食衣住行育樂</span></h2>
           <p class="lede">馬卡龍卡片索引，整理自陳杰揚 Muse 台灣社群索引貼文：課後依食衣住行育樂找 Muse 用法實例，點卡片直達原貼文。嵌入頁內可直接捲動、篩選與搜尋。</p>
           <div class="appx2-frame"><iframe src="https://moodlela914.github.io/muse-usage-index/" title="Muse 用法分類索引｜食衣住行育樂（嵌入網頁，可捲動操作）" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <div class="print-only"><h3>附錄 2：Muse 用法分類索引｜食衣住行育樂</h3><p>38 個實例、9 大分類，整理自陳杰揚 Muse 台灣社群索引貼文；課後依食衣住行育樂找 Muse 用法實例，於簡報附錄 2 嵌入頁或新分頁開啟瀏覽。</p></div>
@@ -2202,13 +2216,14 @@ workspace/video-example-60s/
       </section>
 
       <!-- 41 附錄：多帳號協作 -->
-      <section class="slide apx3 no-fit" data-note="附錄・多帳號協作：進階用法，一個帳號是一個分身，多個帳號分工就是一支 AI 團隊。設定四步：各自登入並命名定角色、在 Muse 網絡互相連結配對、定分享規則（寄出發布付款前先確認）、主帳號當總控拆任務與彙整驗收。實際分組五組：代理組長（主帳號總控）、教育研習、校務行政、媒體生成、自由創作。優勢是平行進行不用排隊、各帳號記憶專注不干擾、專長分工、總控把關、忙碌或額度吃緊時可互相接手。下方提示詞可直接複製，把任務拆給各組平行進行。下一頁講手機上怎麼多開這些帳號。">
+      <section class="slide apx3 no-fit" data-note="附錄・多帳號協作：進階用法，定位為工作身分與資料隔離——每個帳號對應一種工作身分，記憶、資料與脈絡各自隔離，由主帳號總控彙整。設定四步：各自登入並命名定角色、在 Muse 網絡互相連結配對、定分享規則（寄出發布付款前先確認）、主帳號當總控拆任務與彙整驗收。實際分組五組：代理組長（主帳號總控）、教育研習、校務行政、媒體生成、自由創作。好處是分工平行進行、各帳號記憶專注不干擾、專長分工、總控把關、資料分開管理。下方提示詞可直接複製，把任務拆給各組平行進行。合規查證要點：現行條款未明文禁止一人多帳號，但禁止大量或自動化註冊；Muse Network 官方定位是連結另一人的 Muse；自己多帳號分工未見明文禁止、也未見官方背書，請依 Meta 最新條款使用；避開額度池接力、互填邀請、冒充不同真人與全自動串接，重要操作由本人監督。下一頁講手機上怎麼多開這些帳號。">
         <div class="wrap">
           <span class="tag">附錄・多帳號協作</span>
-          <h2>多帳號協作：<span class="hl">一個人，一支 AI 團隊</span></h2>
-          <p class="lede">一個帳號是一個分身；多個帳號分工，就是一支隨時待命的 AI 團隊。</p>
+          <h2>多帳號協作：<span class="hl">依工作身分分工隔離</span></h2>
+          <p class="lede">每個帳號對應一種工作身分，記憶、資料與脈絡各自隔離，再由主帳號總控彙整。</p>
+          <p class="compliance-card"><b>合規提醒：</b>多帳號協作定位為工作身分與資料隔離；請依 Meta 最新條款使用，不以多帳號繞過用量、邀請獎勵或促銷限制，不批量或自動化註冊，並由本人監督重要操作。</p>
           <div class="apx-sec">
-            <h3><span class="apx-no">設定方式</span>四步把團隊組起來</h3>
+            <h3><span class="apx-no">設定方式</span>四步完成分工設定</h3>
             <div class="apx3-steps">
               <div class="apx3-step"><span class="num">1</span><h4>各自登入、命名定角色</h4><p>每個帳號各自登入 Muse，為每個帳號的 Muse 命名、定角色。</p></div>
               <div class="apx3-step"><span class="num">2</span><h4>在 Muse 網絡互相連結</h4><p>送出邀請、對方接受配對，Muse 之間就能傳任務與回報。</p></div>
@@ -2227,29 +2242,30 @@ workspace/video-example-60s/
             </div>
           </div>
           <div class="apx-sec">
-            <h3><span class="apx-no">優勢</span>為什麼值得多開</h3>
+            <h3><span class="apx-no">優勢</span>隔離與協作的好處</h3>
             <ul class="apx3-adv">
-              <li><b>平行進行：</b>多件任務同時開工，不用排隊等一個分身。</li>
+              <li><b>分工平行：</b>不同工作身分的任務可同時進行，進度互不等待。</li>
               <li><b>記憶專注：</b>每個帳號的記憶與脈絡各自專注、不互相干擾。</li>
               <li><b>專長分工：</b>各組越用越順手，越懂自己的領域。</li>
               <li><b>總控把關：</b>由主帳號統一彙整、核對，品質一致。</li>
-              <li><b>互相接手：</b>單一帳號忙碌或額度吃緊時，其他帳號可接手。</li>
+              <li><b>資料隔離：</b>教學、行政、媒體與創作資料分開管理，查找與交接更清楚。</li>
             </ul>
           </div>
           <div class="prompt">
             <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
-            <p>你是我的總控。請把這件任務拆給各組平行進行：教育研習組負責【研習內容與教材】、校務行政組負責【公文與表單】、媒體生成組負責【圖片與影片】、自由創作組負責【文案發想】。每組的規格與交付格式由你定好再派工；各組回報後由你彙整、互相核對有沒有矛盾，整理成一份結論給我。寄出、發布或付款之前，先給我看過再進行；哪一組卡住或額度吃緊，就改派其他組接手並告訴我。</p>
+            <p>你是我的總控。請把這件任務拆給各組平行進行：教育研習組負責【研習內容與教材】、校務行政組負責【公文與表單】、媒體生成組負責【圖片與影片】、自由創作組負責【文案發想】。每組的規格與交付格式由你定好再派工；各組回報後由你彙整、互相核對有沒有矛盾，整理成一份結論給我。寄出、發布或付款之前，先給我看過再進行；哪一組卡住，先回報卡點與建議做法，等我確認後再調整分工。</p>
           </div>
           <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
         </div>
       </section>
 
       <!-- 42 附錄：手機多帳號多開 -->
-      <section class="slide apx4 no-fit" data-note="附錄・手機多開：Muse App 沒有多帳號切換，換帳號要登出再登入。解法是「謬思多帳號」Android 桌面小工具：主帳號按鈕開 Muse App，其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號；首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達。功能：最多 8 個帳號、名稱可自訂、順序可上下調整、馬卡龍色調按鈕、左側圖片可自選（含動態 GIF）、App 內檢查更新自動升級且設定保留；App 不儲存任何帳號密碼。提醒：每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。左邊是實際手機桌面截圖，點圖可放大；下方 QR Code 手機掃描直接下載，或點按鈕前往 APK 下載頁。">
+      <section class="slide apx4 no-fit" data-note="附錄・手機多開：Muse App 沒有多帳號切換，換帳號要登出再登入。解法是「謬思多帳號」Android 桌面小工具：主帳號按鈕開 Muse App，其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號；首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達。功能：最多 8 個帳號、名稱可自訂、順序可上下調整、馬卡龍色調按鈕、左側圖片可自選（含動態 GIF）、App 內檢查更新自動升級且設定保留；App 不儲存任何帳號密碼。提醒：每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。左邊是實際手機桌面截圖，點圖可放大；下方 QR Code 手機掃描直接下載，或點按鈕前往 APK 下載頁。合規提醒：請依 Meta 最新條款使用，不以多開繞過用量或獎勵限制。">
         <div class="wrap">
           <span class="tag">附錄・手機多開</span>
           <h2>手機多帳號多開：<span class="hl">桌面一鍵切換</span></h2>
           <p class="lede">Muse App 沒有多帳號切換，一個圖示綁不了多個帳號，換帳號要登出再登入——桌面小工具把每個帳號變成一顆按鈕。</p>
+          <p class="compliance-card short"><b>合規提醒：</b>請依 Meta 最新條款使用，不以多開繞過用量或獎勵限制。</p>
           <div class="apx4-split">
             <div>
               <figure class="apx4-shot">
