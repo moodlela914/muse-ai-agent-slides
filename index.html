@@ -536,23 +536,31 @@
       /* 第 2 頁開場影片（比照 iPad 教材第 2 頁）：YouTube nocookie iframe 16:9 嵌入，
          寬度同時受可用高度限制，標題、影片框與備援按鈕一屏可見；字級沿用共用基礎字級 */
       .yt2 .wrap{justify-content:flex-start}
-      .yt2 .video-wrap{width:min(1100px,100%,calc((100dvh - 350px)*16/9));margin:1rem auto 0;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-      .yt2 .video-wrap iframe{display:block;width:100%;height:100%;border:0}
+      .yt2 .video-wrap{position:relative;width:min(1100px,100%,calc((100dvh - 350px)*16/9));margin:1rem auto 0;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+      .yt2 .video-wrap iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
       .yt2 .video-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin-top:18px;text-align:center}
       .yt2 .video-foot .dl-btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;margin-top:0}
       @media print{ .yt2 .video-wrap{display:none} }
 
       /* 第 40 頁附錄 2：Muse 用法分類索引（比照 iPad 教材附錄 2，iframe 嵌入馬卡龍卡片站，
          填滿投影片可用高度、頁內捲動篩選搜尋，右上新分頁按鈕備援；字級沿用共用基礎字級） */
-      .appx2 .wrap{justify-content:flex-start}
+      .appx2 .wrap{justify-content:flex-start; height:100%}
       .appx2-head{display:flex; align-items:center; flex-wrap:wrap; gap:.55rem}
       .appx2-head .tag{margin:0}
       .appx2-head .dl-btn{display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; margin:0 0 0 auto}
       .appx2-head .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
       .appx2 h2{margin-top:.7rem}
       .appx2 .lede{max-width:none}
-      .appx2-frame{flex:1 1 auto; min-height:320px; margin-top:1rem; border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow)}
-      .appx2-frame iframe{display:block; width:100%; height:100%; border:0}
+      /* iframe 用絕對定位撐滿容器：容器是 flex 子項、高度由 flex 決定，
+         iframe 的 height:100% 在此解析不到會縮回預設高度，露出容器白底像空白 */
+      .appx2-frame{position:relative; flex:1 1 auto; min-height:320px; margin-top:1rem; border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow)}
+      .appx2-frame iframe{position:absolute; inset:0; display:block; width:100%; height:100%; border:0}
+      @media (max-width:560px){
+        /* 手機標題與導言較高：wrap 改回內容高度、框給固定高，投影片本身可捲動，
+           避免框被 flex 壓扁或溢出裁切 */
+        .appx2 .wrap{height:auto}
+        .appx2-frame{flex:0 0 auto; height:max(420px,62dvh)}
+      }
       .appx2 .print-only{display:none}
       @media print{ .appx2-frame,.appx2-head .dl-btn{display:none!important} .appx2 .print-only{display:block} }
 
@@ -2291,11 +2299,11 @@ workspace/video-example-60s/
     </main>
 
     <nav class="navbar" aria-label="投影片導覽">
+      <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
+      <div class="spacer"></div>
       <button class="nav-btn" id="btnPrev" type="button">← 上一頁</button>
       <span class="pagenum" id="pageNum">1 / 42</span>
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
-      <div class="spacer"></div>
-      <span class="hintline">方向鍵／觸控滑動翻頁・N 備忘・M 目錄・點圖片可放大</span>
     </nav>
 
     <aside class="notes" id="notesPanel" aria-label="講者備忘">
