@@ -844,6 +844,7 @@
       .fw-apply:hover{filter:brightness(1.08)}
       .fw-apply svg{width:15px; height:15px; flex:0 0 auto}
       .fw-url{margin-top:.4rem; font-size:.88rem; line-height:1.55; font-weight:700; color:var(--ink-soft); word-break:break-all; user-select:all}
+      .fw-steps{margin-top:.4rem; font-size:.88rem; line-height:1.55; font-weight:700; color:var(--ink-soft)}
       .fw-gate{margin-top:11px; background:var(--prompt-bg); color:var(--prompt-ink); border-radius:16px; padding:.7rem 1.2rem; box-shadow:var(--shadow); text-align:center}
       .fw-gate h3{margin:0 0 .25rem; font-size:clamp(1.1rem,2vw,1.4rem); font-weight:900; color:#ffd21f; line-height:1.4}
       .fw-gate p{margin:0; font-size:1rem; line-height:1.7}
@@ -2801,43 +2802,43 @@ workspace/video-example-60s/
       </section>
 
       <!-- 45 附錄・免費打工仔一：分工 -->
-      <section class="slide fw no-fit" data-note="附錄・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。每張卡下方有「申請 API」按鈕（另開新分頁）與可抄的網址：Gemma 與 Gemini 同屬 Google AI Studio、共用 https://aistudio.google.com/apikey ；Groq 是 https://console.groq.com/keys ；OpenRouter 是 https://openrouter.ai/settings/keys 。提醒學員：申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。下一頁講護欄與下載。">
+      <section class="slide fw no-fit" data-note="附錄・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟四家免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案，兩者同屬 Google AI Studio、共用同一申請入口；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援；Cloudflare Workers AI 做大量分類與短工作，每天 10,000 Neurons 免費額度、台灣時間早上 8 點重置，Workers Free 用完只報錯、不扣款，其中 granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作、gemma-4 與 gpt-oss-20b 備援交叉檢查。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。每張卡下方有「申請 API」按鈕（另開新分頁）與可抄的網址或步驟：Gemma 與 Gemini 共用 https://aistudio.google.com/apikey ；Groq 是 https://console.groq.com/keys ；OpenRouter 是 https://openrouter.ai/settings/keys ；Cloudflare 連 https://dash.cloudflare.com/ ，登入後依序點 AI、Workers AI、REST API、Create a Workers AI API Token 建立。提醒學員：申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。下一頁講護欄與下載。">
         <div class="wrap">
           <span class="tag">附錄・免費打工仔</span>
           <h2>免費 API 打工仔：<span class="hl">Muse 分流派工</span></h2>
-          <p class="lede">不是單一聊天 AI 回答，而是 <b>Muse 拆任務、分流派工、驗收整合</b>：大量簡單工作先交給免費 API，重要決定與最終品質由 Muse 把關。</p>
+          <p class="lede">不是單一聊天 AI 回答，而是 <b>Muse 拆任務、分流派工、驗收整合</b>：大量簡單工作先交給四家免費 API，重要決定與最終品質由 Muse 把關。</p>
           <div class="fw-grid">
-            <div class="card t1"><h3>Gemma 4</h3><p>大量短分類、標籤、短翻譯、初步草稿，量大先丟它。</p><span class="fw-quota">約每天 14,400 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemma／Gemini API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
-            <div class="card t2"><h3>Gemini Flash-Lite</h3><p>較長摘要與中文文案，篇幅長一點的工作交給它。</p><span class="fw-quota">約每天 500 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemini／Gemma API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
+            <div class="card t1"><h3>Gemma 4＋Gemini</h3><p>Gemma 4 做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案。</p><span class="fw-quota">Gemma 約每天 14,400 次・Gemini 約 500 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemma／Gemini API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
             <div class="card t3"><h3>Groq</h3><p>快回短工作與即時交叉檢查；20B 快速預設、120B 較難推理。</p><span class="fw-quota">每天 100 次・每分鐘 10 次</span><a class="fw-apply" href="https://console.groq.com/keys" target="_blank" rel="noopener" aria-label="申請 Groq API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://console.groq.com/keys</span></div>
             <div class="card t4"><h3>OpenRouter 免費模型</h3><p>交叉檢查、換一種寫法、主力額度用完時的備援。</p><span class="fw-quota">每天 50 次</span><a class="fw-apply" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener" aria-label="申請 OpenRouter API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://openrouter.ai/settings/keys</span></div>
+            <div class="card t2"><h3>Cloudflare Workers AI</h3><p>大量分類與短工作：granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作，gemma-4 與 gpt-oss-20b 備援交叉檢查。Workers Free 用完只報錯、不扣款。</p><span class="fw-quota">每天 10,000 Neurons・台灣早上 8 點重置</span><a class="fw-apply" href="https://dash.cloudflare.com/" target="_blank" rel="noopener" aria-label="申請 Cloudflare Workers AI API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-steps">登入後 AI &gt; Workers AI &gt; REST API &gt; Create a Workers AI API Token</span></div>
           </div>
           <div class="fw-gate">
             <h3>Muse 把關</h3>
             <p>私密資料、重要決定與最終品質不外丟；打工仔交回的是草稿，Muse 驗收、整合後才算成品。</p>
           </div>
-          <p class="fw-note">Gemma 與 Gemini 同屬 <b>Google AI Studio</b>，共用同一申請入口。額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。<br /><span class="fw-keywarn">申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。</span></p>
+          <p class="fw-note">Gemma 與 Gemini 同屬 <b>Google AI Studio</b>，共用同一申請入口。四家額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。<br /><span class="fw-keywarn">申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。</span></p>
           <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
         </div>
       </section>
 
       <!-- 46 附錄・免費打工仔二：護欄與下載 -->
-      <section class="slide fw no-fit" data-note="附錄・免費打工仔第二頁，下一頁回到安全與界線收尾：免費但不亂丟，五道護欄逐一講——私密資料、學生個資與憑證不送免費層；只准白名單免費模型，付費模型送出前就擋下；送出前確認非私密；額度用完或遇到 429 就停、不重試、不綁卡、不自動轉付費；打工仔產出只是草稿，Muse 驗收後才用。下方提示詞可直接複製，貼給自己的 Muse 就能照著串接。下載按鈕連到 GitHub 公開 repo 的 ZIP，另開新分頁；內容只有 README 與 Skill，不含 API key 或連接器，別人要串接自己的免費 API 才能派工，現場提醒不要把自己的 key 貼進公開檔案。">
+      <section class="slide fw no-fit" data-note="附錄・免費打工仔第二頁，下一頁回到安全與界線收尾：四家免費 API（Gemini、OpenRouter、Groq 與 Cloudflare Workers AI）都守同一套護欄，免費但不亂丟，五道護欄逐一講——私密資料、學生個資與憑證不送免費層；只准白名單免費模型，付費模型送出前就擋下；送出前確認非私密；額度用完或遇到 429 就停、不重試、不綁卡、不自動轉付費，Cloudflare 不要升級 Workers Paid；打工仔產出只是草稿，Muse 驗收後才用。下方提示詞可直接複製，貼給自己的 Muse 就能照著串接四家。下載按鈕連到 GitHub 公開 repo 的 ZIP，另開新分頁；內容只有 README 與 Skill，不含 API key 或連接器，別人要串接自己的免費 API 才能派工，現場提醒不要把自己的 key 貼進公開檔案。">
         <div class="wrap">
           <span class="tag">附錄・免費打工仔</span>
           <h2>護欄與下載：<span class="hl">免費但不亂丟</span></h2>
-          <p class="lede">省額度的前提是守住界線：什麼能丟、丟給誰、額度用完怎麼辦，先講清楚再派工。</p>
+          <p class="lede">省額度的前提是守住界線：四家打工仔都守同一套護欄，什麼能丟、丟給誰、額度用完怎麼辦，先講清楚再派工。</p>
           <div class="fw-guards">
             <div class="fw-guard"><span class="n">1</span><h3>私密不外丟</h3><p>私密資料、學生個資、憑證不送免費層。</p></div>
-            <div class="fw-guard"><span class="n">2</span><h3>只准白名單</h3><p>只用白名單內的免費模型，付費模型先擋下。</p></div>
+            <div class="fw-guard"><span class="n">2</span><h3>只准白名單</h3><p>四家都只用白名單內的免費模型，付費模型先擋下。</p></div>
             <div class="fw-guard"><span class="n">3</span><h3>送出前確認</h3><p>每一批送出前，先確認內容非私密。</p></div>
-            <div class="fw-guard"><span class="n">4</span><h3>用完就停</h3><p>額度用完或 429 就停：不重試、不綁卡、不自動轉付費。</p></div>
+            <div class="fw-guard"><span class="n">4</span><h3>用完就停</h3><p>額度用完或 429 就停：不重試、不綁卡、不自動轉付費；Cloudflare 不升級 Workers Paid。</p></div>
             <div class="fw-guard"><span class="n">5</span><h3>產出是草稿</h3><p>打工仔交回的是草稿，Muse 驗收後才算成品。</p></div>
           </div>
           <div class="fw-bottom">
             <div class="prompt">
               <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
-              <p>幫我串接 Gemini、OpenRouter 與 Groq 免費 API 當打工仔：大量簡單工作像分類、摘要、翻譯、文案草稿先丟免費 API 處理，重要決定你最後把關。私密資料不要丟免費層，免綁卡、用完就停、不自動轉付費。</p>
+              <p>幫我串接 Gemini、OpenRouter、Groq 與 Cloudflare Workers AI 免費 API 當打工仔：大量簡單工作像分類、摘要、翻譯、文案草稿先丟免費 API 處理，重要決定你最後把關。私密資料不要丟免費層，免綁卡、用完就停、不自動轉付費。</p>
             </div>
             <div class="fw-dl">
               <h3><span class="fw-label">Skill 下載</span>免費 API 打工仔</h3>
