@@ -691,9 +691,36 @@
       .ver-dl-row .dl-btn svg{width:18px; height:18px; flex:0 0 auto}
       .ver-store{margin:.9rem 0 0; color:var(--ink-soft); line-height:1.75; font-size:.98rem}
       .ver-store b{color:var(--ink)}
-      /* 第 6 頁：說明段改全寬（與下方三卡總寬一致）、兩端對齊平均分布，
-         不再集中左邊；下方加 Muse Secure VM 配備膠囊列，窄螢幕自動換行 */
-      .ver6 .lede{max-width:none; text-align:justify; text-justify:inter-ideograph}
+      /* 第 7 頁底下：邀請碼區塊。左說明＋4 組大字等寬邀請碼（點一下複製），
+         右兌換位置截圖（figure 內 img 沿用全簡報燈箱）；本頁間距收緊盡量一屏 */
+      .invite7 .ver-table{margin-top:.9rem}
+      .invite7 .ver-table th,.invite7 .ver-table td{padding:.55rem .85rem}
+      .invite7 .ver-concl{margin-top:.8rem}
+      .invite7 .ver-dl-row{margin-top:.75rem}
+      .invite7 .ver-store{margin-top:.6rem}
+      .invite-box{margin-top:.85rem; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:clamp(14px,2vw,24px); align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.85rem 1.05rem; box-shadow:0 8px 22px rgba(0,0,0,.10)}
+      .invite-box h3{margin:0 0 .35rem; font-size:1.08rem; font-weight:900; line-height:1.45; color:var(--ink)}
+      .invite-box h3 .hl{color:var(--accent)}
+      .invite-box p{margin:0; color:var(--ink-soft); line-height:1.7; font-size:.98rem}
+      .invite-box p b{color:var(--ink)}
+      .invite-codes{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin-top:.7rem}
+      .invite-code{cursor:pointer; background:var(--surface2); border:1.5px dashed var(--accent); border-radius:12px; padding:.5rem .35rem .42rem; text-align:center; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; transition:background .18s ease, transform .18s ease}
+      .invite-code:hover,.invite-code:focus-visible{background:var(--tint3); outline:none; transform:translateY(-1px)}
+      .invite-code .code{display:block; font-size:clamp(1.15rem,2vw,1.5rem); font-weight:900; letter-spacing:.14em; color:var(--ink); line-height:1.35}
+      .invite-code .copy-hint{display:block; margin-top:.12rem; font-family:var(--font); font-size:.8rem; font-weight:700; color:var(--accent); line-height:1.4}
+      .invite-note{margin-top:.55rem !important; font-size:.88rem !important; color:var(--ink-mute) !important}
+      .invite-box figure{margin:0}
+      .invite-box figure img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px}
+      .invite-box figcaption{margin-top:.4rem; text-align:center; font-size:.85rem; color:var(--ink-mute); line-height:1.55}
+      @media (max-width:760px){
+        .invite-box{grid-template-columns:1fr}
+        .invite-codes{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .invite-box figure{max-width:440px; margin:0 auto; width:100%}
+      }
+      /* 第 5、6 頁：說明段改全寬（與下方三卡總寬一致）、兩端對齊平均分布，
+         不再集中左邊；第 5 頁說明下方放 Muse Secure VM 配備膠囊列，
+         窄螢幕自動換行 */
+      .what5 .lede,.ver6 .lede{max-width:none; text-align:justify; text-justify:inter-ideograph}
       .ver6-specs{margin-top:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.65rem .85rem; box-shadow:0 8px 22px rgba(0,0,0,.08); cursor:pointer; transition:border-color .18s ease, box-shadow .18s ease}
       .ver6-specs:hover,.ver6-specs:focus-visible{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent),0 10px 26px rgba(0,0,0,.12); outline:none}
       .ver6-specs .specs-title{font-weight:900; color:var(--ink); font-size:1rem; margin-right:.15rem}
@@ -702,14 +729,14 @@
       .ver6-specs .specs-note{font-size:.88rem; color:var(--ink-mute); line-height:1.55}
       .ver6-specs .specs-zoom{margin-left:auto; display:inline-flex; align-items:center; gap:.35rem; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.28rem .8rem; font-size:.88rem; font-weight:900; line-height:1.55; white-space:nowrap}
       .ver6-specs .specs-zoom svg{width:15px; height:15px; flex:0 0 auto}
-      /* 第 6 頁配備燈箱內文：沿用華麗邊框燈箱，七項配備放大成卡片格 */
+      /* 第 5 頁配備燈箱內文：沿用華麗邊框燈箱，七項配備放大成卡片格 */
       .info-body .spec-lb-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:.85rem}
       .info-body .spec-lb-list li{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.9rem 1.15rem; font-size:clamp(1.4rem,2.6vw,1.9rem); font-weight:800; line-height:1.5; color:var(--ink); text-align:center}
       .info-body .spec-lb-list li:last-child{grid-column:1 / -1}
       .info-body .spec-lb-list b{color:var(--accent); font-weight:900}
       .info-body .spec-lb-note{margin:1rem 0 0; text-align:center; font-size:clamp(1.05rem,1.8vw,1.25rem); color:var(--ink-mute); line-height:1.7}
       @media (max-width:640px){ .info-body .spec-lb-list{grid-template-columns:1fr} .ver6-specs .specs-zoom{margin-left:0} }
-      .ver6 .grid3{margin-top:1rem}
+      .what5 .grid3,.ver6 .grid3{margin-top:1rem}
       @media (max-width:560px){
         .ver-table th,.ver-table td{padding:.65rem .55rem}
         .ver6-specs .spec{white-space:normal}
@@ -1437,11 +1464,23 @@ workspace/video-example-60s/
       </section>
 
       <!-- 5 什麼是 Muse -->
-      <section class="slide" data-note="用三個對比說清楚差別：一般聊天 AI 是問答，Muse 是有記憶、能連接服務、能產出成品的分身。提醒學員：重要動作它會先問過你。">
+      <section class="slide what5" data-note="用三個對比說清楚差別：一般聊天 AI 是問答，Muse 是有記憶、能連接服務、能產出成品的分身。說明下方是專屬雲端電腦 Muse Secure VM 配備膠囊列，帶學員看一眼就好：Linux 雲端主機、約 1.5 vCPU、約 6–8 GB 記憶體、150 GB 持久儲存、內建 Chromium、可上網、24 小時背景執行，強調這是一台真的專屬電腦、不是聊天視窗，配備以實際環境為準；點配備列可開燈箱放大。提醒學員：重要動作它會先問過你。">
         <div class="wrap">
           <span class="tag">先搞懂</span>
           <h2>什麼是 Muse？跟一般聊天 AI <span class="hl">不一樣在哪</span></h2>
           <p class="lede">一般聊天 AI 回答完就結束了；Muse 是住在你專屬空間裡的個人助理：它記得你的偏好與過去的討論，連上你授權的服務，還能自己操作電腦把成品做出來給你。</p>
+          <div class="ver6-specs" id="ver6Specs" role="button" tabindex="0" aria-haspopup="dialog" aria-label="專屬雲端電腦 Muse Secure VM 配備，點我放大">
+            <span class="specs-title">專屬雲端電腦「Muse Secure VM」配備</span>
+            <span class="spec">Linux 雲端主機</span>
+            <span class="spec">約 <b>1.5 vCPU</b></span>
+            <span class="spec">約 <b>6–8 GB</b> 記憶體</span>
+            <span class="spec"><b>150 GB</b> 持久儲存空間</span>
+            <span class="spec">內建 Chromium 瀏覽器</span>
+            <span class="spec">可上網</span>
+            <span class="spec"><b>24 小時</b>背景執行</span>
+            <span class="specs-note">配備以實際環境為準</span>
+            <span class="specs-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>點我放大</span>
+          </div>
           <div class="grid3">
             <div class="card t1">
               <h3>它有記憶</h3>
@@ -1461,23 +1500,11 @@ workspace/video-example-60s/
       </section>
 
       <!-- 6 同一個 Muse，三種用法 -->
-      <section class="slide ver6 no-fit" data-note="先講觀念：電腦、網頁、手機三個版本背後是同一個 AI 代理，任務都在 Meta 專屬雲端電腦 Muse Secure VM 執行，關掉程式、關掉電腦也會在雲端做完，差別只在你在哪裡、怎麼交代它。配備列帶學員看一眼就好：Linux 雲端主機、約 1.5 vCPU、約 6–8 GB 記憶體、150 GB 持久儲存、內建 Chromium、可上網、24 小時背景執行，強調這是一台真的專屬電腦、不是聊天視窗，配備以實際環境為準。再依序介紹三張卡：桌面版適合長時間大量工作，網頁版免安裝適合臨時借用電腦，手機版適合零碎時間用語音交代。提醒 Windows 使用者：商店下載後還要再點一下小安裝檔。手機版只講 Apple Watch，Wear OS 官方資料未確認，不要提。">
+      <section class="slide ver6 no-fit" data-note="先講觀念：電腦、網頁、手機三個版本背後是同一個 AI 代理，任務都在 Meta 專屬雲端電腦 Muse Secure VM 執行，關掉程式、關掉電腦也會在雲端做完，差別只在你在哪裡、怎麼交代它。再依序介紹三張卡：桌面版適合長時間大量工作，網頁版免安裝適合臨時借用電腦，手機版適合零碎時間用語音交代。提醒 Windows 使用者：商店下載後還要再點一下小安裝檔。手機版只講 Apple Watch，Wear OS 官方資料未確認，不要提。">
         <div class="wrap">
           <span class="tag">在哪裡用它</span>
           <h2>同一個 Muse，<span class="hl">三種用法</span>，你適合哪一種？</h2>
           <p class="lede">Meta 的個人 AI 助理 Muse 現在電腦、網頁、手機都能用。三個版本背後是同一個 AI 代理，任務都在 Meta 的專屬雲端電腦「Muse Secure VM」裡執行，就算你關掉程式、關掉電腦，它還是會在雲端把事情做完。差別在於「你在哪裡、怎麼交代它」。</p>
-          <div class="ver6-specs" id="ver6Specs" role="button" tabindex="0" aria-haspopup="dialog" aria-label="專屬雲端電腦 Muse Secure VM 配備，點我放大">
-            <span class="specs-title">專屬雲端電腦「Muse Secure VM」配備</span>
-            <span class="spec">Linux 雲端主機</span>
-            <span class="spec">約 <b>1.5 vCPU</b></span>
-            <span class="spec">約 <b>6–8 GB</b> 記憶體</span>
-            <span class="spec"><b>150 GB</b> 持久儲存空間</span>
-            <span class="spec">內建 Chromium 瀏覽器</span>
-            <span class="spec">可上網</span>
-            <span class="spec"><b>24 小時</b>背景執行</span>
-            <span class="specs-note">配備以實際環境為準</span>
-            <span class="specs-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>點我放大</span>
-          </div>
           <div class="grid3">
             <div class="card t1 ver-card">
               <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>電腦桌面版<span class="ver-sub">Windows／Mac</span></span></h3>
@@ -1516,7 +1543,7 @@ workspace/video-example-60s/
       </section>
 
       <!-- 7 三個版本怎麼選 -->
-      <section class="slide no-fit" data-note="用比較表幫學員做決定：要不要安裝、最適合的地點、交代的方式、最拿手的事，四列看完就知道自己該用哪個。補充一句：桌面版與網頁版也能語音輸入，只是以打字為主。結論是三個一起用最順手。下載時提醒：手機版到 App Store／Google Play 搜尋 Muse from Meta，認明開發商 Meta Platforms, Inc.，正好呼應後面安全設定頁認明正版那一步。">
+      <section class="slide no-fit invite7" data-note="用比較表幫學員做決定：要不要安裝、最適合的地點、交代的方式、最拿手的事，四列看完就知道自己該用哪個。補充一句：桌面版與網頁版也能語音輸入，只是以打字為主。結論是三個一起用最順手。下載時提醒：手機版到 App Store／Google Play 搜尋 Muse from Meta，認明開發商 Meta Platforms, Inc.，正好呼應後面安全設定頁認明正版那一步。頁面底下是邀請碼區塊：還沒開通 Muse 的老師，註冊／登入後到設定裡點「兌換邀請碼」輸入邀請碼即可開通使用，右邊截圖就是兌換位置（紅框處），點圖可放大；4 組邀請碼點一下就能複製，先到先得、用完為止，以官方當下規則為準。">
         <div class="wrap">
           <span class="tag">怎麼選</span>
           <h2>三個版本<span class="hl">怎麼選？</span></h2>
@@ -1539,6 +1566,23 @@ workspace/video-example-60s/
             <a class="dl-btn" href="https://ai.meta.com/muse/download/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Mac 版下載</a>
           </div>
           <p class="ver-store"><b>iPhone／Android：</b>到 App Store／Google Play 搜尋「Muse from Meta」，認明開發商 Meta Platforms, Inc.，不要下載到假 App。</p>
+          <div class="invite-box">
+            <div>
+              <h3>還沒開通 Muse？<span class="hl">邀請碼在這裡</span></h3>
+              <p>邀請碼的用途：<b>還沒開通 Muse 的老師</b>，註冊／登入後到<b>設定</b>裡點「<b>兌換邀請碼</b>」（右圖紅框處），輸入下面任一組邀請碼，即可開通使用。點邀請碼就能複製。</p>
+              <div class="invite-codes">
+                <button class="invite-code" type="button" data-code="IJ7GU0" aria-label="複製邀請碼 IJ7GU0"><span class="code">IJ7GU0</span><span class="copy-hint">點我複製</span></button>
+                <button class="invite-code" type="button" data-code="SOIPKL" aria-label="複製邀請碼 SOIPKL"><span class="code">SOIPKL</span><span class="copy-hint">點我複製</span></button>
+                <button class="invite-code" type="button" data-code="8JXCET" aria-label="複製邀請碼 8JXCET"><span class="code">8JXCET</span><span class="copy-hint">點我複製</span></button>
+                <button class="invite-code" type="button" data-code="TI9363" aria-label="複製邀請碼 TI9363"><span class="code">TI9363</span><span class="copy-hint">點我複製</span></button>
+              </div>
+              <p class="invite-note">先到先得、用完為止；開通方式以官方當下規則為準。</p>
+            </div>
+            <figure>
+              <img src="assets/redeem-invite-code-settings.png" alt="Muse 設定頁截圖：使用量下方紅框標示「兌換邀請碼」入口" />
+              <figcaption>設定 →「兌換邀請碼」（紅框處），點圖放大</figcaption>
+            </figure>
+          </div>
           <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
         </div>
       </section>
@@ -3375,7 +3419,7 @@ workspace/video-example-60s/
         });
       });
 
-      /* 第 6 頁配備膠囊列：點列（或 Enter／空白鍵）開華麗邊框燈箱，七項配備放大呈現；
+      /* 第 5 頁配備膠囊列：點列（或 Enter／空白鍵）開華麗邊框燈箱，七項配備放大呈現；
          Esc／×／關閉鈕／點背景可關，開啟時方向鍵不翻頁（共用上方 infoLb 邏輯） */
       var ver6Specs = document.getElementById("ver6Specs");
       if (ver6Specs){
@@ -3408,6 +3452,30 @@ workspace/video-example-60s/
           var box = btn.closest(".prompt");
           var text = box ? box.querySelector("p").textContent : "";
           function ok(){ var old = btn.textContent; btn.textContent = "已複製 ✓"; setTimeout(function(){ btn.textContent = old; }, 1600); }
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+          } else fallback();
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try{ document.execCommand("copy"); ok(); }catch(e){}
+            ta.remove();
+          }
+        });
+      });
+
+      /* 第 7 頁邀請碼：點任一組複製該組邀請碼，提示字短暫改「已複製 ✓」 */
+      document.querySelectorAll(".invite-code").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var text = btn.getAttribute("data-code") || "";
+          var hint = btn.querySelector(".copy-hint");
+          function ok(){
+            if (!hint) return;
+            var old = hint.textContent;
+            hint.textContent = "已複製 ✓";
+            setTimeout(function(){ hint.textContent = old; }, 1600);
+          }
           if (navigator.clipboard && navigator.clipboard.writeText){
             navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
           } else fallback();
