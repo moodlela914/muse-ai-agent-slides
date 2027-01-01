@@ -730,16 +730,21 @@
       .fw h2{font-size:clamp(1.65rem,3.8vw,2.8rem)}
       .fw .lede{margin:.55rem auto 0; max-width:78ch; line-height:1.65}
       .fw .lede b{color:var(--accent)}
-      .fw-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:1rem; text-align:center}
-      .fw .card{padding:13px 15px}
-      .fw .card h3{margin-bottom:.35rem}
-      .fw .card p{line-height:1.65}
-      .fw-quota{display:inline-block; margin-top:.55rem; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:.18rem .75rem; font-size:.88rem; font-weight:900; color:var(--accent); line-height:1.55}
-      .fw-gate{margin-top:12px; background:var(--prompt-bg); color:var(--prompt-ink); border-radius:16px; padding:.8rem 1.2rem; box-shadow:var(--shadow); text-align:center}
+      .fw-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:.85rem; text-align:center}
+      .fw .card{padding:11px 14px; display:flex; flex-direction:column; align-items:center}
+      .fw .card h3{margin-bottom:.3rem}
+      .fw .card p{line-height:1.6; flex:1}
+      .fw-quota{display:inline-block; margin-top:.5rem; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:.15rem .7rem; font-size:.88rem; font-weight:900; color:var(--accent); line-height:1.5}
+      .fw-apply{display:inline-flex; align-items:center; gap:.4rem; margin-top:.55rem; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:.38rem 1.05rem; font-size:.95rem; font-weight:800; line-height:1.5; text-decoration:none}
+      .fw-apply:hover{filter:brightness(1.08)}
+      .fw-apply svg{width:15px; height:15px; flex:0 0 auto}
+      .fw-url{margin-top:.4rem; font-size:.88rem; line-height:1.55; font-weight:700; color:var(--ink-soft); word-break:break-all; user-select:all}
+      .fw-gate{margin-top:11px; background:var(--prompt-bg); color:var(--prompt-ink); border-radius:16px; padding:.7rem 1.2rem; box-shadow:var(--shadow); text-align:center}
       .fw-gate h3{margin:0 0 .25rem; font-size:clamp(1.1rem,2vw,1.4rem); font-weight:900; color:#ffd21f; line-height:1.4}
       .fw-gate p{margin:0; font-size:1rem; line-height:1.7}
-      .fw-note{margin:.75rem auto 0; color:var(--ink-mute); font-size:.88rem; line-height:1.65; text-align:center}
+      .fw-note{margin:.6rem auto 0; color:var(--ink-mute); font-size:.88rem; line-height:1.6; text-align:center}
       .fw-note b{color:var(--ink-soft)}
+      .fw-note .fw-keywarn{color:var(--accent); font-weight:900}
       .fw-guards{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:1rem}
       .fw-guard{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px 13px; box-shadow:0 8px 22px rgba(0,0,0,.12); text-align:center}
       .fw-guard .n{display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); align-items:center; justify-content:center; font-weight:900; font-size:.98rem; margin-bottom:.4rem}
@@ -2282,22 +2287,22 @@ workspace/video-example-60s/
       </section>
 
       <!-- 40 進階・免費打工仔一：分工 -->
-      <section class="slide fw no-fit" data-note="進階・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。下一頁講護欄與下載。">
+      <section class="slide fw no-fit" data-note="進階・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。每張卡下方有「申請 API」按鈕（另開新分頁）與可抄的網址：Gemma 與 Gemini 同屬 Google AI Studio、共用 https://aistudio.google.com/apikey ；Groq 是 https://console.groq.com/keys ；OpenRouter 是 https://openrouter.ai/settings/keys 。提醒學員：申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。下一頁講護欄與下載。">
         <div class="wrap">
           <span class="tag">進階・免費打工仔</span>
           <h2>免費 API 打工仔：<span class="hl">Muse 分流派工</span></h2>
           <p class="lede">不是單一聊天 AI 回答，而是 <b>Muse 拆任務、分流派工、驗收整合</b>：大量簡單工作先交給免費 API，重要決定與最終品質由 Muse 把關。</p>
           <div class="fw-grid">
-            <div class="card t1"><h3>Gemma 4</h3><p>大量短分類、標籤、短翻譯、初步草稿，量大先丟它。</p><span class="fw-quota">約每天 14,400 次</span></div>
-            <div class="card t2"><h3>Gemini Flash-Lite</h3><p>較長摘要與中文文案，篇幅長一點的工作交給它。</p><span class="fw-quota">約每天 500 次</span></div>
-            <div class="card t3"><h3>Groq</h3><p>快回短工作與即時交叉檢查；20B 快速預設、120B 較難推理。</p><span class="fw-quota">每天 100 次・每分鐘 10 次</span></div>
-            <div class="card t4"><h3>OpenRouter 免費模型</h3><p>交叉檢查、換一種寫法、主力額度用完時的備援。</p><span class="fw-quota">每天 50 次</span></div>
+            <div class="card t1"><h3>Gemma 4</h3><p>大量短分類、標籤、短翻譯、初步草稿，量大先丟它。</p><span class="fw-quota">約每天 14,400 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemma／Gemini API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
+            <div class="card t2"><h3>Gemini Flash-Lite</h3><p>較長摘要與中文文案，篇幅長一點的工作交給它。</p><span class="fw-quota">約每天 500 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemini／Gemma API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
+            <div class="card t3"><h3>Groq</h3><p>快回短工作與即時交叉檢查；20B 快速預設、120B 較難推理。</p><span class="fw-quota">每天 100 次・每分鐘 10 次</span><a class="fw-apply" href="https://console.groq.com/keys" target="_blank" rel="noopener" aria-label="申請 Groq API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://console.groq.com/keys</span></div>
+            <div class="card t4"><h3>OpenRouter 免費模型</h3><p>交叉檢查、換一種寫法、主力額度用完時的備援。</p><span class="fw-quota">每天 50 次</span><a class="fw-apply" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener" aria-label="申請 OpenRouter API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://openrouter.ai/settings/keys</span></div>
           </div>
           <div class="fw-gate">
             <h3>Muse 把關</h3>
             <p>私密資料、重要決定與最終品質不外丟；打工仔交回的是草稿，Muse 驗收、整合後才算成品。</p>
           </div>
-          <p class="fw-note">額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。</p>
+          <p class="fw-note">Gemma 與 Gemini 同屬 <b>Google AI Studio</b>，共用同一申請入口。額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。<br /><span class="fw-keywarn">申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。</span></p>
           <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
         </div>
       </section>
