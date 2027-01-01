@@ -105,11 +105,15 @@
       .cover-newyear .cover-sub{text-shadow:0 1px 12px rgba(58,4,14,.9),0 1px 3px rgba(58,4,14,.9)}
       .cover-newyear .chip{background:rgba(255,248,235,.94); border-color:rgba(255,217,138,.85); color:#571018; box-shadow:0 2px 10px rgba(58,4,14,.35)}
       .cover-newyear .chip.hot{background:#ffd21f; border-color:#ffd21f; color:#5a0d12}
-      /* 結尾頁臺中歌劇院新年圖：文字收在左側深紅留白，不壓右側建築 */
+      /* 結尾頁臺中歌劇院＋綠美圖新年圖：文字收在左側深紅留白，不壓右側兩棟建築 */
       .cover-photo.closing-newyear .cover-text{max-width:64%}
       @media (max-width:640px){
         .cover-photo.closing-newyear .cover-text{max-width:none}
-        .cover-photo.closing-newyear img{object-position:76% center}
+        /* 手機結尾卡：圖收在上半部（裁切右移，歌劇院與綠美圖兩棟同時入鏡），
+           文字落在下半部深紅底，不遮建築 */
+        .cover-photo.closing-newyear{min-height:min(132vw,540px); background:linear-gradient(180deg,#7a0d12 0%,#4a060d 100%)}
+        .cover-photo.closing-newyear img{height:56%; bottom:auto; object-position:85% center}
+        .cover-photo.closing-newyear::after{background:linear-gradient(180deg,rgba(58,4,14,0) 38%,rgba(58,4,14,.45) 52%,rgba(58,4,14,0) 62%)}
         .cover-photo.cover-newyear img{object-position:62% center}
         .cover-photo.cover-newyear::after{background:linear-gradient(180deg,rgba(58,4,14,.18) 0%,rgba(58,4,14,.08) 34%,rgba(58,4,14,.78) 78%,rgba(58,4,14,.88) 100%)}
       }
@@ -2874,7 +2878,7 @@ workspace/video-example-60s/
       <section class="slide" data-note="結尾回到主題：分身不是取代你，而是把重複的事交出去，讓你把時間留給學生和家人。邀請大家回去就照第 9 頁的提示詞，交辦第一件事。">
         <div class="wrap">
           <div class="cover-photo cover-newyear closing-newyear">
-            <img src="assets/closing-taichung-newyear.webp" alt="2027 新年紅金喜慶背景：臺中國家歌劇院與台中天際線、紅燈籠、煙火與梅花，左側深紅留白，無人物" />
+            <img src="assets/closing-taichung-theater-green-museumbrary-newyear.webp" alt="2027 新年紅金喜慶背景：臺中國家歌劇院與綠美圖、紅燈籠、煙火與梅花，左側深紅留白，無人物" />
             <div class="cover-text">
               <h2 class="cover-title" style="font-size:clamp(1.8rem,5vw,3.6rem)">把重複的事交給分身<br /><span class="hl">把時間留給重要的人</span></h2>
               <p class="cover-sub">今天就交辦第一件事開始：整理行程、寫一封信、做一份學習單都可以。</p>
