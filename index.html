@@ -12,7 +12,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
       * { box-sizing: border-box; }
@@ -838,22 +838,31 @@
       .gate-firework.f4{bottom:17%; right:11%; animation-delay:-2.1s}
       @keyframes gate-twinkle{from{opacity:.35; scale:.86} to{opacity:1; scale:1.08}}
       .gate-card{position:relative; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr);
-        gap:clamp(16px,4vw,48px); align-items:center; width:min(920px,100%);
+        gap:clamp(14px,3.2vh,30px) clamp(16px,4vw,48px); align-items:center; width:min(960px,100%);
         background:rgba(90,8,12,.42); border:1.5px solid rgba(255,215,110,.65); border-radius:26px;
-        padding:clamp(20px,4.4vh,42px) clamp(20px,4.4vw,48px);
+        padding:clamp(18px,3.6vh,36px) clamp(20px,4.4vw,48px);
         box-shadow:0 24px 60px rgba(40,0,0,.5), inset 0 0 0 5px rgba(255,215,110,.12)}
+      /* 研習主題匾額：橫跨卡片頂部，主標金字、副標米白，不遮浮動人物與輸入框 */
+      .gate-theme{grid-column:1/-1; text-align:center; border:1.5px solid rgba(255,215,110,.9); border-radius:16px;
+        background:linear-gradient(160deg,rgba(255,210,31,.18),rgba(122,13,18,.55) 62%);
+        box-shadow:inset 0 0 0 4px rgba(90,8,12,.55), inset 0 0 0 5.5px rgba(255,215,110,.45), 0 12px 28px rgba(40,0,0,.35);
+        padding:clamp(.7rem,2vh,1rem) clamp(.7rem,3vw,1.4rem)}
+      .gate-theme-main{margin:0; font-family:"Noto Serif TC","Songti TC","PMingLiU",serif; font-weight:900;
+        font-size:clamp(1.18rem,4.6vw,2.3rem); line-height:1.3; letter-spacing:.01em; color:#ffd21f;
+        background:linear-gradient(180deg,#fff3cf,#ffd21f 55%,#f5a623);
+        -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+      .gate-theme-sub{margin:.3rem 0 0; color:#fff3cf; font-weight:900; letter-spacing:.14em;
+        font-size:clamp(1rem,2.6vw,1.35rem); line-height:1.45; text-shadow:0 2px 10px rgba(0,0,0,.45)}
       .gate-figure{margin:0; text-align:center}
-      .gate-figure img{width:auto; height:min(52dvh,430px); max-width:100%; display:block; margin:0 auto;
+      .gate-figure img{width:auto; height:min(44dvh,380px); max-width:100%; display:block; margin:0 auto;
         filter:drop-shadow(0 18px 24px rgba(40,0,0,.45)); animation:gate-float 3.4s ease-in-out infinite alternate}
       @keyframes gate-float{from{transform:translateY(0)} to{transform:translateY(-13px)}}
       .gate-figure figcaption{margin-top:.35rem; color:#ffd76e; font-weight:900; letter-spacing:.28em; font-size:.95rem}
-      .gate-kicker{margin:0 0 .35rem; color:#ffd76e; font-weight:900; letter-spacing:.34em; font-size:clamp(.85rem,1.6vw,1rem)}
-      .gate .gate-title{margin:0; color:#fff3cf; font-size:clamp(2.1rem,6vw,3.7rem); font-weight:900; line-height:1.18; text-wrap:balance;
+      .gate-kicker{margin:0 0 .5rem; color:#ffd76e; font-weight:900; letter-spacing:.34em; font-size:clamp(.9rem,1.7vw,1.05rem)}
+      .gate .gate-title{margin:0; color:#fff3cf; font-size:clamp(2.1rem,5.2vw,3.5rem); font-weight:900; line-height:1.18; text-wrap:balance;
         text-shadow:0 3px 0 rgba(122,13,18,.9), 0 8px 26px rgba(0,0,0,.45)}
       .gate-title .yr{color:#ffd21f}
-      .gate-sub{margin:.65rem 0 0; color:#ffe9bd; font-size:clamp(1rem,2vw,1.18rem); font-weight:700; line-height:1.7}
-      .gate-form{margin-top:1.35rem}
-      .gate-form label{display:block; font-weight:900; color:#ffd76e; margin-bottom:.5rem; font-size:1rem}
+      .gate-form{margin-top:1.5rem}
       .gate-row{display:flex; gap:.6rem; flex-wrap:wrap}
       .gate-input{flex:1 1 200px; min-height:3.1rem; border-radius:999px; border:2px solid rgba(255,215,110,.8);
         background:rgba(255,248,230,.96); color:#5c0a0e; padding:.65rem 1.15rem; font:700 1.08rem var(--font)}
@@ -867,7 +876,8 @@
       @keyframes gate-shake{0%,100%{transform:translateX(0)} 20%{transform:translateX(-11px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(6px)}}
       @media (max-width:640px){
         .gate-card{grid-template-columns:1fr; text-align:center; gap:.6rem}
-        .gate-figure img{height:min(26dvh,210px)}
+        .gate-theme{grid-column:auto}
+        .gate-figure img{height:min(21dvh,180px)}
         .gate-row{flex-direction:column}
         .gate-input{flex:none; width:100%; height:3.1rem}
         .gate-btn{width:100%}
@@ -893,6 +903,10 @@
       <svg class="gate-firework f3" width="74" height="74" viewBox="0 0 74 74" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M37 6v16M37 52v16M6 37h16M52 37h16M15 15l11 11M48 48l11 11M59 15L48 26M26 48L15 59"/><circle cx="37" cy="37" r="4" fill="#ffe9a8" stroke="none"/></svg>
       <svg class="gate-firework f4" width="74" height="74" viewBox="0 0 74 74" fill="none" stroke="#ffd76e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M37 6v16M37 52v16M6 37h16M52 37h16M15 15l11 11M48 48l11 11M59 15L48 26M26 48L15 59"/><circle cx="37" cy="37" r="4" fill="#ffd76e" stroke="none"/></svg>
       <div class="gate-card" id="gateCard">
+        <div class="gate-theme">
+          <p class="gate-theme-main">《分身加班加點，本尊優雅過年》</p>
+          <p class="gate-theme-sub">Muse 個人 AI 代理人實戰</p>
+        </div>
         <figure class="gate-figure">
           <img src="assets/hongyan-q-figure-newyear.png" alt="Q 版紅焰老師公仔：戴鴨舌帽與眼鏡、穿灰色西裝，笑著向大家拜年" />
           <figcaption>紅焰教學</figcaption>
@@ -900,11 +914,9 @@
         <div>
           <p class="gate-kicker">恭賀新禧・萬事如意</p>
           <h1 class="gate-title" id="gateTitle"><span class="yr">2027</span> 新年快樂</h1>
-          <p class="gate-sub">Muse 個人 AI Agent：你的專屬數位分身<br />輸入密碼，進入簡報。</p>
           <form class="gate-form" id="gateForm" autocomplete="off">
-            <label for="gateInput">簡報密碼</label>
             <div class="gate-row">
-              <input class="gate-input" id="gateInput" type="password" placeholder="請輸入密碼" autocomplete="current-password" aria-describedby="gateError" />
+              <input class="gate-input" id="gateInput" type="password" placeholder="請輸入密碼" autocomplete="current-password" aria-label="密碼" aria-describedby="gateError" />
               <button class="gate-btn" type="submit">進入簡報</button>
             </div>
             <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
