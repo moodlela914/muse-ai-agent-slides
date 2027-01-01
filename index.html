@@ -27,7 +27,7 @@
         --tint1:#3a2410; --tint2:#40260f; --tint3:#33270f; --tint4:#3d2013;
         --prompt-bg:#120b04; --prompt-ink:#ffe9bd; --shadow:0 14px 34px rgba(0,0,0,.45);
         --photo-veil:linear-gradient(180deg,rgba(20,10,0,.08) 30%,rgba(20,10,0,.86) 88%);
-        --c-green:#7dd87d; --c-red:#ff9c86;
+        --c-green:#7dd87d; --c-red:#ff9c86; --lb-cyan:#22d3ee; --lb-pink:#f472b6;
       }
       html[data-theme="light"]{
         --bg:#fff4e4; --bar-bg:rgba(255,248,236,.94); --surface:#ffffff; --surface2:#ffeeda;
@@ -36,7 +36,7 @@
         --tint1:#ffe3ec; --tint2:#e2f4d8; --tint3:#fff3bf; --tint4:#dbeeff;
         --prompt-bg:#38240f; --prompt-ink:#ffedbe; --shadow:0 14px 30px rgba(150,80,10,.18);
         --photo-veil:linear-gradient(180deg,rgba(30,15,0,.05) 30%,rgba(30,15,0,.82) 88%);
-        --c-green:#2e7d32; --c-red:#c0392b;
+        --c-green:#2e7d32; --c-red:#c0392b; --lb-cyan:#0e7490; --lb-pink:#be185d;
       }
       html,body{height:100%}
       body{
@@ -373,36 +373,56 @@
       .apx-dl .fine{margin:.8rem 0 0; color:var(--ink-mute); font-size:.88rem; line-height:1.75}
       .apx-dl .fine a{color:var(--accent); font-weight:700; word-break:break-all; text-decoration:underline; text-underline-offset:3px}
 
-      /* 第 10、11 頁：災情綜整與安全設定 7 步。字級沿用全簡報共用基礎字級
-         （要點 1rem、卡片內文 0.98rem、圖說 0.85rem、小字 0.88rem）；兩頁加 no-fit
-         停用等比縮小，內容較高時改捲動 */
+      /* 第 10、11 頁：災情綜整與安全設定 7 步。比照 iPad 研習簡報第 13、14 頁：
+         頁面只留標題列、插圖與卡片列（編號＋標題＋查看提示），全文點開華麗邊框
+         燈箱（.info-modal，樣式在覆蓋層段）以大字捲動閱讀；兩頁加 no-fit 停用
+         等比縮小，窄螢幕內容較高時改捲動。圖說與圖片置中對齊 */
       .src-note{margin:1rem 0 0; color:var(--ink-mute); font-size:.88rem; line-height:1.75}
       .src-note b{color:var(--ink-soft)}
-      /* 第 10 頁三張災情卡：卡上只留編號＋粗體標題＋「點開看詳細」小提示，
-         詳細內文移到文字燈箱（沿用 .overlay／.sheet 寫法）呈現 */
-      .incident-cards{display:flex; flex-direction:column; gap:.6rem}
-      .incident-card{display:flex; gap:.8rem; align-items:flex-start; width:100%; text-align:left; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.75rem .95rem; font:inherit; color:var(--ink); box-shadow:0 8px 22px rgba(0,0,0,.08)}
-      .incident-card:hover{border-color:var(--accent)}
-      .incident-card .n{flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.98rem; margin-top:.1rem}
-      .incident-card .ic-main{display:flex; flex-direction:column; gap:.25rem; min-width:0}
-      .incident-card .ic-title{font-weight:900; font-size:1rem; line-height:1.55; color:var(--ink)}
-      .incident-card .ic-hint{font-size:.85rem; font-weight:700; color:var(--accent)}
-      .ilb-body{margin:0; color:var(--ink-soft); line-height:1.85; font-size:1.02rem}
-      .steps{display:flex; flex-direction:column; gap:.6rem}
-      .step{background:var(--surface); border:1px solid var(--line); border-radius:14px}
-      details.step{display:block}
-      .step summary{cursor:pointer; list-style:none; display:flex; gap:.7rem; align-items:center; padding:.7rem .95rem; font-weight:900; color:var(--ink); font-size:1rem; line-height:1.55}
-      .step summary::-webkit-details-marker{display:none}
-      .step summary .n{flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.98rem}
-      .step summary .chev{margin-left:auto; flex:0 0 auto; color:var(--ink-mute); font-size:.9rem; transition:transform .2s ease}
-      .step[open ] summary .chev{transform:rotate(180deg)}
-      .step .sbody{padding:0 .95rem .85rem calc(.95rem + 30px + .7rem); color:var(--ink-soft); font-size:.98rem; line-height:1.75}
-      .step .sbody p{margin:0 0 .55rem}
-      .step .sbody p:last-child{margin-bottom:0}
-      .step .sbody b{color:var(--ink)}
-      @media (prefers-reduced-motion: reduce){ .step summary .chev{transition:none} }
-      /* 第 11 頁專屬：右欄 7 步手風琴整組撐滿左圖（含圖說）的高度並垂直置中；
-         左圖維持原 .split 的置中行為，展開某步使右欄變高時版面照常往下長 */
+      .incident-slide .split figure,.s7 .split figure{margin-left:auto; margin-right:auto}
+      .incident-slide .split figcaption,.s7 .split figcaption{text-align:center}
+      /* 導言放寬為整列（比照參考頁 lede 不限寬），收緊間距讓兩頁桌面一屏完整 */
+      .incident-slide .lede,.s7 .lede{max-width:none}
+      .incident-slide .split,.s7 .split{margin-top:1rem}
+      /* 第 10 頁三張災情卡：透明列＋上下分隔線、漸層編號圈、青色提示、粉色箭頭，
+         與參考頁 incident-list 同款；標題字級比照參考頁比例放大 */
+      .incident-cards{display:flex; flex-direction:column; border-bottom:2px solid var(--line)}
+      .incident-card{display:grid; grid-template-columns:58px 1fr auto; gap:20px; align-items:center; width:100%; text-align:left; cursor:pointer; background:transparent; border:none; border-top:2px solid var(--line); border-radius:0; padding:20px 8px; font:inherit; color:var(--ink); transition:background .2s ease,transform .2s ease}
+      .incident-card:hover{background:color-mix(in srgb,var(--lb-pink) 8%,transparent); transform:translateX(5px)}
+      .incident-card .n{width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#f472b6,#7c3aed); color:#fff; display:grid; place-items:center; font-weight:900; font-size:25px; box-shadow:0 0 20px color-mix(in srgb,var(--lb-pink) 48%,transparent)}
+      .incident-card .ic-main{display:flex; flex-direction:column; min-width:0}
+      .incident-card .ic-title{display:block; font-weight:900; font-size:clamp(1.15rem,2.2vw,1.45rem); line-height:1.45; color:var(--ink)}
+      .incident-card .ic-hint{display:block; margin-top:5px; font-size:1rem; font-weight:800; color:var(--lb-cyan)}
+      .incident-card .ic-arrow{font-size:34px; font-weight:900; color:var(--lb-pink)}
+      /* 第 11 頁 7 步列：每步一列按鈕（編號圈＋標題＋「查看全文」膠囊），
+         全文藏在 .step-body，點開燈箱才呈現；列印時展開全文、藏起膠囊 */
+      .s7 .step-item{border-bottom:2px solid var(--line)}
+      .s7 .step-item:first-child{border-top:2px solid var(--line)}
+      .s7 .step-btn{display:flex; align-items:center; gap:16px; width:100%; padding:12px 6px; border:none; background:transparent; color:var(--ink); text-align:left; font:inherit; font-size:clamp(1.08rem,1.9vw,1.3rem); font-weight:900; line-height:1.35; cursor:pointer; transition:background .2s ease,transform .2s ease}
+      .s7 .step-btn:hover{background:color-mix(in srgb,#7c3aed 9%,transparent); transform:translateX(5px)}
+      .s7 .step-num{display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:50%; background:#7c3aed; color:#fff; font-size:22px; font-weight:900; box-shadow:0 0 16px rgba(139,92,246,.5)}
+      .s7 .step-title{min-width:0}
+      .s7 .step-view{margin-left:auto; flex:none; padding:.36rem 1.05rem; border-radius:999px; border:1.5px solid var(--lb-cyan); color:var(--lb-cyan); font-size:1rem; font-weight:900; white-space:nowrap}
+      .s7 .step-btn:hover .step-view{background:color-mix(in srgb,var(--lb-cyan) 16%,transparent)}
+      .s7 .step-body{display:none}
+      @media (max-width:640px){
+        .incident-card{grid-template-columns:48px 1fr auto; gap:14px; padding:18px 2px}
+        .incident-card .n{width:44px; height:44px; font-size:20px}
+        .incident-card .ic-arrow{font-size:27px}
+        .s7 .step-btn{gap:12px; padding:13px 2px}
+        .s7 .step-num{width:38px; height:38px; font-size:18px}
+        .s7 .step-view{font-size:.92rem; padding:.28rem .8rem}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .incident-card,.s7 .step-btn{transition:none}
+        .incident-card:hover,.s7 .step-btn:hover{transform:none}
+      }
+      @media print{
+        .s7 .step-body{display:block; padding:0 0 12px 62px}
+        .s7 .step-body p{margin:4px 0; font-size:11pt; line-height:1.65}
+        .s7 .step-view,.incident-card .ic-hint,.incident-card .ic-arrow{display:none}
+      }
+      /* 第 11 頁專屬：右欄 7 步列整組撐滿左圖（含圖說＋下載按鈕）的高度並垂直置中 */
       .s7 .steps{align-self:stretch; margin-top:0; justify-content:center}
       /* 第 11 頁左欄：插圖＋下方下載按鈕成一組，與右欄清單上下置中對齊；
          按鈕沿用全簡報 .dl-btn 樣式，在左欄寬度內置中 */
@@ -443,6 +463,49 @@
       .lightbox-img{max-width:92vw; max-height:82dvh; border-radius:14px; display:block}
       .lb-col{display:flex; flex-direction:column; gap:.7rem; align-items:center}
       .lb-col .tbtn{background:var(--surface)}
+
+      /* 第 10、11 頁華麗邊框燈箱：比照 iPad 研習簡報第 13、14 頁 prompt 燈箱——
+         漸層描邊＋雙層內框＋金色角飾＋紫色光暈；燈箱內文字字級與參考頁一致
+         （標題 clamp(1.5rem,3.2vw,2rem)、內文 clamp(1.25rem,2vw,1.55rem)／行高 1.9，
+         桌面約 24px），全文在內框中捲動，Esc／關閉鈕／點背景可關 */
+      .overlay.info-modal{z-index:90; background:rgba(10,3,30,.8); backdrop-filter:blur(9px); padding:1.2rem; padding-bottom:max(1.2rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+      .info-frame{position:relative; width:min(1060px,100%); max-height:calc(100dvh - 2.4rem); display:flex; padding:3px; border-radius:30px; background:linear-gradient(135deg,#22d3ee,#7c3aed 30%,#d946ef 56%,#f472b6 78%,#ffb020); box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 44px rgba(168,85,247,.7),0 0 120px rgba(124,58,237,.5),0 32px 84px rgba(0,0,0,.6)}
+      html[data-theme="light"] .info-frame{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 34px rgba(168,85,247,.5),0 0 90px rgba(124,58,237,.35),0 28px 70px rgba(76,29,149,.35)}
+      .info-modal.open .info-frame{animation:info-in .38s cubic-bezier(.22,.9,.3,1.15)}
+      @keyframes info-in{from{opacity:0; transform:translateY(26px) scale(.94)} to{opacity:1; transform:none}}
+      .info-box{position:relative; flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; background:linear-gradient(160deg,var(--surface),var(--bg)); color:var(--ink); border-radius:27px; padding:1.7rem 2rem 1.5rem; box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#a855f7 50%,transparent)}
+      .info-box::before{content:""; position:absolute; inset:11px; border:1px solid color-mix(in srgb,#a855f7 42%,transparent); border-radius:20px; pointer-events:none}
+      .info-corner{position:absolute; width:36px; height:36px; border:3.5px solid #ffd166; z-index:3; pointer-events:none; filter:drop-shadow(0 0 7px rgba(255,209,102,.85))}
+      .info-corner.tl{top:9px; left:9px; border-right:none; border-bottom:none; border-top-left-radius:20px}
+      .info-corner.tr{top:9px; right:9px; border-left:none; border-bottom:none; border-top-right-radius:20px}
+      .info-corner.bl{bottom:9px; left:9px; border-right:none; border-top:none; border-bottom-left-radius:20px}
+      .info-corner.br{bottom:9px; right:9px; border-left:none; border-top:none; border-bottom-right-radius:20px}
+      .info-box-head{position:relative; display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.05rem}
+      .info-eyebrow{font-size:.88rem; font-weight:900; letter-spacing:.34em; color:var(--lb-cyan); margin-bottom:.35rem}
+      .info-box-head h3{margin:0; font-family:"Noto Serif TC","Songti TC","PMingLiU",serif; font-size:clamp(1.5rem,3.2vw,2rem); line-height:1.35; color:var(--title); text-wrap:balance}
+      html[data-theme="light"] .info-box-head h3{color:var(--ink)}
+      .info-x{margin-left:auto; flex:none; width:46px; height:46px; border-radius:50%; border:1.5px solid var(--line); background:var(--surface2); color:var(--ink); font-size:1.35rem; font-weight:900; line-height:1; cursor:pointer}
+      .info-x:hover{border-color:var(--lb-pink); color:var(--lb-pink); box-shadow:0 0 14px color-mix(in srgb,var(--lb-pink) 45%,transparent)}
+      .info-body{position:relative; flex:1 1 auto; min-height:0; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.9; color:var(--ink); background:color-mix(in srgb,var(--surface2) 66%,transparent); border:1px solid var(--line); border-radius:16px; padding:1.25rem 1.4rem; max-height:min(58dvh,620px); overflow:auto; overscroll-behavior:contain; word-break:break-word}
+      .info-body p{margin:0 0 1em}
+      .info-body p:last-child{margin-bottom:0}
+      .info-body b,.info-body strong{color:var(--title)}
+      html[data-theme="light"] .info-body b,html[data-theme="light"] .info-body strong{color:var(--title)}
+      .info-box-foot{position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin-top:1.15rem}
+      .info-box-foot .hint{flex:1 1 14rem; color:var(--ink-mute); font-size:.98rem; line-height:1.6}
+      .info-close-btn{min-height:46px; padding:.6rem 1.5rem; border-radius:999px; border:1.5px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:1.02rem; font-weight:800; cursor:pointer}
+      .info-close-btn:hover{border-color:#a855f7; box-shadow:0 0 0 1px rgba(168,85,247,.35),0 0 26px rgba(139,92,246,.28)}
+      @media (max-width:640px){
+        .overlay.info-modal{padding:.7rem; padding-bottom:max(.7rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+        .info-frame{max-height:calc(100dvh - 1.4rem)}
+        .info-box{padding:1.35rem 1.15rem 1.2rem}
+        .info-box::before{inset:8px}
+        .info-body{padding:1rem 1.05rem; max-height:52dvh}
+        .info-box-foot .hint{flex:1 1 100%}
+        .info-close-btn{flex:1 1 0; white-space:nowrap}
+      }
+      @media (prefers-reduced-motion: reduce){ .info-modal.open .info-frame{animation:none} }
+      @media print{ .info-modal{display:none!important} }
 
       /* 介面截圖 */
       .split.narrow{grid-template-columns:280px 1fr}
@@ -1471,7 +1534,7 @@ workspace/video-example-60s/
       </section>
 
       <!-- 10 災情綜整：先看事實，再談原因 -->
-      <section class="slide no-fit" data-note="這一頁先把事實和傳聞分開：前兩種是網友在 Threads 上的回報，原因未證實；只有「假 App 存在」是確認的。「是不是 Muse 造成鎖帳」，到 2026/12/11 為止沒有證據，也沒有官方調查結論，不要把時間先後當成因果。提醒學員：先認得這幾種情況，下一頁就教怎麼把設定做好。">
+      <section class="slide no-fit incident-slide" data-note="這一頁先把事實和傳聞分開：前兩種是網友在 Threads 上的回報，原因未證實；只有「假 App 存在」是確認的。「是不是 Muse 造成鎖帳」，到 2026/12/11 為止沒有證據，也沒有官方調查結論，不要把時間先後當成因果。提醒學員：先認得這幾種情況，下一頁就教怎麼把設定做好。">
         <div class="wrap">
           <span class="tag">先看事實</span>
           <h2>用 Muse 之前，先看<span class="hl">這波災情</span></h2>
@@ -1489,6 +1552,7 @@ workspace/video-example-60s/
                     <span class="ic-title">反覆要求換密碼，帳號被鎖（網友回報，原因未證實）</span>
                     <span class="ic-hint">點開看詳細</span>
                   </span>
+                  <span class="ic-arrow" aria-hidden="true">›</span>
                 </button>
                 <button class="incident-card" type="button" data-incident="1" aria-haspopup="dialog">
                   <span class="n" aria-hidden="true">2</span>
@@ -1496,6 +1560,7 @@ workspace/video-example-60s/
                     <span class="ic-title">帳號疑似被盜，拿去發詐騙貼文（網友回報，原因未證實）</span>
                     <span class="ic-hint">點開看詳細</span>
                   </span>
+                  <span class="ic-arrow" aria-hidden="true">›</span>
                 </button>
                 <button class="incident-card" type="button" data-incident="2" aria-haspopup="dialog">
                   <span class="n" aria-hidden="true">3</span>
@@ -1503,6 +1568,7 @@ workspace/video-example-60s/
                     <span class="ic-title">下載錯假 App，白白付錢（已確認的事實）</span>
                     <span class="ic-hint">點開看詳細</span>
                   </span>
+                  <span class="ic-arrow" aria-hidden="true">›</span>
                 </button>
               </div>
             </div>
@@ -1526,57 +1592,57 @@ workspace/video-example-60s/
               </figure>
               <a class="dl-btn" href="assets/hongyan_anxin_guardian.zip" download="hongyan_anxin_guardian.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>下載紅焰教學安心守門員 Skill（ZIP）</a>
             </div>
-            <div class="steps">
-              <details class="step">
-                <summary><span class="n">1</span>先認明正版再下載<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+            <div class="steps step-list">
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="1" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">1</span><span class="step-title">先認明正版再下載</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p>正版認明三件事：名稱 <b>「Muse from Meta」</b>、開發商 <b>「Meta Platforms, Inc.」</b>、圖示是<b>藍色手寫 M</b>；最保險的做法，是從官網 <b>muse.ai</b> 點連結下載。</p>
                   <p>已經下載錯了：先刪 App，再去系統設定<b>取消訂閱</b>、向商店<b>申請退款</b>；曾在假 App 裡輸入帳號密碼的，立刻<b>改密碼、開雙重驗證、登出所有裝置</b>。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">2</span>用副帳號試玩，不要綁主帳號<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="2" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">2</span><span class="step-title">用副帳號試玩，不要綁主帳號</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p>用獨立信箱或手機號碼，另建一個 Meta 帳號來試玩，不要一開始就綁每天在用的主帳號。</p>
                   <p>第一次連結服務時先<b>拒絕</b>，之後再<b>一個一個加</b>；每加一個，先用一兩天觀察有沒有異常，沒問題再加下一個。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">3</span>權限改成「一律詢問」，不要「一律允許」<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="3" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">3</span><span class="step-title">權限改成「一律詢問」，不要「一律允許」</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p>到<b>設定 → 權限</b>，把<b>連接器預設</b>和<b>網路存取預設值</b>都改成「一律詢問」；付款、寄信、刪改行程這類重大操作，每次都要先問過你。</p>
                   <p><b>不要給信用卡、身分證</b>：讓 Muse 幫你搜尋、比價、整理就好，最後交易由你自己完成。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">4</span>關掉「協助改善我們的 AI 模型」<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="4" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">4</span><span class="step-title">關掉「協助改善我們的 AI 模型」</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p>到<b>設定 → 資料控制項</b>，把「協助改善我們的 AI 模型」關掉——它<b>預設是開啟的</b>，要自己動手關。</p>
                   <p>注意：關掉它<b>不代表</b> Muse 會忘記你。想讓它忘記某些事，要用<b>「忘記」功能</b>，或到<b>記憶檔案</b>裡編輯。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">5</span>Meta 帳號開雙重驗證，用獨立密碼<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="5" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">5</span><span class="step-title">Meta 帳號開雙重驗證，用獨立密碼</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p>換一組<b>沒在其他網站用過</b>的密碼，並開啟<b>雙重驗證</b>（用驗證器 App）。</p>
                   <p>同時確認<b>復原信箱與手機號碼</b>還是你自己的，沒有被改掉。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">6</span>定期檢查登入位置、Muse 活動、核可<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="6" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">6</span><span class="step-title">定期檢查登入位置、Muse 活動、核可</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p><b>登入位置：</b>Threads → 個人檔案 → 設定 → Meta 帳號 → 登入和帳號安全 → 你登入的位置，看到陌生裝置就登出。</p>
                   <p><b>Muse 活動與核可：</b>在 Muse 裡點頭像，用<b>清單圖示</b>看活動記錄、用<b>盾牌圖示</b>看核可權限；到<b>設定 → 連接器</b>解除不需要的連結。</p>
                 </div>
-              </details>
-              <details class="step">
-                <summary><span class="n">7</span>已經出事照 5 步處理，不要點解鎖連結<span class="chev" aria-hidden="true">▾</span></summary>
-                <div class="sbody">
+              </div>
+              <div class="step-item">
+                <button class="step-btn" type="button" data-step="7" aria-haspopup="dialog"><span class="step-num" aria-hidden="true">7</span><span class="step-title">已經出事照 5 步處理，不要點解鎖連結</span><span class="step-view">查看全文 ›</span></button>
+                <div class="step-body">
                   <p><b>5 步處理：</b>查登入紀錄 → 改密碼、開雙重驗證 → 解除不需要的連結、權限改回一律詢問 → 回查 Muse 活動記錄 → 只走官方管道重設密碼。<b>不要點</b>簡訊或陌生訊息裡的解鎖連結。</p>
                   <p>被冒用發文時，先<b>保留截圖</b>，並提醒朋友<b>別點連結、別付款</b>。觀察一兩天，異常還在繼續、或復原信箱被改，就走 <b>Meta 帳號復原流程</b>。</p>
                   <p>想徹底清除：設定 → 資料控制項 → <b>「重設 Muse」</b>，會永久刪除所有資料，<b>無法復原</b>，按下去之前先想清楚。</p>
                 </div>
-              </details>
+              </div>
             </div>
           </div>
           <p class="src-note">補充三件事：只收到<b>一次</b>換密碼提醒不等於被盜，那常是新裝置登入的安全檢查；這波災情是<b>個別回報</b>，不是所有人都會遇到；Muse 整理資料比預期詳細，是你授權它讀取信箱、行事曆、IG 收藏的正常功能——不希望它看到，就解除連結或收緊權限。</p>
@@ -2831,10 +2897,21 @@ workspace/video-example-60s/
       </div>
     </div>
 
-    <div class="overlay" id="incidentLb" role="dialog" aria-modal="true" aria-labelledby="incidentLbTitle">
-      <div class="sheet">
-        <div class="x-row"><h3 id="incidentLbTitle"></h3><span class="spacer"></span><button class="tbtn" id="btnIncidentClose" type="button">關閉（Esc）</button></div>
-        <p class="ilb-body" id="incidentLbBody"></p>
+    <!-- 第 10、11 頁共用華麗邊框燈箱（比照 iPad 研習簡報第 13、14 頁） -->
+    <div class="overlay info-modal" id="infoLb" role="dialog" aria-modal="true" aria-labelledby="infoLbTitle">
+      <div class="info-frame">
+        <span class="info-corner tl" aria-hidden="true"></span><span class="info-corner tr" aria-hidden="true"></span><span class="info-corner bl" aria-hidden="true"></span><span class="info-corner br" aria-hidden="true"></span>
+        <div class="info-box">
+          <div class="info-box-head">
+            <div><div class="info-eyebrow" id="infoLbEyebrow">✦ 詳細內容 ✦</div><h3 id="infoLbTitle"></h3></div>
+            <button class="info-x" id="btnInfoX" type="button" aria-label="關閉燈箱">×</button>
+          </div>
+          <div class="info-body" id="infoLbBody" tabindex="0" aria-label="詳細內容，可捲動閱讀"></div>
+          <div class="info-box-foot">
+            <span class="hint" id="infoLbHint"></span>
+            <button class="info-close-btn" id="btnInfoClose" type="button">關閉（Esc）</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3126,12 +3203,40 @@ workspace/video-example-60s/
       document.getElementById("btnLbClose").addEventListener("click", closeLb);
       lightbox.addEventListener("click", function(e){ if (e.target === lightbox) closeLb(); });
 
-      /* 第 10 頁災情文字燈箱：點卡片開啟，標題在燈箱內重複顯示，下方呈現完整詳細內容 */
-      var incidentLb = document.getElementById("incidentLb");
-      var incidentLbTitle = document.getElementById("incidentLbTitle");
-      var incidentLbBody = document.getElementById("incidentLbBody");
-      var btnIncidentClose = document.getElementById("btnIncidentClose");
-      var incidentLastFocus = null;
+      /* 第 10、11 頁華麗邊框燈箱（比照 iPad 研習簡報第 13、14 頁）：
+         點災情卡／7 步列開啟，標題、眉標與提示在燈箱內顯示，全文大字捲動閱讀；
+         Esc／×／關閉鈕／點背景可關，開啟時方向鍵不翻頁，關閉後焦點回到原卡片 */
+      var infoLb = document.getElementById("infoLb");
+      var infoLbEyebrow = document.getElementById("infoLbEyebrow");
+      var infoLbTitle = document.getElementById("infoLbTitle");
+      var infoLbBody = document.getElementById("infoLbBody");
+      var infoLbHint = document.getElementById("infoLbHint");
+      var btnInfoClose = document.getElementById("btnInfoClose");
+      var infoLastFocus = null;
+      function openInfo(opts){
+        infoLbEyebrow.textContent = opts.eyebrow || "";
+        infoLbTitle.textContent = opts.title || "";
+        if (opts.html != null) infoLbBody.innerHTML = opts.html;
+        else {
+          infoLbBody.textContent = "";
+          var p = document.createElement("p");
+          p.textContent = opts.text || "";
+          infoLbBody.appendChild(p);
+        }
+        infoLbHint.textContent = opts.hint || "";
+        infoLastFocus = opts.trigger || null;
+        infoLb.classList.add("open");
+        infoLbBody.scrollTop = 0;
+        setTimeout(function(){ btnInfoClose.focus(); }, 30);
+      }
+      function closeInfo(){
+        infoLb.classList.remove("open");
+        if (infoLastFocus && infoLastFocus.focus) infoLastFocus.focus();
+        infoLastFocus = null;
+      }
+      btnInfoClose.addEventListener("click", closeInfo);
+      document.getElementById("btnInfoX").addEventListener("click", closeInfo);
+      infoLb.addEventListener("click", function(e){ if (e.target === infoLb) closeInfo(); });
       var incidents = [
         { title: "反覆要求換密碼，帳號被鎖（網友回報，原因未證實）",
           body: "有網友一天被迫換 4 次密碼，IG、FB、Threads 互相干擾、無限鬼打牆，最後 IG、FB 都被鎖；也有人用了一小時，三個帳號瞬間全消失。" },
@@ -3140,25 +3245,34 @@ workspace/video-example-60s/
         { title: "下載錯假 App，白白付錢（已確認的事實）",
           body: "台灣 iPhone 免費 App 排行榜前兩名是「Muse from Meta」及「Muse：AI 個人助理」，只有第一名是 Meta 官方版；假的那款開發商是 TOPMUSE PTE. LTD.，免費下載卻要付費訂閱，每週 290 元、年費 2,290 元；正版認明名稱「Muse from Meta」、開發商「Meta Platforms, Inc.」。" }
       ];
-      function openIncident(i, trigger){
-        var item = incidents[i];
-        if (!item) return;
-        incidentLbTitle.textContent = item.title;
-        incidentLbBody.textContent = item.body;
-        incidentLastFocus = trigger || null;
-        incidentLb.classList.add("open");
-        setTimeout(function(){ btnIncidentClose.focus(); }, 30);
-      }
-      function closeIncident(){
-        incidentLb.classList.remove("open");
-        if (incidentLastFocus && incidentLastFocus.focus) incidentLastFocus.focus();
-        incidentLastFocus = null;
-      }
       document.querySelectorAll(".incident-card").forEach(function(card){
-        card.addEventListener("click", function(){ openIncident(Number(card.getAttribute("data-incident")), card); });
+        card.addEventListener("click", function(){
+          var item = incidents[Number(card.getAttribute("data-incident"))];
+          if (!item) return;
+          openInfo({
+            eyebrow: "✦ 災情詳細・事實界線 ✦",
+            title: item.title,
+            text: item.body,
+            hint: "前兩項為網友回報、原因未證實；假 App 為已確認事實。Meta 未公開說明因果關係。",
+            trigger: card
+          });
+        });
       });
-      btnIncidentClose.addEventListener("click", closeIncident);
-      incidentLb.addEventListener("click", function(e){ if (e.target === incidentLb) closeIncident(); });
+      document.querySelectorAll(".s7 .step-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var item = btn.closest(".step-item");
+          var body = item ? item.querySelector(".step-body") : null;
+          var titleEl = btn.querySelector(".step-title");
+          var num = btn.getAttribute("data-step") || "";
+          openInfo({
+            eyebrow: "✦ 安心 7 步・第 " + num + " 步 ✦",
+            title: "第 " + num + " 步・" + (titleEl ? titleEl.textContent.trim() : ""),
+            html: body ? body.innerHTML : "",
+            hint: "照著做完再開始用 Muse。",
+            trigger: btn
+          });
+        });
+      });
 
       /* 複製提示詞 */
       document.querySelectorAll(".copy-btn").forEach(function(btn){
@@ -3185,13 +3299,15 @@ workspace/video-example-60s/
         var tag = (e.target && e.target.tagName) || "";
         var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable);
         if (e.key === "Escape"){
-          if (incidentLb.classList.contains("open")) closeIncident();
+          if (infoLb.classList.contains("open")) closeInfo();
           else if (lightbox.classList.contains("open")) closeLb();
           else if (tocOverlay.classList.contains("open")) closeToc();
           else if (notesPanel.classList.contains("open")) toggleNotes(false);
           return;
         }
         if (typing) return;
+        /* 華麗邊框燈箱開啟時方向鍵只捲動燈箱內文，不翻頁 */
+        if (infoLb.classList.contains("open")) return;
         if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); next(); }
         else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
         else if (e.key === "n" || e.key === "N") toggleNotes();
