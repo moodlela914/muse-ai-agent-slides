@@ -2303,7 +2303,7 @@ workspace/video-example-60s/
       </section>
 
       <!-- 24 休息五分鐘倒計時 -->
-      <section class="slide break5 no-fit" id="breakSlide" data-note="休息倒計時（16:9 一屏、不需捲動）：預設 5 分鐘，可用 −／＋ 或輸入框自由調整 1–60 分鐘，標題與進度環同步。按「開始倒數」後大字倒數並循環播放《休息一下，咖啡香》（純音樂爵士，約 5 分鐘，assets/countdown-music.mp3）。切換到其他投影片、切換分頁或視窗隱藏都不中斷，倒數與音樂持續進行（以結束時間戳計算，背景節流也不漂移）；倒數中其他頁右下角會浮出剩餘時間鈕，點按回本頁。時間到音樂自動停，改響亮提示音循環響到關掉為止——不在本頁時用右下角浮動紅鈕關，畫面顯示「時間到！」。休息完接下一頁「能力一 對話與記憶」。">
+      <section class="slide break5 no-fit" id="breakSlide" data-note="休息倒計時（16:9 一屏、不需捲動）：預設 5 分鐘，可用 −／＋ 或輸入框自由調整 1–60 分鐘，標題與進度環同步。按「開始倒數」後大字倒數並輪播《Slow Afternoon》版本 1（assets/countdown-music-1.mp3）、版本 2（assets/countdown-music-2.mp3），播完一首自動接下一首、再循環回版本 1。切換到其他投影片、切換分頁或視窗隱藏都不中斷，倒數與音樂持續進行（以結束時間戳計算，背景節流也不漂移）；倒數中其他頁右下角會浮出剩餘時間鈕，點按回本頁。時間到音樂自動停，改響亮提示音循環響到關掉為止——不在本頁時用右下角浮動紅鈕關，畫面顯示「時間到！」。休息完接下一頁「能力一 對話與記憶」。">
         <div class="wrap">
           <div class="cd-copy">
             <span class="tag">休息時間</span>
@@ -2322,7 +2322,7 @@ workspace/video-example-60s/
               <button class="cd-btn" id="cdReset" type="button" disabled>重置</button>
               <button class="cd-btn alarm-stop" id="cdStopAlarm" type="button" style="display:none">關閉提示音</button>
             </div>
-            <p class="cd-music-note" id="cdMusicNote">♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士<br />切換投影片或分頁，倒數與音樂都會繼續</p>
+            <p class="cd-music-note" id="cdMusicNote">♪ 倒數時輪播《<b>Slow Afternoon</b>》版本 1／2・慵懶爵士<br />切換投影片或分頁，倒數與音樂都會繼續</p>
           </div>
           <div class="cd-ring-wrap" role="timer" aria-label="休息倒數，剩餘 5 分 0 秒" id="cdTimer">
             <svg class="cd-ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -2331,7 +2331,7 @@ workspace/video-example-60s/
             </svg>
             <div class="cd-time"><span class="t" id="cdTime">5:00</span><span class="cap">分鐘 : 秒</span></div>
           </div>
-          <audio id="cdMusic" src="assets/countdown-music.mp3" loop preload="metadata" aria-hidden="true"></audio>
+          <audio id="cdMusic" src="assets/countdown-music-1.mp3" preload="metadata" aria-hidden="true"></audio>
         </div>
       </section>
 
@@ -3341,8 +3341,8 @@ workspace/video-example-60s/
 
       /* 第 24 頁休息五分鐘倒計時：持續計時、不中斷——切換投影片、切換
          分頁／視窗隱藏都不暫停。以結束時間戳計算剩餘，背景節流也不漂移；
-         倒數時循環播放《休息一下，咖啡香》assets/countdown-music.mp3，
-         音樂在背景分頁照常播放。提示音在按「開始倒數」當下就用 Web Audio
+         倒數時輪播《Slow Afternoon》版本 1／2（countdown-music-1／2.mp3，
+         播完自動接下一首、再循環回版本 1），音樂在背景分頁照常播放。提示音在按「開始倒數」當下就用 Web Audio
          預排到結束時刻（先排 60 秒、之後自動續排），即使分頁隱藏、JS
          計時器被節流，時間到照樣準時響亮循環響到關掉為止；暫停／重置／
          關閉時取消預排。不在本頁時右下角浮動鈕顯示剩餘時間、時間到變
@@ -3412,7 +3412,7 @@ workspace/video-example-60s/
         if (cdState === "idle" || cdState === "done"){
           cdStopTick();
           cdCancelAlarm();
-          try { cdMusic.pause(); cdMusic.currentTime = 0; } catch (e) {}
+          cdResetMusic();
           cdState = "idle";
           cdRemaining = CD_TOTAL;
           cdStatus.textContent = "準備好了就按「開始倒數」";
@@ -3446,17 +3446,45 @@ workspace/video-example-60s/
         if (cdState === "done" && cdAlarmActive) cdStopAlarmByUser();
         else goTo(slides.indexOf(cdSlide), true);
       });
-      function cdMusicNoteReady(){ cdMusicNote.innerHTML = "♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士<br />切換投影片或分頁，倒數與音樂都會繼續"; }
-      /* 《休息一下，咖啡香》約 5 分鐘純音樂爵士，loop 循環播放；
+      /* 《Slow Afternoon》兩首輪播：版本 1 播完接版本 2，再循環回版本 1。
          按「開始倒數」才播放，只有暫停／重置／時間到才停——
-         切換投影片與分頁隱藏都不停 */
+         切換投影片與分頁隱藏都不停；暫停保留目前曲目與位置，繼續時接著播 */
+      var CD_TRACKS = ["assets/countdown-music-1.mp3", "assets/countdown-music-2.mp3"];
+      var cdTrackIdx = 0, cdPreload = null;
+      function cdMusicNoteReady(){ cdMusicNote.innerHTML = "♪ 倒數時輪播《<b>Slow Afternoon</b>》版本 " + (cdTrackIdx + 1) + "／2・慵懶爵士<br />切換投影片或分頁，倒數與音樂都會繼續"; }
+      function cdPreloadNext(){
+        try {
+          cdPreload = new Audio(CD_TRACKS[(cdTrackIdx + 1) % CD_TRACKS.length]);
+          cdPreload.preload = "auto";
+        } catch (e) {}
+      }
       function cdPlayMusic(){
         if (cdMusicFailed) return;
-        if (!cdMusic.getAttribute("src")) cdMusic.src = "assets/countdown-music.mp3";
+        if (!cdMusic.getAttribute("src")) cdMusic.src = CD_TRACKS[cdTrackIdx];
+        cdPreloadNext(); /* 先預載下一首，播完接續不中斷 */
         var p = null;
         try { p = cdMusic.play(); } catch (e) { return; }
         if (p && p.catch) p.catch(function(){ /* 播放被擋時不報錯，倒數照常進行 */ });
       }
+      /* 回到版本 1 開頭（重置／調整分鐘數回到待開始時） */
+      function cdResetMusic(){
+        cdTrackIdx = 0;
+        try {
+          cdMusic.pause();
+          if (cdMusic.getAttribute("src") !== CD_TRACKS[0]) cdMusic.src = CD_TRACKS[0];
+          cdMusic.currentTime = 0;
+        } catch (e) {}
+        cdMusicNoteReady();
+      }
+      /* 一首播完自動接下一首，版本 2 之後循環回版本 1 */
+      cdMusic.addEventListener("ended", function(){
+        if (cdState !== "running") return;
+        cdTrackIdx = (cdTrackIdx + 1) % CD_TRACKS.length;
+        cdMusicReady = false;
+        cdMusic.src = CD_TRACKS[cdTrackIdx];
+        cdMusicNoteReady();
+        cdPlayMusic();
+      });
       cdMusic.addEventListener("canplay", function(){ cdMusicReady = true; cdMusicNoteReady(); });
       cdMusic.addEventListener("error", function(){ if (!cdMusicReady) cdMusicFailed = true; }, true);
       function cdEnsureAudio(){
@@ -3555,7 +3583,7 @@ workspace/video-example-60s/
       function cdResetFn(){
         cdStopTick();
         cdCancelAlarm();
-        try { cdMusic.pause(); cdMusic.currentTime = 0; } catch (e) {}
+        cdResetMusic();
         cdState = "idle"; cdRemaining = CD_TOTAL;
         cdStatus.textContent = "準備好了就按「開始倒數」";
         cdRender();
