@@ -945,44 +945,104 @@
       @media (max-width:760px){ .fw-bottom{grid-template-columns:1fr} }
       @media (max-width:560px){ .fw-grid,.fw-guards{grid-template-columns:1fr} }
 
-      /* 第 22 頁休息五分鐘：置中大字倒數＋進度環（剩餘時間環逐漸縮短），
-         開始／暫停／重置大按鈕方便教室觸控；最後 10 秒與時間到時數字轉紅，
-         時間到狀態字放大閃爍（reduced-motion 時靜止）；字級沿用共用基礎字級，
-         本頁加 no-fit，窄螢幕與矮視窗以環徑與字級 clamp 收縮、改捲動不溢出 */
-      .break5 .wrap{align-items:center; text-align:center}
-      .break5 .tag{align-self:center}
-      .break5 .lede{margin-left:auto; margin-right:auto}
-      .cd-ring-wrap{position:relative; width:min(340px,72vw,44dvh); aspect-ratio:1; margin-top:1.05rem}
+      /* 第 22 頁休息五分鐘：16:9 一屏完整呈現、不捲動。左欄標題／狀態／
+         大按鈕（教室觸控），右欄大字倒數＋進度環（剩餘時間環逐漸縮短），
+         環徑與字級以 dvh 為準收縮，上下置中填滿舞台；直向窄螢幕改上下
+         堆疊同樣一屏。最後 10 秒與時間到時數字轉紅，時間到狀態字放大
+         閃爍（reduced-motion 時靜止） */
+      .slide.break5{overflow:hidden; padding:clamp(10px,2.2dvh,26px) clamp(16px,3.4vw,48px)}
+      .break5 .wrap{max-width:1320px; height:100%; min-height:0; display:grid;
+        grid-template-columns:minmax(0,1fr) auto; align-items:center;
+        column-gap:clamp(24px,4.5vw,72px); text-align:left}
+      .cd-copy{display:flex; flex-direction:column; align-items:flex-start; min-width:0}
+      .break5 .tag{align-self:flex-start; margin-bottom:.6rem}
+      .break5 h2{font-size:clamp(2.2rem,7dvh,4.6rem)}
+      .break5 .lede{font-size:clamp(1rem,2.6dvh,1.35rem); line-height:1.6; margin-top:.6rem}
+      .cd-ring-wrap{position:relative; width:min(calc(100dvh - 172px),44vw,560px); aspect-ratio:1; margin:0}
       .cd-ring{width:100%; height:100%; display:block; transform:rotate(-90deg)}
       .cd-ring .track{fill:none; stroke:var(--surface2); stroke-width:14}
       .cd-ring .bar{fill:none; stroke:var(--accent); stroke-width:14; stroke-linecap:round; transition:stroke-dashoffset .12s linear}
       .break5.urgent .cd-ring .bar,.break5.done .cd-ring .bar{stroke:var(--c-red)}
       .cd-time{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
-      .cd-time .t{font-size:clamp(4.2rem,14vw,6.8rem); font-weight:900; line-height:1; font-variant-numeric:tabular-nums; color:var(--ink)}
-      .cd-time .cap{margin-top:.45rem; color:var(--ink-mute); font-weight:700; font-size:1rem; letter-spacing:.18em}
+      .cd-time .t{font-size:clamp(3.6rem,15dvh,8.5rem); font-weight:900; line-height:1; font-variant-numeric:tabular-nums; color:var(--ink)}
+      .cd-time .cap{margin-top:.5rem; color:var(--ink-mute); font-weight:700; font-size:1.05rem; letter-spacing:.18em}
       .break5.urgent .cd-time .t,.break5.done .cd-time .t{color:var(--c-red)}
-      .cd-status{min-height:2.7rem; margin:.85rem 0 0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:800; color:var(--ink-soft); line-height:1.5}
-      .break5.done .cd-status{font-size:clamp(1.9rem,5vw,2.6rem); font-weight:900; color:var(--c-red); animation:cd-flash 1s steps(2,start) infinite}
+      .cd-status{min-height:2.6rem; margin:1rem 0 0; display:flex; align-items:center; justify-content:flex-start; font-size:clamp(1.05rem,2.8dvh,1.4rem); font-weight:800; color:var(--ink-soft); line-height:1.5}
+      .break5.done .cd-status{font-size:clamp(1.9rem,5.5dvh,3rem); font-weight:900; color:var(--c-red); animation:cd-flash 1s steps(2,start) infinite}
       @keyframes cd-flash{50%{opacity:.25}}
-      .cd-btns{display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; margin-top:.55rem}
-      .cd-btn{cursor:pointer; border-radius:999px; padding:.8rem 1.9rem; font:900 1.12rem var(--font); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); min-height:56px; min-width:132px}
+      .cd-btns{display:flex; flex-wrap:wrap; justify-content:flex-start; gap:.7rem; margin-top:.7rem}
+      .cd-btn{cursor:pointer; border-radius:999px; padding:.85rem 1.9rem; font:900 1.12rem var(--font); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); min-height:58px; min-width:132px}
       .cd-btn:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
       .cd-btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
       .cd-btn.primary:hover:not(:disabled){color:var(--accent-ink); filter:brightness(1.08)}
       .cd-btn.alarm-stop{background:var(--c-red); border-color:var(--c-red); color:var(--accent-ink)}
       .cd-btn.alarm-stop:hover:not(:disabled){color:var(--accent-ink); filter:brightness(1.08)}
       .cd-btn:disabled{opacity:.38; cursor:default}
-      .cd-music-note{margin:.85rem 0 0; color:var(--ink-mute); font-size:.92rem; line-height:1.65}
+      .cd-music-note{margin:.9rem 0 0; color:var(--ink-mute); font-size:.98rem; line-height:1.6}
       .cd-music-note b{color:var(--ink-soft)}
-      @media (max-height:700px){
-        .cd-ring-wrap{width:min(260px,72vw,38dvh)}
-        .cd-time .t{font-size:clamp(3.4rem,12vw,5rem)}
+      /* 分鐘調整：預設 5 分鐘，−／＋ 或直接輸入，範圍 1–60 分鐘；
+         倒數中與暫停時停用，調整後總時間、標題與進度環同步 */
+      .cd-adjust{display:flex; align-items:center; gap:.55rem; margin-top:1rem}
+      .cd-adjust-label{font-weight:800; color:var(--ink-soft); font-size:1rem; margin-right:.15rem}
+      .cd-step{cursor:pointer; width:48px; height:48px; min-height:48px; border-radius:50%;
+        border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+        font:900 1.5rem/1 var(--font); display:inline-flex; align-items:center; justify-content:center}
+      .cd-step:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+      .cd-step:disabled{opacity:.38; cursor:default}
+      .cd-min-wrap{display:inline-flex; align-items:center; gap:.4rem; font-weight:800; color:var(--ink-soft)}
+      .cd-min-wrap input{width:4.4rem; text-align:center; font:900 1.3rem var(--font);
+        padding:.45rem .3rem; border-radius:12px; border:1.5px solid var(--line);
+        background:var(--surface); color:var(--ink); font-variant-numeric:tabular-nums}
+      .cd-min-wrap input:disabled{opacity:.38}
+      .break5 .scroll-hint{display:none}
+      /* 全域浮動倒數鈕：倒數中切到其他頁時顯示剩餘時間、點按回休息頁；
+         時間到改紅色「關閉提示音」，不在休息頁也能馬上關 */
+      .cd-fab{position:fixed; right:14px; z-index:70; cursor:pointer;
+        bottom:calc(78px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        border-radius:999px; padding:.7rem 1.2rem; font:900 1rem var(--font);
+        background:var(--surface); color:var(--ink); border:2px solid var(--accent);
+        box-shadow:var(--shadow); font-variant-numeric:tabular-nums}
+      .cd-fab:hover{filter:brightness(1.08)}
+      .cd-fab.alarm{background:var(--c-red); border-color:var(--c-red); color:var(--accent-ink);
+        font-size:1.12rem; padding:.85rem 1.5rem; animation:cd-flash 1s steps(2,start) infinite}
+      html:not(.gate-open) .cd-fab{visibility:hidden}
+      @media (max-width:760px), (orientation:portrait){
+        .break5 .wrap{grid-template-columns:1fr; justify-items:center; text-align:center;
+          align-content:center; row-gap:clamp(6px,1.4dvh,14px)}
+        .cd-copy{align-items:center; display:contents}
+        .break5 .tag{order:1; align-self:center; margin-bottom:0}
+        .break5 h2{order:2; font-size:clamp(2rem,5.5dvh,3rem)}
+        .break5 .lede{order:3; margin-top:0; font-size:1rem}
+        .cd-ring-wrap{order:4; width:min(31dvh,76vw,420px)}
+        .cd-time .t{font-size:clamp(3.2rem,11dvh,5.5rem)}
+        .cd-adjust{order:5; margin-top:0; justify-content:center}
+        .cd-step{width:44px; height:44px; min-height:44px}
+        .cd-status{order:6; min-height:0; margin-top:0; justify-content:center; font-size:1.05rem; text-align:center}
+        .break5.done .cd-status{font-size:clamp(1.45rem,4.2dvh,1.9rem); line-height:1.3}
+        .cd-btns{order:7; width:100%; justify-content:center; margin-top:0}
+        .cd-btn{flex:1 1 0; min-width:0; min-height:52px; padding:.65rem .5rem; font-size:1.02rem}
+        .cd-music-note{order:8; margin-top:0; font-size:.88rem}
+      }
+      @media (max-height:560px) and (orientation:landscape){
+        .break5 .tag{margin-bottom:.35rem}
+        .break5 h2{font-size:clamp(1.7rem,8dvh,2.4rem)}
+        .break5 .lede{display:none}
+        .cd-status{min-height:0; margin-top:.55rem; font-size:1rem}
+        .break5.done .cd-status{font-size:1.6rem}
+        .cd-btns{margin-top:.5rem}
+        .cd-btn{min-height:48px; padding:.55rem 1.3rem; font-size:1rem; min-width:112px}
+        .cd-music-note{margin-top:.5rem; font-size:.85rem}
+        .cd-adjust{margin-top:.5rem}
+        .cd-step{width:40px; height:40px; min-height:40px; font-size:1.25rem}
+        .cd-min-wrap input{padding:.3rem .2rem; font-size:1.1rem}
+        .cd-time .t{font-size:clamp(2.8rem,16dvh,5rem)}
+        .cd-time .cap{font-size:.88rem; margin-top:.3rem}
       }
       @media (prefers-reduced-motion: reduce){
-        .break5.done .cd-status{animation:none}
+        .break5.done .cd-status,.cd-fab.alarm{animation:none}
         .cd-ring .bar{transition:none}
       }
-      @media print{ .cd-btns{display:none} }
+      @media print{ .cd-btns,.cd-fab,.cd-adjust{display:none} }
 
       @media (max-width:900px){
         .split{grid-template-columns:1fr}
@@ -2203,11 +2263,27 @@ workspace/video-example-60s/
       </section>
 
       <!-- 22 休息五分鐘倒計時 -->
-      <section class="slide break5 no-fit" id="breakSlide" data-note="休息五分鐘：按「開始倒數」後大字倒數並循環播放《休息一下，咖啡香》（純音樂爵士，約 5 分鐘，assets/countdown-music.mp3）。時間到音樂自動停，改響亮提示音循環響，按「關閉提示音」才停，畫面顯示「時間到！」。切換到其他頁或分頁隱藏時，倒數與音樂會自動暫停、提示音也會停，不會在背景亂響；回到本頁按「繼續倒數」接著休息，或按「重置」回到 5:00。">
+      <section class="slide break5 no-fit" id="breakSlide" data-note="休息倒計時（16:9 一屏、不需捲動）：預設 5 分鐘，可用 −／＋ 或輸入框自由調整 1–60 分鐘，標題與進度環同步。按「開始倒數」後大字倒數並循環播放《休息一下，咖啡香》（純音樂爵士，約 5 分鐘，assets/countdown-music.mp3）。切換到其他投影片、切換分頁或視窗隱藏都不中斷，倒數與音樂持續進行（以結束時間戳計算，背景節流也不漂移）；倒數中其他頁右下角會浮出剩餘時間鈕，點按回本頁。時間到音樂自動停，改響亮提示音循環響到關掉為止——不在本頁時用右下角浮動紅鈕關，畫面顯示「時間到！」。">
         <div class="wrap">
-          <span class="tag">休息時間</span>
-          <h2>休息 <span class="hl">五分鐘</span></h2>
-          <p class="lede">站起來走走、喝口水，五分鐘後我們繼續。</p>
+          <div class="cd-copy">
+            <span class="tag">休息時間</span>
+            <h2>休息 <span class="hl"><span id="cdTitleMin">5</span> 分鐘</span></h2>
+            <p class="lede">站起來走走、喝口水，<span id="cdLedeMin">5</span> 分鐘後我們繼續。</p>
+            <div class="cd-adjust">
+              <span class="cd-adjust-label">倒數時間</span>
+              <button class="cd-step" id="cdMinus" type="button" aria-label="減少一分鐘">−</button>
+              <label class="cd-min-wrap"><input id="cdMinutes" type="number" min="1" max="60" step="1" value="5" inputmode="numeric" aria-label="倒數分鐘數，1 到 60 分鐘" /><span>分鐘</span></label>
+              <button class="cd-step" id="cdPlus" type="button" aria-label="增加一分鐘">+</button>
+            </div>
+            <p class="cd-status" id="cdStatus" aria-live="polite">準備好了就按「開始倒數」</p>
+            <div class="cd-btns">
+              <button class="cd-btn primary" id="cdStart" type="button">開始倒數</button>
+              <button class="cd-btn" id="cdPause" type="button" disabled>暫停</button>
+              <button class="cd-btn" id="cdReset" type="button" disabled>重置</button>
+              <button class="cd-btn alarm-stop" id="cdStopAlarm" type="button" style="display:none">關閉提示音</button>
+            </div>
+            <p class="cd-music-note" id="cdMusicNote">♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士<br />切換投影片或分頁，倒數與音樂都會繼續</p>
+          </div>
           <div class="cd-ring-wrap" role="timer" aria-label="休息倒數，剩餘 5 分 0 秒" id="cdTimer">
             <svg class="cd-ring" viewBox="0 0 200 200" aria-hidden="true">
               <circle class="track" cx="100" cy="100" r="88"></circle>
@@ -2215,16 +2291,7 @@ workspace/video-example-60s/
             </svg>
             <div class="cd-time"><span class="t" id="cdTime">5:00</span><span class="cap">分鐘 : 秒</span></div>
           </div>
-          <p class="cd-status" id="cdStatus" aria-live="polite">準備好了就按「開始倒數」</p>
-          <div class="cd-btns">
-            <button class="cd-btn primary" id="cdStart" type="button">開始倒數</button>
-            <button class="cd-btn" id="cdPause" type="button" disabled>暫停</button>
-            <button class="cd-btn" id="cdReset" type="button" disabled>重置</button>
-            <button class="cd-btn alarm-stop" id="cdStopAlarm" type="button" style="display:none">關閉提示音</button>
-          </div>
-          <p class="cd-music-note" id="cdMusicNote">♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士</p>
           <audio id="cdMusic" src="assets/countdown-music.mp3" loop preload="metadata" aria-hidden="true"></audio>
-          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
         </div>
       </section>
 
@@ -3077,6 +3144,10 @@ workspace/video-example-60s/
       <button class="nav-btn" id="btnNext" type="button">下一頁 →</button>
     </nav>
 
+    <!-- 休息倒數全域浮動鈕：倒數中切到其他頁顯示剩餘時間（點按回休息頁），
+         時間到改紅色關閉提示音鈕；休息頁本身與未倒數時不顯示 -->
+    <button class="cd-fab" id="cdFab" type="button" style="display:none"></button>
+
     <aside class="notes" id="notesPanel" aria-label="講者備忘">
       <button class="x" id="btnNotesClose" type="button" aria-label="關閉講者備忘">×</button>
       <h3>講者備忘・<span id="notesPage">第 1 頁</span></h3>
@@ -3209,8 +3280,10 @@ workspace/video-example-60s/
         if (!wrap) return;
         slide.classList.remove("has-scroll");
         wrap.style.transform = "";
-        slide.style.overflowY = "";
         delete slide.dataset.fitted;
+        /* 休息倒數頁 16:9 一屏設計：永遠不捲動、不顯示捲動提示 */
+        if (slide.id === "breakSlide"){ slide.style.overflowY = "hidden"; return; }
+        slide.style.overflowY = "";
         slide.classList.toggle("has-scroll", slide.scrollHeight > slide.clientHeight + 8);
       }
       var fitTimer = null;
@@ -3263,12 +3336,17 @@ workspace/video-example-60s/
         document.getElementById("notesPage").textContent = "第 " + (current+1) + " 頁";
         document.getElementById("notesText").textContent = slides[current].getAttribute("data-note") || "";
         fitSlide(slides[current]);
+        cdSyncFab(); /* 翻頁後更新全域浮動倒數／關閉提示音鈕 */
       }
 
-      /* 第 22 頁休息五分鐘倒計時：以結束時間戳計算剩餘，背景節流也不漂移；
+      /* 第 22 頁休息五分鐘倒計時：持續計時、不中斷——切換投影片、切換
+         分頁／視窗隱藏都不暫停。以結束時間戳計算剩餘，背景節流也不漂移；
          倒數時循環播放《休息一下，咖啡香》assets/countdown-music.mp3，
-         時間到停音樂、改 Web Audio 響亮嗶聲循環響，按「關閉提示音」才停；
-         切換離開本頁或分頁隱藏時自動暫停倒數與音樂、停提示音，不背景亂響 */
+         音樂在背景分頁照常播放。提示音在按「開始倒數」當下就用 Web Audio
+         預排到結束時刻（先排 60 秒、之後自動續排），即使分頁隱藏、JS
+         計時器被節流，時間到照樣準時響亮循環響到關掉為止；暫停／重置／
+         關閉時取消預排。不在本頁時右下角浮動鈕顯示剩餘時間、時間到變
+         紅色關閉鈕 */
       var cdSlide = document.getElementById("breakSlide");
       var cdTimerEl = document.getElementById("cdTimer");
       var cdTimeEl = document.getElementById("cdTime");
@@ -3280,11 +3358,19 @@ workspace/video-example-60s/
       var cdStopAlarmBtn = document.getElementById("cdStopAlarm");
       var cdMusic = document.getElementById("cdMusic");
       var cdMusicNote = document.getElementById("cdMusicNote");
+      var cdFabEl = document.getElementById("cdFab");
+      var cdMinutesEl = document.getElementById("cdMinutes");
+      var cdMinusBtn = document.getElementById("cdMinus");
+      var cdPlusBtn = document.getElementById("cdPlus");
+      var cdTitleMin = document.getElementById("cdTitleMin");
+      var cdLedeMin = document.getElementById("cdLedeMin");
       var CD_TOTAL = 5 * 60 * 1000, CD_CIRC = 552.92;
       var cdState = "idle"; /* idle｜running｜paused｜done */
       var cdRemaining = CD_TOTAL, cdEndAt = 0, cdTick = null;
       var cdMusicReady = false, cdMusicFailed = false;
       var cdAlarmCtx = null, cdAlarmTimer = null, cdAlarmNodes = [];
+      var cdAlarmActive = false; /* 提示音已預排／正在響 */
+      var cdAlarmUntil = 0; /* 已預排提示音的結束時刻（AudioContext 時間） */
       try { cdMusic.volume = 0.9; } catch (e) {}
       function cdFmt(ms){
         var sec = Math.max(0, Math.ceil(ms / 1000));
@@ -3297,17 +3383,73 @@ workspace/video-example-60s/
         cdTimerEl.setAttribute("aria-label", "休息倒數，剩餘 " + Math.floor(sec / 60) + " 分 " + (sec % 60) + " 秒");
         cdSlide.classList.toggle("urgent", cdState === "running" && cdRemaining <= 10000 && cdRemaining > 0);
         cdSlide.classList.toggle("done", cdState === "done");
+        cdSyncFab();
       }
       function cdSyncButtons(){
         cdStartBtn.disabled = cdState === "running" || cdState === "done";
         cdStartBtn.textContent = cdState === "paused" ? "繼續倒數" : "開始倒數";
         cdPauseBtn.disabled = cdState !== "running";
         cdResetBtn.disabled = cdState === "idle";
-        cdStopAlarmBtn.style.display = (cdState === "done" && cdAlarmTimer) ? "" : "none";
+        cdStopAlarmBtn.style.display = (cdState === "done" && cdAlarmActive) ? "" : "none";
+        /* 分鐘調整只在未開始／已結束時可用，倒數中與暫停時停用 */
+        var adjustLocked = cdState === "running" || cdState === "paused";
+        var mins = Math.round(CD_TOTAL / 60000);
+        cdMinutesEl.disabled = adjustLocked;
+        cdMinusBtn.disabled = adjustLocked || mins <= 1;
+        cdPlusBtn.disabled = adjustLocked || mins >= 60;
+        cdSyncFab();
       }
-      function cdMusicNoteReady(){ cdMusicNote.innerHTML = "♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士"; }
+      /* 自由調整分鐘數 1–60（預設 5）：總時間、標題、說明、進度環同步；
+         時間到後調整會回到待開始狀態，音樂與提示音邏輯不變 */
+      function cdSetMinutes(m){
+        m = Math.round(Number(m));
+        if (!isFinite(m)) m = Math.round(CD_TOTAL / 60000);
+        m = Math.max(1, Math.min(60, m));
+        CD_TOTAL = m * 60 * 1000;
+        cdMinutesEl.value = String(m);
+        cdTitleMin.textContent = String(m);
+        cdLedeMin.textContent = String(m);
+        if (cdState === "idle" || cdState === "done"){
+          cdStopTick();
+          cdCancelAlarm();
+          try { cdMusic.pause(); cdMusic.currentTime = 0; } catch (e) {}
+          cdState = "idle";
+          cdRemaining = CD_TOTAL;
+          cdStatus.textContent = "準備好了就按「開始倒數」";
+        }
+        cdRender();
+        cdSyncButtons();
+      }
+      cdMinusBtn.addEventListener("click", function(){ cdSetMinutes(Math.round(CD_TOTAL / 60000) - 1); });
+      cdPlusBtn.addEventListener("click", function(){ cdSetMinutes(Math.round(CD_TOTAL / 60000) + 1); });
+      cdMinutesEl.addEventListener("change", function(){ cdSetMinutes(cdMinutesEl.value); });
+      /* 全域浮動鈕：只在不在休息頁時出現——倒數中顯示剩餘時間（點按回
+         休息頁），時間到且提示音在響時變紅色關閉鈕 */
+      function cdSyncFab(){
+        if (!cdFabEl) return;
+        var onBreak = slides[current] === cdSlide;
+        if (!onBreak && cdState === "done" && cdAlarmActive){
+          cdFabEl.className = "cd-fab alarm";
+          cdFabEl.textContent = "⏰ 時間到！關閉提示音";
+          cdFabEl.setAttribute("aria-label", "休息時間到，關閉提示音");
+          cdFabEl.style.display = "";
+        } else if (!onBreak && cdState === "running"){
+          cdFabEl.className = "cd-fab";
+          cdFabEl.textContent = "☕ 休息倒數 " + cdFmt(cdRemaining);
+          cdFabEl.setAttribute("aria-label", "休息倒數剩餘 " + cdFmt(cdRemaining) + "，回到休息頁");
+          cdFabEl.style.display = "";
+        } else {
+          cdFabEl.style.display = "none";
+        }
+      }
+      cdFabEl.addEventListener("click", function(){
+        if (cdState === "done" && cdAlarmActive) cdStopAlarmByUser();
+        else goTo(slides.indexOf(cdSlide), true);
+      });
+      function cdMusicNoteReady(){ cdMusicNote.innerHTML = "♪ 倒數時循環播放《<b>休息一下，咖啡香</b>》・純音樂爵士<br />切換投影片或分頁，倒數與音樂都會繼續"; }
       /* 《休息一下，咖啡香》約 5 分鐘純音樂爵士，loop 循環播放；
-         按「開始倒數」才播放，暫停／重置／時間到／離開本頁都會停音樂 */
+         按「開始倒數」才播放，只有暫停／重置／時間到才停——
+         切換投影片與分頁隱藏都不停 */
       function cdPlayMusic(){
         if (cdMusicFailed) return;
         if (!cdMusic.getAttribute("src")) cdMusic.src = "assets/countdown-music.mp3";
@@ -3333,23 +3475,34 @@ workspace/video-example-60s/
         cdAlarmNodes.push(o);
         o.onended = function(){ var i = cdAlarmNodes.indexOf(o); if (i >= 0) cdAlarmNodes.splice(i, 1); };
       }
-      function cdAlarmCycle(){
-        if (!cdAlarmCtx) return;
-        var t = cdAlarmCtx.currentTime + 0.03;
+      /* 一組提示音：三聲嗶，每 1.5 秒一組 */
+      function cdAlarmCycleAt(t){
         cdBeep(t, 1046); cdBeep(t + 0.32, 1046); cdBeep(t + 0.64, 1318);
-        if (navigator.vibrate) try { navigator.vibrate([180, 90, 180]); } catch (e) {}
       }
-      function cdStartAlarm(){
-        cdEnsureAudio();
-        if (!cdAlarmCtx || cdAlarmTimer) return;
-        cdAlarmCycle();
-        cdAlarmTimer = setInterval(cdAlarmCycle, 1500);
+      /* 從 AudioContext 時刻 from 起預排 seconds 秒的提示音，
+         排好後 JS 被節流也不影響準時響 */
+      function cdScheduleAlarm(from, seconds){
+        if (!cdAlarmCtx) return;
+        for (var t = from; t < from + seconds; t += 1.5) cdAlarmCycleAt(t);
+        cdAlarmUntil = from + seconds;
+        cdAlarmActive = true;
       }
-      function cdStopAlarmSound(){
+      function cdCancelAlarm(){
         if (cdAlarmTimer){ clearInterval(cdAlarmTimer); cdAlarmTimer = null; }
         cdAlarmNodes.slice().forEach(function(o){ try { o.stop(); } catch (e) {} });
         cdAlarmNodes = [];
+        cdAlarmActive = false;
+        cdAlarmUntil = 0;
         if (navigator.vibrate) try { navigator.vibrate(0); } catch (e) {}
+      }
+      /* 時間到後每秒檢查：預排快響完就再續排 60 秒，直到使用者關閉；
+         同時震動提醒（支援的裝置） */
+      function cdAlarmKeeper(){
+        if (cdState !== "done" || !cdAlarmActive) return;
+        if (cdAlarmCtx && cdAlarmCtx.currentTime >= cdAlarmUntil - 3){
+          cdScheduleAlarm(Math.max(cdAlarmCtx.currentTime + 0.05, cdAlarmUntil), 60);
+        }
+        if (navigator.vibrate) try { navigator.vibrate([180, 90, 180]); } catch (e) {}
       }
       function cdStopTick(){ if (cdTick){ clearInterval(cdTick); cdTick = null; } }
       function cdFinish(){
@@ -3357,10 +3510,15 @@ workspace/video-example-60s/
         cdRemaining = 0; cdState = "done";
         try { cdMusic.pause(); } catch (e) {}
         cdStatus.textContent = "時間到！請回到座位";
+        /* 提示音已在開始時預排到結束時刻；若音訊當時不可用，現在補排 */
+        cdEnsureAudio();
+        if (cdAlarmCtx && !cdAlarmActive) cdScheduleAlarm(cdAlarmCtx.currentTime + 0.03, 60);
+        if (!cdAlarmTimer) cdAlarmTimer = setInterval(cdAlarmKeeper, 1000);
+        cdAlarmKeeper();
         cdRender();
-        cdStartAlarm();
         cdSyncButtons();
-        cdStopAlarmBtn.focus();
+        /* 只在本頁時才把焦點移到關閉鈕，不搶其他頁的操作 */
+        if (slides[current] === cdSlide) cdStopAlarmBtn.focus();
       }
       function cdTickFn(){
         cdRemaining = cdEndAt - Date.now();
@@ -3376,6 +3534,9 @@ workspace/video-example-60s/
         cdStatus.textContent = "倒數中…好好休息";
         cdStopTick();
         cdTick = setInterval(cdTickFn, 100);
+        /* 預排提示音到結束時刻：切分頁／視窗隱藏、計時器被節流也準時響 */
+        cdCancelAlarm();
+        if (cdAlarmCtx) cdScheduleAlarm(cdAlarmCtx.currentTime + cdRemaining / 1000, 60);
         cdTickFn();
         cdPlayMusic();
         cdSyncButtons();
@@ -3385,6 +3546,7 @@ workspace/video-example-60s/
         cdRemaining = Math.max(0, cdEndAt - Date.now());
         cdState = "paused";
         cdStopTick();
+        cdCancelAlarm(); /* 取消預排提示音，繼續時依新結束時刻重排 */
         try { cdMusic.pause(); } catch (e) {}
         cdStatus.textContent = "已暫停，按「繼續倒數」接著休息";
         cdRender();
@@ -3392,41 +3554,39 @@ workspace/video-example-60s/
       }
       function cdResetFn(){
         cdStopTick();
-        cdStopAlarmSound();
+        cdCancelAlarm();
         try { cdMusic.pause(); cdMusic.currentTime = 0; } catch (e) {}
         cdState = "idle"; cdRemaining = CD_TOTAL;
         cdStatus.textContent = "準備好了就按「開始倒數」";
         cdRender();
         cdSyncButtons();
       }
+      function cdStopAlarmByUser(){
+        cdCancelAlarm();
+        cdStatus.textContent = "時間到！提示音已關閉";
+        cdSyncButtons();
+        if (slides[current] === cdSlide) cdResetBtn.focus();
+      }
       cdStartBtn.addEventListener("click", cdStartFn);
       cdPauseBtn.addEventListener("click", cdPauseFn);
       cdResetBtn.addEventListener("click", cdResetFn);
-      cdStopAlarmBtn.addEventListener("click", function(){
-        cdStopAlarmSound();
-        cdStatus.textContent = "時間到！提示音已關閉";
-        cdSyncButtons();
-        cdResetBtn.focus();
+      cdStopAlarmBtn.addEventListener("click", cdStopAlarmByUser);
+      /* 切換分頁／視窗隱藏：什麼都不停——倒數以結束時間戳為準、音樂與
+         預排提示音照常。回到前景時立刻校正顯示（若已到時直接進時間到） */
+      document.addEventListener("visibilitychange", function(){
+        if (document.hidden) return;
+        if (cdState === "running") cdTickFn();
+        else if (cdState === "done") cdAlarmKeeper();
+        cdSyncFab();
       });
-      /* 離開本頁／分頁隱藏：倒數與音樂暫停、提示音停止，不在背景亂響 */
-      function cdLeave(){
-        if (cdState === "running") cdPauseFn();
-        else if (cdState === "done" && cdAlarmTimer){
-          cdStopAlarmSound();
-          cdStatus.textContent = "時間到！提示音已關閉";
-          cdSyncButtons();
-        }
-        try { cdMusic.pause(); } catch (e) {}
-      }
-      document.addEventListener("visibilitychange", function(){ if (document.hidden) cdLeave(); });
       cdRender();
       cdSyncButtons();
 
       function goTo(index, animate){
         if (gateLocked()) return;
         if (index === current || index < 0 || index >= total) return;
-        if (slides[current] === cdSlide) cdLeave();
-        document.querySelectorAll("audio,video").forEach(function(a){ try{ a.pause(); }catch(e){} });
+        /* 翻頁停掉其他頁的影音，但休息倒數音樂除外：倒數持續不中斷 */
+        document.querySelectorAll("audio,video").forEach(function(a){ if (a !== cdMusic) try{ a.pause(); }catch(e){} });
         var forward = index > current;
         var oldSlide = slides[current];
         var newSlide = slides[index];
