@@ -848,7 +848,7 @@
       .appx2 .print-only{display:none}
       @media print{ .appx2-frame,.appx2-head .dl-btn{display:none!important} .appx2 .print-only{display:block} }
 
-      /* 第 41–44 頁附錄：多帳號協作、手機多開與空間製作實例。字級沿用共用基礎字級
+      /* 第 41、42、45、46 頁附錄：空間製作實例、多帳號協作與手機多開。字級沿用共用基礎字級
          （要點 1rem、卡片內文 0.98rem、圖說 0.85rem、區塊標題 1.14rem）；
          兩頁加 no-fit 停用等比縮小，內容較高時改捲動；圖與圖說置中 */
       .apx3 .apx-sec,.apx4 .apx-sec{margin-top:1.25rem}
@@ -882,7 +882,7 @@
       .apx4 .bullets{margin-bottom:.6rem}
       .apx4-note{margin:0; color:var(--ink-mute); font-size:.88rem; line-height:1.7}
       .apx4-note b{color:var(--ink-soft)}
-      /* 合規提醒卡（第 41 頁完整版、第 42 頁短版）：置中對齊，
+      /* 合規提醒卡（第 45 頁完整版、第 46 頁短版）：置中對齊，
          字級沿用共用基礎字級（要點 1rem／卡片內文 0.98rem） */
       .compliance-card{margin-top:1rem; background:var(--tint3); border:1px solid var(--line); border-radius:16px; padding:.85rem 1.1rem; text-align:center; color:var(--ink-soft); font-size:1rem; line-height:1.75; box-shadow:0 8px 22px rgba(0,0,0,.08)}
       .compliance-card b{color:var(--ink)}
@@ -901,7 +901,7 @@
       }
 
 
-      /* 第 45、46 頁附錄・免費打工仔：分工卡＋Muse 把關卡、護欄＋提示詞＋下載。
+      /* 第 43、44 頁附錄・免費打工仔：分工卡＋Muse 把關卡、護欄＋提示詞＋下載。
          字級沿用共用基礎字級（卡片內文 .98rem、要點 1rem、圖說 .88rem），
          文字置中，間距收緊讓桌面一屏看完；兩頁加 no-fit，窄螢幕改捲動 */
       .slide.fw{padding-top:clamp(10px,1.8vh,20px); padding-bottom:clamp(10px,1.8vh,20px)}
@@ -2729,7 +2729,124 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 41 附錄：多帳號協作 -->
+      <!-- 41 附錄：社群貼文監控儀表板（社群主控台）的製作 -->
+      <section class="slide apx3 no-fit" data-note="附錄・空間製作實例一：社群貼文監控儀表板，實際成果是私人空間「社群主控台」。做法：IG、Facebook、Threads 三欄並排，各列我關注對象最新重要貼文前 10 筆；我指定的加權帳號優先呈現，重複內容跨平台只留一個；下方有教學準備卡，依本週研習行程給備課切入點。更新節奏是每天早上約 6:51 自動更新一次，白天想看新貼文就手動按更新，不必一直輪詢；抓不到或跳過的來源，錯誤與跳過提示統一放在欄末，不擋住正常貼文。下方提示詞可直接複製：加權與排除名單在提示詞裡只寫「我指定的」，實際名單另外告訴 Muse，不要寫進公開簡報。">
+        <div class="wrap">
+          <span class="tag">附錄・空間製作實例</span>
+          <h2>附錄：社群貼文監控儀表板：<span class="hl">社群主控台的製作</span></h2>
+          <p class="lede">實際成果是私人空間「社群主控台」：每天早上先看一頁，就知道我關注的人發了什麼重要貼文，不必三個 App 輪流滑。</p>
+          <div class="apx-sec">
+            <h3><span class="apx-no">成果</span>三平台三欄，各看前 10 筆</h3>
+            <div class="grid3" style="margin-top:0">
+              <div class="card t1"><h3>Facebook 欄</h3><p>關注對象最新重要貼文前 10 筆，附原始連結，點了直達原貼文。</p></div>
+              <div class="card t2"><h3>Instagram 欄</h3><p>關注對象最新重要貼文前 10 筆，重要原因一眼看懂。</p></div>
+              <div class="card t4"><h3>Threads 欄</h3><p>關注對象最新重要貼文前 10 筆，三欄並排一次看完。</p></div>
+            </div>
+          </div>
+          <div class="apx-sec">
+            <h3><span class="apx-no">做法要點</span>加權、去重、每天更新一次</h3>
+            <ul class="apx3-adv">
+              <li><b>指定帳號加權：</b>我指定的加權帳號優先抓取、優先排序，不被演算法淹沒。</li>
+              <li><b>重複只留一個：</b>同一內容跨平台重複出現時去重，只保留一筆。</li>
+              <li><b>教學準備卡：</b>依本週研習行程給備課切入點，貼文靈感直接接上教學。</li>
+              <li><b>每天更新一次：</b>早上約 6:51 自動更新，白天想看新的就手動更新。</li>
+              <li><b>錯誤放欄末：</b>抓不到或跳過的來源，提示統一放欄末，不擋正常貼文。</li>
+              <li><b>私人空間：</b>只給自己看，不公開分享；名單與排除規則由我指定。</li>
+            </ul>
+          </div>
+          <div class="prompt">
+            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+            <p>請幫我建立一個私人空間「社群主控台」，做成社群貼文監控儀表板。先確認我的 Facebook、Instagram、Threads 與 Google 行事曆都已連接，沒連接的先告訴我、不要假裝抓得到。版面分三欄：Facebook、Instagram、Threads 各一欄，每欄列出我關注對象最新重要貼文前 10 筆，每筆顯示作者、時間、摘要、為什麼重要，並附原始連結，點了直達原貼文。排序規則：我指定的加權帳號優先（名單我另外告訴你），再依新近與教育／AI 相關程度排序；我指定的排除對象一律不收錄（名單同樣另外告訴你）；同一內容跨平台重複出現時只保留一筆。下方加一張教學準備卡：讀我本週行事曆的研習行程，給我備課切入點與靈感。更新方式：每天早上約 6:51 自動更新一次，頁面顯示最後更新時間，並提供手動更新按鈕，白天按了才更新，不要頻繁輪詢。護欄：抓不到、被擋下或跳過的來源，把錯誤與跳過提示統一放在該欄末尾，不要讓整欄空白，也不要編造貼文；不要自動按讚、留言或私訊任何人；這個空間保持私人、不公開分享。做好後先給我看三欄各 10 筆的實際結果，我確認後再啟用每日更新排程。</p>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 42 附錄：可視化雲端硬碟的製作 -->
+      <section class="slide apx3 no-fit" data-note="附錄・空間製作實例二：可視化雲端硬碟，實際成果是私人空間「可視化雲端硬碟」。做法：把散在各處的檔案收進一個看得見的介面，上傳、搜尋、改名、刪除、預覽、下載都在同一頁完成；同步採手動觸發，不覆蓋我已經改好的變更。每週自動封存：音訊、影片與大檔搬到 Google Drive 指定資料夾，驗證檔案完整後才釋放空間裡的副本；Drive 端每檔大小與總占用清楚呈現，已封存的檔案不再重複顯示，找檔案不會看到兩份。下方提示詞可直接複製：Drive 資料夾位置在提示詞裡只寫「我指定的資料夾」，實際位置另外告訴 Muse，不寫進公開簡報。">
+        <div class="wrap">
+          <span class="tag">附錄・空間製作實例</span>
+          <h2>附錄：可視化雲端硬碟：<span class="hl">檔案看得見、管得動</span></h2>
+          <p class="lede">實際成果是私人空間「可視化雲端硬碟」：檔案不再散落各處，上傳到下載都在同一頁完成，大檔自動封存到 Google Drive。</p>
+          <div class="apx-sec">
+            <h3><span class="apx-no">成果</span>六件事同一頁完成</h3>
+            <div class="apx3-steps">
+              <div class="apx3-step"><span class="num">1</span><h4>上傳與搜尋</h4><p>檔案上傳進空間，用關鍵字搜尋立刻找到。</p></div>
+              <div class="apx3-step"><span class="num">2</span><h4>改名與刪除</h4><p>檔名直接在頁面上改，不用再開資料夾翻找。</p></div>
+              <div class="apx3-step"><span class="num">3</span><h4>預覽與下載</h4><p>先預覽確認內容，再決定要不要下載。</p></div>
+              <div class="apx3-step"><span class="num">4</span><h4>手動同步</h4><p>我按下才同步，不覆蓋我已經改好的變更。</p></div>
+            </div>
+          </div>
+          <div class="apx-sec">
+            <h3><span class="apx-no">做法要點</span>每週封存、占用看得清</h3>
+            <ul class="apx3-adv">
+              <li><b>每週封存大檔：</b>音訊、影片與大檔每週搬到 Google Drive 指定資料夾。</li>
+              <li><b>驗證後才釋放：</b>確認 Drive 端檔案完整，才釋放空間裡的副本。</li>
+              <li><b>占用清楚呈現：</b>Drive 端每檔大小與總占用都列出來，不怕爆量。</li>
+              <li><b>不重複顯示：</b>已封存的檔案不再出現在空間清單與搜尋結果。</li>
+              <li><b>不覆蓋變更：</b>同步時保留我改過的檔名與整理結果。</li>
+              <li><b>私人空間：</b>只給自己用，檔案與資料夾位置不公開。</li>
+            </ul>
+          </div>
+          <div class="prompt">
+            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+            <p>請幫我建立一個私人空間「可視化雲端硬碟」，把我的檔案做成看得見、管得動的介面。先確認我的 Google Drive 已連接，沒連接先告訴我。功能要齊全：上傳、關鍵字搜尋、改名、刪除、預覽、下載，全部在同一頁完成；每個檔案顯示名稱、大小與更新時間，並依類型分類呈現。同步採手動觸發：我按下同步才更新，而且不覆蓋我已經改好的檔名與整理結果，衝突時先問我。再加每週封存：每週把音訊、影片與大檔搬到我指定的 Google Drive 資料夾（位置我另外告訴你），搬完先驗證 Drive 端檔案完整、大小相符，確認無誤才釋放空間裡的副本；沒有待封存檔案時不要啟動。頁面要清楚呈現 Drive 端每檔大小、已封存檔數與總占用；已封存的檔案不要再出現在空間的分類與搜尋結果裡，避免同一份檔案出現兩次。護欄：刪除前先跳確認，刪掉的檔案先進回收桶、不要直接永久刪除；封存或同步失敗時明說哪個檔案失敗、原因是什麼，不要假裝完成；這個空間保持私人、不公開分享。做好後先上傳一個測試檔，帶我走完上傳、搜尋、改名、預覽、下載與刪除，我確認後再啟用每週封存排程。</p>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 43 附錄・免費打工仔一：分工 -->
+      <section class="slide fw no-fit" data-note="附錄・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟四家免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案，兩者同屬 Google AI Studio、共用同一申請入口；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援；Cloudflare Workers AI 做大量分類與短工作，每天 10,000 Neurons 免費額度、台灣時間早上 8 點重置，Workers Free 用完只報錯、不扣款，其中 granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作、gemma-4 與 gpt-oss-20b 備援交叉檢查。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。每張卡下方有「申請 API」按鈕（另開新分頁）與可抄的網址或步驟：Gemma 與 Gemini 共用 https://aistudio.google.com/apikey ；Groq 是 https://console.groq.com/keys ；OpenRouter 是 https://openrouter.ai/settings/keys ；Cloudflare 連 https://dash.cloudflare.com/ ，登入後依序點 AI、Workers AI、REST API、Create a Workers AI API Token 建立。提醒學員：申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。下一頁講護欄與下載。">
+        <div class="wrap">
+          <span class="tag">附錄・免費打工仔</span>
+          <h2>附錄：免費 API 打工仔：<span class="hl">Muse 分流派工</span></h2>
+          <p class="lede">不是單一聊天 AI 回答，而是 <b>Muse 拆任務、分流派工、驗收整合</b>：大量簡單工作先交給四家免費 API，重要決定與最終品質由 Muse 把關。</p>
+          <div class="fw-grid">
+            <div class="card t1"><h3>Gemma 4＋Gemini</h3><p>Gemma 4 做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案。</p><span class="fw-quota">Gemma 約每天 14,400 次・Gemini 約 500 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemma／Gemini API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
+            <div class="card t3"><h3>Groq</h3><p>快回短工作與即時交叉檢查；20B 快速預設、120B 較難推理。</p><span class="fw-quota">每天 100 次・每分鐘 10 次</span><a class="fw-apply" href="https://console.groq.com/keys" target="_blank" rel="noopener" aria-label="申請 Groq API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://console.groq.com/keys</span></div>
+            <div class="card t4"><h3>OpenRouter 免費模型</h3><p>交叉檢查、換一種寫法、主力額度用完時的備援。</p><span class="fw-quota">每天 50 次</span><a class="fw-apply" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener" aria-label="申請 OpenRouter API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://openrouter.ai/settings/keys</span></div>
+            <div class="card t2"><h3>Cloudflare Workers AI</h3><p>大量分類與短工作：granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作，gemma-4 與 gpt-oss-20b 備援交叉檢查。Workers Free 用完只報錯、不扣款。</p><span class="fw-quota">每天 10,000 Neurons・台灣早上 8 點重置</span><a class="fw-apply" href="https://dash.cloudflare.com/" target="_blank" rel="noopener" aria-label="申請 Cloudflare Workers AI API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-steps">登入後 AI &gt; Workers AI &gt; REST API &gt; Create a Workers AI API Token</span></div>
+          </div>
+          <div class="fw-gate">
+            <h3>Muse 把關</h3>
+            <p>私密資料、重要決定與最終品質不外丟；打工仔交回的是草稿，Muse 驗收、整合後才算成品。</p>
+          </div>
+          <p class="fw-note">Gemma 與 Gemini 同屬 <b>Google AI Studio</b>，共用同一申請入口。四家額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。<br /><span class="fw-keywarn">申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。</span></p>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 44 附錄・免費打工仔二：護欄與下載 -->
+      <section class="slide fw no-fit" data-note="附錄・免費打工仔第二頁，下一頁講多帳號協作：四家免費 API（Gemini、OpenRouter、Groq 與 Cloudflare Workers AI）都守同一套護欄，免費但不亂丟，五道護欄逐一講——私密資料、學生個資與憑證不送免費層；只准白名單免費模型，付費模型送出前就擋下；送出前確認非私密；額度用完或遇到 429 就停、不重試、不綁卡、不自動轉付費，Cloudflare 不要升級 Workers Paid；打工仔產出只是草稿，Muse 驗收後才用。下方提示詞可直接複製，貼給自己的 Muse 就能照著串接四家。下載按鈕連到 GitHub 公開 repo 的 ZIP，另開新分頁；內容只有 README 與 Skill，不含 API key 或連接器，別人要串接自己的免費 API 才能派工，現場提醒不要把自己的 key 貼進公開檔案。">
+        <div class="wrap">
+          <span class="tag">附錄・免費打工仔</span>
+          <h2>附錄：護欄與下載：<span class="hl">免費但不亂丟</span></h2>
+          <p class="lede">省額度的前提是守住界線：四家打工仔都守同一套護欄，什麼能丟、丟給誰、額度用完怎麼辦，先講清楚再派工。</p>
+          <div class="fw-guards">
+            <div class="fw-guard"><span class="n">1</span><h3>私密不外丟</h3><p>私密資料、學生個資、憑證不送免費層。</p></div>
+            <div class="fw-guard"><span class="n">2</span><h3>只准白名單</h3><p>四家都只用白名單內的免費模型，付費模型先擋下。</p></div>
+            <div class="fw-guard"><span class="n">3</span><h3>送出前確認</h3><p>每一批送出前，先確認內容非私密。</p></div>
+            <div class="fw-guard"><span class="n">4</span><h3>用完就停</h3><p>額度用完或 429 就停：不重試、不綁卡、不自動轉付費；Cloudflare 不升級 Workers Paid。</p></div>
+            <div class="fw-guard"><span class="n">5</span><h3>產出是草稿</h3><p>打工仔交回的是草稿，Muse 驗收後才算成品。</p></div>
+          </div>
+          <div class="fw-bottom">
+            <div class="prompt">
+              <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
+              <p>幫我串接 Gemini、OpenRouter、Groq 與 Cloudflare Workers AI 免費 API 當打工仔：大量簡單工作像分類、摘要、翻譯、文案草稿先丟免費 API 處理，重要決定你最後把關。私密資料不要丟免費層，免綁卡、用完就停、不自動轉付費。</p>
+            </div>
+            <div class="fw-dl">
+              <h3><span class="fw-label">Skill 下載</span>免費 API 打工仔</h3>
+              <p>內容只有 README 與 Skill，<b>不含 API key 或連接器</b>；下載後要串接自己的免費 API，才能開始派工。</p>
+              <a class="dl-btn" href="https://github.com/moodlela914/free-api-workers/archive/refs/heads/main.zip" target="_blank" rel="noopener" aria-label="下載免費 API 打工仔 Skill ZIP（在新分頁開啟）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>下載 Skill ZIP</a>
+              <p class="fine">GitHub repo：<a href="https://github.com/moodlela914/free-api-workers" target="_blank" rel="noopener">https://github.com/moodlela914/free-api-workers</a></p>
+            </div>
+          </div>
+          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
+        </div>
+      </section>
+
+      <!-- 45 附錄：多帳號協作 -->
       <section class="slide apx3 no-fit" data-note="附錄・多帳號協作：進階用法，定位為工作身分與資料隔離——每個帳號對應一種工作身分，記憶、資料與脈絡各自隔離，由主帳號總控彙整。設定四步：各自登入並命名定角色、在 Muse 網絡互相連結配對、定分享規則（寄出發布付款前先確認）、主帳號當總控拆任務與彙整驗收。實際分組五組：代理組長（主帳號總控）、教育研習、校務行政、媒體生成、自由創作。好處是分工平行進行、各帳號記憶專注不干擾、專長分工、總控把關、資料分開管理。下方提示詞可直接複製，把任務拆給各組平行進行。合規查證要點：現行條款未明文禁止一人多帳號，但禁止大量或自動化註冊；Muse Network 官方定位是連結另一人的 Muse；自己多帳號分工未見明文禁止、也未見官方背書，請依 Meta 最新條款使用；避開額度池接力、互填邀請、冒充不同真人與全自動串接，重要操作由本人監督。下一頁講手機上怎麼多開這些帳號。">
         <div class="wrap">
           <span class="tag">附錄・多帳號協作</span>
@@ -2773,8 +2890,8 @@ workspace/video-example-60s/
         </div>
       </section>
 
-      <!-- 42 附錄：手機多帳號多開 -->
-      <section class="slide apx4 no-fit" data-note="附錄・手機多開：Muse App 沒有多帳號切換，換帳號要登出再登入。解法是「謬思多帳號」Android 桌面小工具：主帳號按鈕開 Muse App，其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號；首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達。功能：最多 8 個帳號、名稱可自訂、順序可上下調整、馬卡龍色調按鈕、左側圖片可自選（含動態 GIF）、App 內檢查更新自動升級且設定保留；App 不儲存任何帳號密碼。提醒：每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。左邊是實際手機桌面截圖，點圖可放大；下方 QR Code 手機掃描直接下載，或點按鈕前往 APK 下載頁。合規提醒：請依 Meta 最新條款使用，不以多開繞過用量或獎勵限制。">
+      <!-- 46 附錄：手機多帳號多開 -->
+      <section class="slide apx4 no-fit" data-note="附錄・手機多開：Muse App 沒有多帳號切換，換帳號要登出再登入。解法是「謬思多帳號」Android 桌面小工具：主帳號按鈕開 Muse App，其他帳號各指定一個不同瀏覽器開 muse.ai，靠各瀏覽器保存的登入狀態進對應帳號；首次逐顆點開登入、確認頭像正確，之後桌面一鍵直達。功能：最多 8 個帳號、名稱可自訂、順序可上下調整、馬卡龍色調按鈕、左側圖片可自選（含動態 GIF）、App 內檢查更新自動升級且設定保留；App 不儲存任何帳號密碼。提醒：每個網頁帳號務必用不同瀏覽器，否則會進同一個帳號。左邊是實際手機桌面截圖，點圖可放大；下方 QR Code 手機掃描直接下載，或點按鈕前往 APK 下載頁。合規提醒：請依 Meta 最新條款使用，不以多開繞過用量或獎勵限制。下一頁回到安全與界線收尾。">
         <div class="wrap">
           <span class="tag">附錄・手機多開</span>
           <h2>附錄：手機多帳號多開：<span class="hl">桌面一鍵切換</span></h2>
@@ -2826,123 +2943,6 @@ workspace/video-example-60s/
         </div>
       </section>
 
-
-      <!-- 43 附錄：社群貼文監控儀表板（社群主控台）的製作 -->
-      <section class="slide apx3 no-fit" data-note="附錄・空間製作實例一：社群貼文監控儀表板，實際成果是私人空間「社群主控台」。做法：IG、Facebook、Threads 三欄並排，各列我關注對象最新重要貼文前 10 筆；我指定的加權帳號優先呈現，重複內容跨平台只留一個；下方有教學準備卡，依本週研習行程給備課切入點。更新節奏是每天早上約 6:51 自動更新一次，白天想看新貼文就手動按更新，不必一直輪詢；抓不到或跳過的來源，錯誤與跳過提示統一放在欄末，不擋住正常貼文。下方提示詞可直接複製：加權與排除名單在提示詞裡只寫「我指定的」，實際名單另外告訴 Muse，不要寫進公開簡報。">
-        <div class="wrap">
-          <span class="tag">附錄・空間製作實例</span>
-          <h2>附錄：社群貼文監控儀表板：<span class="hl">社群主控台的製作</span></h2>
-          <p class="lede">實際成果是私人空間「社群主控台」：每天早上先看一頁，就知道我關注的人發了什麼重要貼文，不必三個 App 輪流滑。</p>
-          <div class="apx-sec">
-            <h3><span class="apx-no">成果</span>三平台三欄，各看前 10 筆</h3>
-            <div class="grid3" style="margin-top:0">
-              <div class="card t1"><h3>Facebook 欄</h3><p>關注對象最新重要貼文前 10 筆，附原始連結，點了直達原貼文。</p></div>
-              <div class="card t2"><h3>Instagram 欄</h3><p>關注對象最新重要貼文前 10 筆，重要原因一眼看懂。</p></div>
-              <div class="card t4"><h3>Threads 欄</h3><p>關注對象最新重要貼文前 10 筆，三欄並排一次看完。</p></div>
-            </div>
-          </div>
-          <div class="apx-sec">
-            <h3><span class="apx-no">做法要點</span>加權、去重、每天更新一次</h3>
-            <ul class="apx3-adv">
-              <li><b>指定帳號加權：</b>我指定的加權帳號優先抓取、優先排序，不被演算法淹沒。</li>
-              <li><b>重複只留一個：</b>同一內容跨平台重複出現時去重，只保留一筆。</li>
-              <li><b>教學準備卡：</b>依本週研習行程給備課切入點，貼文靈感直接接上教學。</li>
-              <li><b>每天更新一次：</b>早上約 6:51 自動更新，白天想看新的就手動更新。</li>
-              <li><b>錯誤放欄末：</b>抓不到或跳過的來源，提示統一放欄末，不擋正常貼文。</li>
-              <li><b>私人空間：</b>只給自己看，不公開分享；名單與排除規則由我指定。</li>
-            </ul>
-          </div>
-          <div class="prompt">
-            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
-            <p>請幫我建立一個私人空間「社群主控台」，做成社群貼文監控儀表板。先確認我的 Facebook、Instagram、Threads 與 Google 行事曆都已連接，沒連接的先告訴我、不要假裝抓得到。版面分三欄：Facebook、Instagram、Threads 各一欄，每欄列出我關注對象最新重要貼文前 10 筆，每筆顯示作者、時間、摘要、為什麼重要，並附原始連結，點了直達原貼文。排序規則：我指定的加權帳號優先（名單我另外告訴你），再依新近與教育／AI 相關程度排序；我指定的排除對象一律不收錄（名單同樣另外告訴你）；同一內容跨平台重複出現時只保留一筆。下方加一張教學準備卡：讀我本週行事曆的研習行程，給我備課切入點與靈感。更新方式：每天早上約 6:51 自動更新一次，頁面顯示最後更新時間，並提供手動更新按鈕，白天按了才更新，不要頻繁輪詢。護欄：抓不到、被擋下或跳過的來源，把錯誤與跳過提示統一放在該欄末尾，不要讓整欄空白，也不要編造貼文；不要自動按讚、留言或私訊任何人；這個空間保持私人、不公開分享。做好後先給我看三欄各 10 筆的實際結果，我確認後再啟用每日更新排程。</p>
-          </div>
-          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
-        </div>
-      </section>
-
-      <!-- 44 附錄：可視化雲端硬碟的製作 -->
-      <section class="slide apx3 no-fit" data-note="附錄・空間製作實例二：可視化雲端硬碟，實際成果是私人空間「可視化雲端硬碟」。做法：把散在各處的檔案收進一個看得見的介面，上傳、搜尋、改名、刪除、預覽、下載都在同一頁完成；同步採手動觸發，不覆蓋我已經改好的變更。每週自動封存：音訊、影片與大檔搬到 Google Drive 指定資料夾，驗證檔案完整後才釋放空間裡的副本；Drive 端每檔大小與總占用清楚呈現，已封存的檔案不再重複顯示，找檔案不會看到兩份。下方提示詞可直接複製：Drive 資料夾位置在提示詞裡只寫「我指定的資料夾」，實際位置另外告訴 Muse，不寫進公開簡報。">
-        <div class="wrap">
-          <span class="tag">附錄・空間製作實例</span>
-          <h2>附錄：可視化雲端硬碟：<span class="hl">檔案看得見、管得動</span></h2>
-          <p class="lede">實際成果是私人空間「可視化雲端硬碟」：檔案不再散落各處，上傳到下載都在同一頁完成，大檔自動封存到 Google Drive。</p>
-          <div class="apx-sec">
-            <h3><span class="apx-no">成果</span>六件事同一頁完成</h3>
-            <div class="apx3-steps">
-              <div class="apx3-step"><span class="num">1</span><h4>上傳與搜尋</h4><p>檔案上傳進空間，用關鍵字搜尋立刻找到。</p></div>
-              <div class="apx3-step"><span class="num">2</span><h4>改名與刪除</h4><p>檔名直接在頁面上改，不用再開資料夾翻找。</p></div>
-              <div class="apx3-step"><span class="num">3</span><h4>預覽與下載</h4><p>先預覽確認內容，再決定要不要下載。</p></div>
-              <div class="apx3-step"><span class="num">4</span><h4>手動同步</h4><p>我按下才同步，不覆蓋我已經改好的變更。</p></div>
-            </div>
-          </div>
-          <div class="apx-sec">
-            <h3><span class="apx-no">做法要點</span>每週封存、占用看得清</h3>
-            <ul class="apx3-adv">
-              <li><b>每週封存大檔：</b>音訊、影片與大檔每週搬到 Google Drive 指定資料夾。</li>
-              <li><b>驗證後才釋放：</b>確認 Drive 端檔案完整，才釋放空間裡的副本。</li>
-              <li><b>占用清楚呈現：</b>Drive 端每檔大小與總占用都列出來，不怕爆量。</li>
-              <li><b>不重複顯示：</b>已封存的檔案不再出現在空間清單與搜尋結果。</li>
-              <li><b>不覆蓋變更：</b>同步時保留我改過的檔名與整理結果。</li>
-              <li><b>私人空間：</b>只給自己用，檔案與資料夾位置不公開。</li>
-            </ul>
-          </div>
-          <div class="prompt">
-            <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
-            <p>請幫我建立一個私人空間「可視化雲端硬碟」，把我的檔案做成看得見、管得動的介面。先確認我的 Google Drive 已連接，沒連接先告訴我。功能要齊全：上傳、關鍵字搜尋、改名、刪除、預覽、下載，全部在同一頁完成；每個檔案顯示名稱、大小與更新時間，並依類型分類呈現。同步採手動觸發：我按下同步才更新，而且不覆蓋我已經改好的檔名與整理結果，衝突時先問我。再加每週封存：每週把音訊、影片與大檔搬到我指定的 Google Drive 資料夾（位置我另外告訴你），搬完先驗證 Drive 端檔案完整、大小相符，確認無誤才釋放空間裡的副本；沒有待封存檔案時不要啟動。頁面要清楚呈現 Drive 端每檔大小、已封存檔數與總占用；已封存的檔案不要再出現在空間的分類與搜尋結果裡，避免同一份檔案出現兩次。護欄：刪除前先跳確認，刪掉的檔案先進回收桶、不要直接永久刪除；封存或同步失敗時明說哪個檔案失敗、原因是什麼，不要假裝完成；這個空間保持私人、不公開分享。做好後先上傳一個測試檔，帶我走完上傳、搜尋、改名、預覽、下載與刪除，我確認後再啟用每週封存排程。</p>
-          </div>
-          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
-        </div>
-      </section>
-
-      <!-- 45 附錄・免費打工仔一：分工 -->
-      <section class="slide fw no-fit" data-note="附錄・免費打工仔第一頁：先講清楚這不是換一個聊天 AI 回答，而是 Muse 當總控分流派工——大量簡單工作先丟四家免費 API，Muse 負責拆任務、派工、驗收與整合。分工依額度與速度：Gemma 4 額度最大，做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案，兩者同屬 Google AI Studio、共用同一申請入口；Groq 快回，做短工作與即時交叉檢查，20B 是快速預設、120B 處理較難推理；OpenRouter 免費模型做交叉檢查、換寫法與備援；Cloudflare Workers AI 做大量分類與短工作，每天 10,000 Neurons 免費額度、台灣時間早上 8 點重置，Workers Free 用完只報錯、不扣款，其中 granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作、gemma-4 與 gpt-oss-20b 備援交叉檢查。私密資料、重要決定與最終品質一律由 Muse 把關。額度是 2027-01-01 查證快照，以各帳號實際顯示為準，不是保證值，現場不要承諾固定次數。每張卡下方有「申請 API」按鈕（另開新分頁）與可抄的網址或步驟：Gemma 與 Gemini 共用 https://aistudio.google.com/apikey ；Groq 是 https://console.groq.com/keys ；OpenRouter 是 https://openrouter.ai/settings/keys ；Cloudflare 連 https://dash.cloudflare.com/ ，登入後依序點 AI、Workers AI、REST API、Create a Workers AI API Token 建立。提醒學員：申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。下一頁講護欄與下載。">
-        <div class="wrap">
-          <span class="tag">附錄・免費打工仔</span>
-          <h2>附錄：免費 API 打工仔：<span class="hl">Muse 分流派工</span></h2>
-          <p class="lede">不是單一聊天 AI 回答，而是 <b>Muse 拆任務、分流派工、驗收整合</b>：大量簡單工作先交給四家免費 API，重要決定與最終品質由 Muse 把關。</p>
-          <div class="fw-grid">
-            <div class="card t1"><h3>Gemma 4＋Gemini</h3><p>Gemma 4 做大量短分類、標籤、短翻譯與初步草稿；Gemini Flash-Lite 做較長摘要與中文文案。</p><span class="fw-quota">Gemma 約每天 14,400 次・Gemini 約 500 次</span><a class="fw-apply" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" aria-label="申請 Gemma／Gemini API（Google AI Studio，在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://aistudio.google.com/apikey</span></div>
-            <div class="card t3"><h3>Groq</h3><p>快回短工作與即時交叉檢查；20B 快速預設、120B 較難推理。</p><span class="fw-quota">每天 100 次・每分鐘 10 次</span><a class="fw-apply" href="https://console.groq.com/keys" target="_blank" rel="noopener" aria-label="申請 Groq API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://console.groq.com/keys</span></div>
-            <div class="card t4"><h3>OpenRouter 免費模型</h3><p>交叉檢查、換一種寫法、主力額度用完時的備援。</p><span class="fw-quota">每天 50 次</span><a class="fw-apply" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener" aria-label="申請 OpenRouter API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-url">https://openrouter.ai/settings/keys</span></div>
-            <div class="card t2"><h3>Cloudflare Workers AI</h3><p>大量分類與短工作：granite-4.0-h-micro 最省（一次分類約 0.17 Neurons）、glm-4.7-flash 做中文短工作，gemma-4 與 gpt-oss-20b 備援交叉檢查。Workers Free 用完只報錯、不扣款。</p><span class="fw-quota">每天 10,000 Neurons・台灣早上 8 點重置</span><a class="fw-apply" href="https://dash.cloudflare.com/" target="_blank" rel="noopener" aria-label="申請 Cloudflare Workers AI API（在新分頁開啟）">申請 API<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><span class="fw-steps">登入後 AI &gt; Workers AI &gt; REST API &gt; Create a Workers AI API Token</span></div>
-          </div>
-          <div class="fw-gate">
-            <h3>Muse 把關</h3>
-            <p>私密資料、重要決定與最終品質不外丟；打工仔交回的是草稿，Muse 驗收、整合後才算成品。</p>
-          </div>
-          <p class="fw-note">Gemma 與 Gemini 同屬 <b>Google AI Studio</b>，共用同一申請入口。四家額度為 <b>2027-01-01 查證快照</b>，以各帳號／專案實際顯示為準，<b>不是保證值</b>。<br /><span class="fw-keywarn">申請後 key 只顯示一次，不要貼聊天室或公開頁面，交給 Muse 安全輸入。</span></p>
-          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
-        </div>
-      </section>
-
-      <!-- 46 附錄・免費打工仔二：護欄與下載 -->
-      <section class="slide fw no-fit" data-note="附錄・免費打工仔第二頁，下一頁回到安全與界線收尾：四家免費 API（Gemini、OpenRouter、Groq 與 Cloudflare Workers AI）都守同一套護欄，免費但不亂丟，五道護欄逐一講——私密資料、學生個資與憑證不送免費層；只准白名單免費模型，付費模型送出前就擋下；送出前確認非私密；額度用完或遇到 429 就停、不重試、不綁卡、不自動轉付費，Cloudflare 不要升級 Workers Paid；打工仔產出只是草稿，Muse 驗收後才用。下方提示詞可直接複製，貼給自己的 Muse 就能照著串接四家。下載按鈕連到 GitHub 公開 repo 的 ZIP，另開新分頁；內容只有 README 與 Skill，不含 API key 或連接器，別人要串接自己的免費 API 才能派工，現場提醒不要把自己的 key 貼進公開檔案。">
-        <div class="wrap">
-          <span class="tag">附錄・免費打工仔</span>
-          <h2>附錄：護欄與下載：<span class="hl">免費但不亂丟</span></h2>
-          <p class="lede">省額度的前提是守住界線：四家打工仔都守同一套護欄，什麼能丟、丟給誰、額度用完怎麼辦，先講清楚再派工。</p>
-          <div class="fw-guards">
-            <div class="fw-guard"><span class="n">1</span><h3>私密不外丟</h3><p>私密資料、學生個資、憑證不送免費層。</p></div>
-            <div class="fw-guard"><span class="n">2</span><h3>只准白名單</h3><p>四家都只用白名單內的免費模型，付費模型先擋下。</p></div>
-            <div class="fw-guard"><span class="n">3</span><h3>送出前確認</h3><p>每一批送出前，先確認內容非私密。</p></div>
-            <div class="fw-guard"><span class="n">4</span><h3>用完就停</h3><p>額度用完或 429 就停：不重試、不綁卡、不自動轉付費；Cloudflare 不升級 Workers Paid。</p></div>
-            <div class="fw-guard"><span class="n">5</span><h3>產出是草稿</h3><p>打工仔交回的是草稿，Muse 驗收後才算成品。</p></div>
-          </div>
-          <div class="fw-bottom">
-            <div class="prompt">
-              <div class="prompt-head"><span class="plabel">完整提示詞・直接複製</span><span class="spacer"></span><button class="copy-btn" type="button">複製提示詞</button></div>
-              <p>幫我串接 Gemini、OpenRouter、Groq 與 Cloudflare Workers AI 免費 API 當打工仔：大量簡單工作像分類、摘要、翻譯、文案草稿先丟免費 API 處理，重要決定你最後把關。私密資料不要丟免費層，免綁卡、用完就停、不自動轉付費。</p>
-            </div>
-            <div class="fw-dl">
-              <h3><span class="fw-label">Skill 下載</span>免費 API 打工仔</h3>
-              <p>內容只有 README 與 Skill，<b>不含 API key 或連接器</b>；下載後要串接自己的免費 API，才能開始派工。</p>
-              <a class="dl-btn" href="https://github.com/moodlela914/free-api-workers/archive/refs/heads/main.zip" target="_blank" rel="noopener" aria-label="下載免費 API 打工仔 Skill ZIP（在新分頁開啟）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>下載 Skill ZIP</a>
-              <p class="fine">GitHub repo：<a href="https://github.com/moodlela914/free-api-workers" target="_blank" rel="noopener">https://github.com/moodlela914/free-api-workers</a></p>
-            </div>
-          </div>
-          <p class="scroll-hint">內容較長時可向下捲動 ↓</p>
-        </div>
-      </section>
 
       <!-- 47 安全與界線 -->
       <section class="slide" data-note="收尾前把界線講清楚：能力越強，越要知道什麼不能交。學生的個資、成績不要放進未經學校評估的工具，這是老師的專業責任。">
